@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أمر - منصة حجز قاعات المناسبات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Cairo', sans-serif;
+  background: #FBF8F4;
+  color: #2A2230;
+  overflow-x: hidden;
+}
+
+/* ===== DESIGN TOKENS ===== */
+:root {
+  --purple: #5B2C7E;
+  --purple-dark: #3d1d55;
+  --purple-light: #7a3fa8;
+  --gold: #D4A017;
+  --gold-light: #f0c040;
+  --emerald: #0E3D2A;
+  --cream: #FBF8F4;
+  --ink: #2A2230;
+  --white: #ffffff;
+  --shadow-sm: 0 2px 12px rgba(91,44,126,0.08);
+  --shadow-md: 0 8px 32px rgba(91,44,126,0.15);
+  --shadow-lg: 0 20px 60px rgba(91,44,126,0.2);
+  --radius: 16px;
+  --transition: 0.25s ease;
+}
+
+/* ===== NAVBAR ===== */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: var(--purple);
+  padding: 18px 0;
+  transition: padding 0.3s ease, box-shadow 0.3s ease;
+}
+#navbar.scrolled {
+  padding: 10px 0;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.nav-logo-img {
+  height: 48px;
+  width: auto;
+  filter: drop-shadow(0 0 8px rgba(212,160,23,0.6));
+  transition: filter 0.3s;
+}
+.nav-logo:hover .nav-logo-img {
+  filter: drop-shadow(0 0 14px rgba(212,160,23,1));
+}
+.nav-logo-text {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -1px;
+}
+.nav-logo-sub {
+  font-size: 11px;
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+.navbar-nav .nav-link {
+  color: rgba(255,255,255,0.85) !important;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 6px 14px !important;
+  border-radius: 8px;
+  transition: color 0.2s, background 0.2s;
+  font-family: 'Cairo', sans-serif;
+}
+.navbar-nav .nav-link:hover {
+  color: var(--gold) !important;
+  background: rgba(255,255,255,0.08);
+}
+.btn-login {
+  border: 2px solid rgba(255,255,255,0.5);
+  color: white !important;
+  border-radius: 10px;
+  padding: 7px 20px !important;
+  font-weight: 700;
+  font-family: 'Cairo', sans-serif;
+  transition: all 0.2s;
+}
+.btn-login:hover {
+  border-color: white;
+  background: rgba(255,255,255,0.1);
+}
+.btn-contact-nav {
+  background: var(--gold);
+  color: var(--ink) !important;
+  border-radius: 10px;
+  padding: 7px 20px !important;
+  font-weight: 700;
+  font-family: 'Cairo', sans-serif;
+  transition: all 0.2s;
+  border: none;
+}
+.btn-contact-nav:hover {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(212,160,23,0.4);
+}
+.navbar-toggler {
+  border: 2px solid rgba(255,255,255,0.4);
+  padding: 4px 8px;
+}
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(91,44,126,0.85) 0%, rgba(14,61,42,0.6) 100%),
+    url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1920&q=80') center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 140px 0 80px;
+  text-align: center;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(212,160,23,0.15);
+  border: 1px solid rgba(212,160,23,0.4);
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 6px 18px;
+  border-radius: 50px;
+  margin-bottom: 24px;
+}
+.hero-title {
+  font-size: clamp(36px, 6vw, 70px);
+  font-weight: 900;
+  color: white;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.hero-title .gold-word {
+  color: var(--gold);
+  position: relative;
+}
+.hero-title .gold-word::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  right: 0; left: 0;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+.hero-sub {
+  font-size: 18px;
+  color: rgba(255,255,255,0.85);
+  max-width: 600px;
+  margin: 0 auto 40px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+/* ===== SEARCH BAR ===== */
+.search-card {
+  background: white;
+  border-radius: 20px;
+  padding: 24px 28px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  max-width: 880px;
+  width: 100%;
+  margin: 0 auto 50px;
+}
+.search-card select, .search-card input {
+  border: 1.5px solid #e8e0f0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  width: 100%;
+  background: #fbf8ff;
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+}
+.search-card select:focus, .search-card input:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(91,44,126,0.1);
+}
+.search-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--purple);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  display: block;
+}
+.btn-search {
+  background: linear-gradient(135deg, var(--gold), #f0c040);
+  color: var(--ink);
+  font-family: 'Cairo', sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 32px;
+  width: 100%;
+  transition: all 0.25s;
+  box-shadow: 0 4px 20px rgba(212,160,23,0.4);
+  cursor: pointer;
+}
+.btn-search:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(212,160,23,0.5);
+  background: linear-gradient(135deg, #f0c040, var(--gold));
+}
+
+/* ===== CATEGORY CARDS ===== */
+.category-cards {
+  display: flex;
+  gap: 16px;
+  max-width: 880px;
+  width: 100%;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.cat-card {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: 16px;
+  padding: 20px 18px;
+  flex: 1;
+  min-width: 160px;
+  text-align: center;
+  color: white;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-decoration: none;
+}
+.cat-card:hover, .cat-card.active {
+  background: rgba(212,160,23,0.25);
+  border-color: var(--gold);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(212,160,23,0.3);
+  color: white;
+}
+.cat-card i {
+  font-size: 28px;
+  color: var(--gold);
+  margin-bottom: 10px;
+  display: block;
+}
+.cat-card h6 {
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.cat-card p {
+  font-size: 12px;
+  color: rgba(255,255,255,0.75);
+  margin: 0;
+}
+
+/* ===== SECTION HEADERS ===== */
+.section-eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.section-title {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.section-title span {
+  color: var(--purple);
+}
+
+/* ===== HALLS SECTION ===== */
+.halls-section {
+  padding: 80px 0;
+  background: var(--cream);
+}
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.filter-btn {
+  background: white;
+  border: 2px solid #e8e0f0;
+  color: var(--ink);
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: white;
+}
+.filter-btn.reset {
+  background: #fee;
+  border-color: #fcc;
+  color: #c33;
+}
+.filter-btn.reset:hover {
+  background: #c33;
+  border-color: #c33;
+  color: white;
+}
+
+/* Hall Cards */
+.hall-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.hall-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+.hall-card.hidden {
+  display: none;
+}
+.hall-card-img {
+  height: 220px;
+  object-fit: cover;
+  width: 100%;
+}
+.hall-card-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.hall-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(91,44,126,0.08);
+  color: var(--purple);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 50px;
+  margin-bottom: 10px;
+}
+.hall-name {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.stars { color: var(--gold); font-size: 13px; margin-bottom: 10px; }
+.hall-meta {
+  display: flex;
+  gap: 14px;
+  font-size: 13px;
+  color: #888;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.hall-price {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--purple);
+  margin-bottom: 14px;
+}
+.hall-price span { color: var(--gold); font-size: 20px; }
+.btn-book {
+  background: linear-gradient(135deg, var(--gold), #f0c040);
+  color: var(--ink);
+  font-family: 'Cairo', sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 20px;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.25s;
+  margin-top: auto;
+}
+.btn-book:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212,160,23,0.45);
+}
+
+/* ===== OFFICIANT SECTION ===== */
+.officiant-section {
+  padding: 80px 0;
+  background: white;
+}
+.officiant-card {
+  background: var(--cream);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.officiant-img {
+  height: 100%;
+  min-height: 380px;
+  object-fit: cover;
+  width: 100%;
+}
+.officiant-content {
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.officiant-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(212,160,23,0.12);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  padding: 6px 16px;
+  border-radius: 50px;
+  border: 1px solid rgba(212,160,23,0.3);
+  margin-bottom: 20px;
+  width: fit-content;
+}
+.officiant-title {
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 16px;
+  line-height: 1.3;
+}
+.officiant-desc {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+}
+.check-item i {
+  color: var(--emerald);
+  font-size: 18px;
+  min-width: 24px;
+}
+.btn-officiant {
+  background: var(--purple);
+  color: white;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 32px;
+  cursor: pointer;
+  transition: all 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  width: fit-content;
+}
+.btn-officiant:hover {
+  background: var(--purple-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(91,44,126,0.4);
+}
+
+/* ===== SERVICES CAROUSEL ===== */
+.services-section {
+  padding: 80px 0;
+  background: var(--cream);
+}
+.carousel-wrapper {
+  position: relative;
+}
+.services-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 10px 4px 20px;
+}
+.services-track::-webkit-scrollbar { display: none; }
+.service-tile {
+  flex: 0 0 140px;
+  background: white;
+  border-radius: 16px;
+  padding: 24px 16px;
+  text-align: center;
+  scroll-snap-align: start;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: all 0.25s;
+  border: 2px solid transparent;
+}
+.service-tile:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 10px 30px rgba(212,160,23,0.2);
+}
+.service-tile i {
+  font-size: 30px;
+  color: var(--purple);
+  margin-bottom: 10px;
+  display: block;
+  transition: color 0.2s;
+}
+.service-tile:hover i { color: var(--gold); }
+.service-tile span {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  display: block;
+}
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid #e8e0f0;
+  color: var(--purple);
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+}
+.carousel-btn:hover {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: white;
+}
+.carousel-btn.prev { right: -22px; }
+.carousel-btn.next { left: -22px; }
+
+/* ===== STATS SECTION ===== */
+.stats-section {
+  padding: 80px 0;
+  background: var(--emerald);
+  position: relative;
+  overflow: hidden;
+}
+.stats-section::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(212,160,23,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.stat-item {
+  text-align: center;
+  padding: 30px 20px;
+}
+.stat-icon {
+  font-size: 36px;
+  color: var(--gold);
+  margin-bottom: 16px;
+  opacity: 0.8;
+}
+.stat-number {
+  font-size: clamp(40px, 5vw, 60px);
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-label {
+  font-size: 15px;
+  color: rgba(255,255,255,0.8);
+  font-weight: 600;
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials-section {
+  padding: 80px 0;
+  background: white;
+}
+.testimonial-card {
+  background: var(--cream);
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s;
+  height: 100%;
+  border: 2px solid transparent;
+}
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-md);
+}
+.testimonial-stars { color: var(--gold); font-size: 14px; margin-bottom: 14px; }
+.testimonial-text {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.8;
+  font-weight: 600;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.testimonial-text::before { content: '"'; color: var(--gold); font-size: 30px; line-height: 0; vertical-align: -10px; margin-left: 4px; }
+.testimonial-text::after { content: '"'; color: var(--gold); font-size: 30px; line-height: 0; vertical-align: -10px; margin-right: 4px; }
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.testimonial-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--gold);
+}
+.testimonial-name { font-weight: 800; font-size: 15px; color: var(--ink); }
+.testimonial-city { font-size: 12px; color: #888; font-weight: 600; }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--emerald);
+  color: rgba(255,255,255,0.85);
+  padding: 70px 0 0;
+}
+.footer-logo-text {
+  font-size: 32px;
+  font-weight: 900;
+  color: white;
+}
+.footer-logo-img {
+  height: 60px;
+  filter: drop-shadow(0 0 8px rgba(212,160,23,0.5));
+  margin-bottom: 12px;
+}
+.footer-desc {
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.65);
+  margin: 12px 0 20px;
+}
+.footer-socials { display: flex; gap: 10px; flex-wrap: wrap; }
+.social-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  transition: all 0.25s;
+  text-decoration: none;
+}
+.social-btn.twitter { background: rgba(255,255,255,0.1); color: white; }
+.social-btn.twitter:hover { background: #1da1f2; }
+.social-btn.instagram { background: rgba(255,255,255,0.1); color: white; }
+.social-btn.instagram:hover { background: #e1306c; }
+.social-btn.snapchat { background: rgba(255,255,255,0.1); color: white; }
+.social-btn.snapchat:hover { background: #fffc00; color: #333; }
+.social-btn.whatsapp { background: rgba(255,255,255,0.1); color: white; }
+.social-btn.whatsapp:hover { background: #25d366; }
+.footer-heading {
+  font-size: 16px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgba(212,160,23,0.3);
+}
+.footer-links { list-style: none; padding: 0; }
+.footer-links li { margin-bottom: 10px; }
+.footer-links a {
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-links a i { font-size: 12px; }
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+  font-weight: 600;
+}
+.footer-contact-item i {
+  color: var(--gold);
+  margin-top: 2px;
+  min-width: 16px;
+}
+.footer-bottom {
+  background: rgba(0,0,0,0.2);
+  margin-top: 50px;
+  padding: 18px 0;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+}
+.footer-bottom a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  margin: 0 10px;
+  transition: color 0.2s;
+}
+.footer-bottom a:hover { color: var(--gold); }
+
+/* ===== WHATSAPP FLOAT ===== */
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  width: 60px;
+  height: 60px;
+  background: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 28px;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+  z-index: 999;
+  animation: pulse-wa 2s infinite;
+  transition: transform 0.2s;
+}
+.whatsapp-float:hover {
+  color: white;
+  transform: scale(1.1);
+  animation: none;
+}
+@keyframes pulse-wa {
+  0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+  50% { box-shadow: 0 4px 40px rgba(37,211,102,0.8), 0 0 0 10px rgba(37,211,102,0.1); }
+}
+
+/* ===== UTILITIES ===== */
+.divider-gold {
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  border-radius: 2px;
+  margin: 14px 0 24px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 991px) {
+  .carousel-btn.prev { right: 0; }
+  .carousel-btn.next { left: 0; }
+  .officiant-img { min-height: 260px; }
+  .officiant-content { padding: 30px 24px; }
+}
+@media (max-width: 768px) {
+  .hero { padding: 120px 0 60px; }
+  .hero-title { font-size: 32px; }
+  .search-card { padding: 20px 16px; margin: 0 16px 30px; }
+  .category-cards { padding: 0 16px; gap: 10px; }
+  .cat-card { min-width: 130px; padding: 14px 12px; }
+  .cat-card i { font-size: 22px; }
+  .stat-number { font-size: 40px; }
+  footer { padding: 50px 0 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar" class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="nav-logo" href="#">
+      <!-- SVG Logo replacing the image -->
+      <svg width="54" height="54" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="nav-logo-img">
+        <defs>
+          <radialGradient id="gBg" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#3d1d55"/>
+            <stop offset="100%" stop-color="#5B2C7E"/>
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <circle cx="100" cy="100" r="95" fill="url(#gBg)" stroke="#D4A017" stroke-width="3"/>
+        <!-- Kite shapes -->
+        <polygon points="100,30 115,55 100,65 85,55" fill="#D4A017" filter="url(#glow)"/>
+        <polygon points="155,60 170,45 175,65 160,75" fill="#e74c3c"/>
+        <polygon points="45,55 35,40 25,60 40,68" fill="#2ecc71"/>
+        <polygon points="160,110 178,100 178,120 162,125" fill="#3498db"/>
+        <polygon points="38,105 20,98 22,118 40,120" fill="#9b59b6"/>
+        <!-- Strings -->
+        <line x1="100" y1="65" x2="100" y2="130" stroke="#D4A017" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.7"/>
+        <line x1="160" y1="75" x2="125" y2="115" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+        <line x1="40" y1="68" x2="78" y2="112" stroke="#2ecc71" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+        <line x1="162" y1="125" x2="130" y2="148" stroke="#3498db" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+        <line x1="40" y1="120" x2="72" y2="148" stroke="#9b59b6" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+        <!-- Arabic text -->
+        <text x="100" y="162" text-anchor="middle" font-family="Cairo,Arial" font-size="32" font-weight="900" fill="#ffffff">أمر</text>
+        <text x="100" y="180" text-anchor="middle" font-family="Cairo,Arial" font-size="10" font-weight="600" fill="#D4A017" letter-spacing="1">لقطاع الأعمال</text>
+      </svg>
+      <div>
+        <div class="nav-logo-text">أمر</div>
+        <div class="nav-logo-sub">AMR PLATFORM</div>
+      </div>
+    </a>
+
+    <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#">الرئيسية</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">الخدمات</a></li>
+        <li class="nav-item"><a class="nav-link" href="#officiant">المأذون الشرعي</a></li>
+        <li class="nav-item"><a class="nav-link" href="#halls">حجز القاعات</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">تواصل معنا</a></li>
+      </ul>
+      <div class="d-flex gap-2 mt-3 mt-lg-0">
+        <a href="#" class="nav-link btn-login">تسجيل الدخول</a>
+        <a href="#contact" class="nav-link btn-contact-nav">تواصل معنا</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="container text-center px-3">
+    <div class="hero-eyebrow">
+      <i class="fas fa-star"></i>
+      منصة المناسبات الأولى في المملكة
+    </div>
+    <h1 class="hero-title">
+      كل خدمات <span class="gold-word">مناسبتك</span><br>في مكان واحد
+    </h1>
+    <p class="hero-sub">
+      من حجز القاعات الفاخرة إلى المأذون الشرعي وكل الخدمات المرافقة<br>
+      نجعل مناسبتك لحظة لا تُنسى بكل سهولة واحترافية
+    </p>
+
+    <!-- SEARCH BAR -->
+    <div class="search-card">
+      <div class="row g-3 align-items-end">
+        <div class="col-6 col-md-3">
+          <label class="search-label"><i class="fas fa-map-marker-alt me-1"></i> المدينة</label>
+          <select id="filterCity">
+            <option value="">كل المدن</option>
+            <option>الرياض</option>
+            <option>جدة</option>
+            <option>مكة المكرمة</option>
+            <option>المدينة المنورة</option>
+            <option>الدمام</option>
+            <option>الخبر</option>
+            <option>أبها</option>
+            <option>تبوك</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="search-label"><i class="fas fa-building me-1"></i> نوع القاعة</label>
+          <select id="filterType">
+            <option value="">كل الأنواع</option>
+            <option value="hall">قاعة مناسبات</option>
+            <option value="rest">استراحة</option>
+            <option value="chalet">شاليه</option>
+            <option value="meeting">قاعة اجتماعات</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="search-label"><i class="fas fa-tag me-1"></i> نطاق السعر</label>
+          <select id="filterPrice">
+            <option value="">كل الأسعار</option>
+            <option>أقل من 3,000 ريال</option>
+            <option>3,000 – 6,000 ريال</option>
+            <option>6,000 – 10,000 ريال</option>
+            <option>أكثر من 10,000 ريال</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="search-label"><i class="fas fa-calendar me-1"></i> التاريخ</label>
+          <input type="date" id="filterDate" placeholder="اختر التاريخ">
+        </div>
+        <div class="col-12">
+          <button class="btn-search" onclick="doSearch()">
+            <i class="fas fa-search me-2"></i> ابحث عن قاعتك المثالية
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORY CARDS -->
+    <div class="category-cards">
+      <a href="#halls" class="cat-card active" onclick="filterCategory('hall', this)">
+        <i class="fas fa-crown"></i>
+        <h6>قاعات المناسبات</h6>
+        <p>أفخم القاعات الملكية</p>
+      </a>
+      <a href="#halls" class="cat-card" onclick="filterCategory('rest', this)">
+        <i class="fas fa-tree"></i>
+        <h6>الاستراحات</h6>
+        <p>مساحات خضراء هادئة</p>
+      </a>
+      <a href="#halls" class="cat-card" onclick="filterCategory('chalet', this)">
+        <i class="fas fa-water"></i>
+        <h6>الشاليهات</h6>
+        <p>إطلالات رائعة وخصوصية</p>
+      </a>
+      <a href="#halls" class="cat-card" onclick="filterCategory('meeting', this)">
+        <i class="fas fa-briefcase"></i>
+        <h6>قاعات الاجتماعات</h6>
+        <p>بيئة أعمال احترافية</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HALLS SECTION ===== -->
+<section class="halls-section" id="halls">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-eyebrow">القاعات المتاحة</div>
+      <h2 class="section-title">اختر <span>قاعتك المثالية</span></h2>
+      <div class="divider-gold mx-auto"></div>
+    </div>
+
+    <!-- Filter buttons -->
+    <div class="filter-bar justify-content-center mb-4">
+      <button class="filter-btn active" onclick="filterCategory('all', this)">الكل</button>
+      <button class="filter-btn" onclick="filterCategory('hall', this)">قاعات المناسبات</button>
+      <button class="filter-btn" onclick="filterCategory('rest', this)">الاستراحات</button>
+      <button class="filter-btn" onclick="filterCategory('chalet', this)">الشاليهات</button>
+      <button class="filter-btn" onclick="filterCategory('meeting', this)">الاجتماعات</button>
+      <button class="filter-btn reset" onclick="resetFilters()"><i class="fas fa-times me-1"></i>إعادة تعيين</button>
+    </div>
+
+    <div class="row g-4" id="hallsGrid">
+
+      <!-- Card 1 -->
+      <div class="col-12 col-md-6 col-lg-4 hall-item" data-category="hall">
+        <div class="hall-card">
+          <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600&q=80" class="hall-card-img" alt="قصر الأفراح الملكي" loading="lazy">
+          <div class="hall-card-body">
+            <div class="hall-badge"><i class="fas fa-map-marker-alt"></i> الرياض</div>
+            <div class="hall-name">قصر الأفراح الملكي</div>
+            <div class="stars">★★★★★ <span style="color:#888;font-size:12px">5.0</span></div>
+            <div class="hall-meta">
+              <span><i class="fas fa-users"></i> 800 ضيف</span>
+              <span><i class="fas fa-ruler-combined"></i> 2,500 م²</span>
+            </div>
+            <div class="hall-price">يبدأ من <span>8,500</span> ريال / الليلة</div>
+            <button class="btn-book">احجز الآن <i class="fas fa-arrow-left me-1"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-12 col-md-6 col-lg-4 hall-item" data-category="chalet">
+        <div class="hall-card">
+          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80" class="hall-card-img" alt="شاليه النخيل الذهبي" loading="lazy">
+          <div class="hall-card-body">
+            <div class="hall-badge"><i class="fas fa-map-marker-alt"></i> جدة</div>
+            <div class="hall-name">شاليه النخيل الذهبي</div>
+            <div class="stars">★★★★★ <span style="color:#888;font-size:12px">4.9</span></div>
+            <div class="hall-meta">
+              <span><i class="fas fa-users"></i> 150 ضيف</span>
+              <span><i class="fas fa-swimming-pool"></i> مسبح خاص</span>
+            </div>
+            <div class="hall-price">يبدأ من <span>4,500</span> ريال / الليلة</div>
+            <button class="btn-book">احجز الآن <i class="fas fa-arrow-left me-1"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-12 col-md-6 col-lg-4 hall-item" data-category="rest">
+        <div class="hall-card">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" class="hall-card-img" alt="استراحة الواحة الخضراء" loading="lazy">
+          <div class="hall-card-body">
+            <div class="hall-badge"><i class="fas fa-map-marker-alt"></i> الدمام</div>
+            <div class="hall-name">استراحة الواحة الخضراء</div>
+            <div class="stars">★★★★☆ <span style="color:#888;font-size:12px">4.7</span></div>
+            <div class="hall-meta">
+              <span><i class="fas fa-users"></i> 250 ضيف</span>
+              <span><i class="fas fa-tree"></i> حديقة واسعة</span>
+            </div>
+            <div class="hall-price">يبدأ من <span>3,200</span> ريال / الليلة</div>
+            <button class="btn-book">احجز الآن <i class="fas fa-arrow-left me-1"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-12 col-md-6 col-lg-4 hall-item" data-category="hall">
+        <div class="hall-card">
+          <img src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=600&q=80" class="hall-card-img" alt="قاعة الماسة الفاخرة" loading="lazy">
+          <div class="hall-card-body">
+            <div class="hall-badge"><i class="fas fa-map-marker-alt"></i> مكة المكرمة</div>
+            <div class="hall-name">قاعة الماسة الفاخرة</div>
+            <div class="stars">★★★★★ <span style="color:#888;font-size:12px">5.0</span></div>
+            <div class="hall-meta">
+              <span><i class="fas fa-users"></i> 1,200 ضيف</span>
+              <span><i class="fas fa-ruler-combined"></i> 4,000 م²</span>
+            </div>
+            <div class="hall-price">يبدأ من <span>12,000</span> ريال / الليلة</div>
+            <button class="btn-book">احجز الآن <i class="fas fa-arrow-left me-1"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="col-12 col-md-6 col-lg-4 hall-item" data-category="meeting">
+        <div class="hall-card">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" class="hall-card-img" alt="مركز الأعمال الاحترافي" loading="lazy">
+          <div class="hall-card-body">
+            <div class="hall-badge"><i class="fas fa-map-marker-alt"></i> الرياض</div>
+            <div class="hall-name">مركز الأعمال الاحترافي</div>
+            <div class="stars">★★★★☆ <span style="color:#888;font-size:12px">4.6</span></div>
+            <div class="hall-meta">
+              <span><i class="fas fa-users"></i> 80 شخص</span>
+              <span><i class="fas fa-wifi"></i> واي فاي مجاني</span>
+            </div>
+            <div class="hall-price">يبدأ من <span>2,500</span> ريال / اليوم</div>
+            <button class="btn-book">احجز الآن <i class="fas fa-arrow-left me-1"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="col-12 col-md-6 col-lg-4 hall-item" data-category="chalet">
+        <div class="hall-card">
+          <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=600&q=80" class="hall-card-img" alt="شاليه البحر الأزرق" loading="lazy">
+          <div class="hall-card-body">
+            <div class="hall-badge"><i class="fas fa-map-marker-alt"></i> الخبر</div>
+            <div class="hall-name">شاليه البحر الأزرق</div>
+            <div class="stars">★★★★★ <span style="color:#888;font-size:12px">4.8</span></div>
+            <div class="hall-meta">
+              <span><i class="fas fa-users"></i> 200 ضيف</span>
+              <span><i class="fas fa-water"></i> إطلالة بحرية</span>
+            </div>
+            <div class="hall-price">يبدأ من <span>6,800</span> ريال / الليلة</div>
+            <button class="btn-book">احجز الآن <i class="fas fa-arrow-left me-1"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /hallsGrid -->
+
+    <!-- No results message -->
+    <div id="noResults" style="display:none;" class="text-center py-5">
+      <i class="fas fa-search" style="font-size:48px;color:#ddd;margin-bottom:16px;display:block;"></i>
+      <h5 style="color:#aaa;font-weight:700;">لا توجد نتائج للفئة المختارة</h5>
+      <button class="filter-btn reset mt-3" onclick="resetFilters()">إظهار كل القاعات</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== OFFICIANT SECTION ===== -->
+<section class="officiant-section" id="officiant">
+  <div class="container">
+    <div class="officiant-card">
+      <div class="row g-0">
+        <div class="col-lg-5">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" class="officiant-img" alt="المأذون الشرعي" loading="lazy">
+        </div>
+        <div class="col-lg-7">
+          <div class="officiant-content">
+            <div class="officiant-badge">
+              <i class="fas fa-certificate"></i>
+              خدمة حصرية
+            </div>
+            <h2 class="officiant-title">مأذون شرعي معتمد<br><span style="color:var(--purple);">لإتمام مناسبتك</span></h2>
+            <p class="officiant-desc">
+              نوفر لك مأذوناً شرعياً معتمداً من وزارة العدل السعودية، لإتمام إجراءات الزواج بكل يسر وسهولة، ضمن المنظومة المتكاملة لخدمات مناسبتك.
+            </p>
+            <div class="check-item">
+              <i class="fas fa-check-circle"></i>
+              مأذونون معتمدون رسمياً من وزارة العدل
+            </div>
+            <div class="check-item">
+              <i class="fas fa-check-circle"></i>
+              إجراءات إلكترونية سريعة وتوثيق فوري
+            </div>
+            <div class="check-item">
+              <i class="fas fa-check-circle"></i>
+              متاح في أكثر من 50 مدينة في المملكة
+            </div>
+            <button class="btn-officiant">
+              <i class="fas fa-calendar-check"></i>
+              احجز موعدك الآن
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES CAROUSEL ===== -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-eyebrow">خدمات متكاملة</div>
+      <h2 class="section-title">خدمات إضافية <span>لمناسبتك</span></h2>
+      <div class="divider-gold mx-auto"></div>
+      <p style="color:#888;font-weight:600;margin-top:8px;">كل ما تحتاجه في مكان واحد</p>
+    </div>
+
+    <div class="carousel-wrapper px-4">
+      <button class="carousel-btn prev" onclick="scrollCarousel(-1)"><i class="fas fa-chevron-right"></i></button>
+      <div class="services-track" id="servicesTrack">
+        <div class="service-tile"><i class="fas fa-coffee"></i><span>التمور والقهوة</span></div>
+        <div class="service-tile"><i class="fas fa-camera"></i><span>التصوير والتصوير</span></div>
+        <div class="service-tile"><i class="fas fa-couch"></i><span>الكوشة الفاخرة</span></div>
+        <div class="service-tile"><i class="fas fa-music"></i><span>الزفة</span></div>
+        <div class="service-tile"><i class="fas fa-birthday-cake"></i><span>التورتات الفاخرة</span></div>
+        <div class="service-tile"><i class="fas fa-car"></i><span>سيارات الزفاف</span></div>
+        <div class="service-tile"><i class="fas fa-magic"></i><span>الديكور والتزيين</span></div>
+        <div class="service-tile"><i class="fas fa-tshirt"></i><span>أزياء العروسين</span></div>
+        <div class="service-tile"><i class="fas fa-spa"></i><span>صالون عرائس</span></div>
+        <div class="service-tile"><i class="fas fa-concierge-bell"></i><span>الضيافة والكوكتيل</span></div>
+        <div class="service-tile"><i class="fas fa-film"></i><span>فيديو مونتاج</span></div>
+        <div class="service-tile"><i class="fas fa-lightbulb"></i><span>الإضاءة والصوت</span></div>
+        <div class="service-tile"><i class="fas fa-gifts"></i><span>توزيعات وهدايا</span></div>
+        <div class="service-tile"><i class="fas fa-child"></i><span>تسلية الأطفال</span></div>
+      </div>
+      <button class="carousel-btn next" onclick="scrollCarousel(1)"><i class="fas fa-chevron-left"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS SECTION ===== -->
+<section class="stats-section">
+  <div class="container">
+    <div class="row g-0">
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-icon"><i class="fas fa-building"></i></div>
+          <div class="stat-number">+500</div>
+          <div class="stat-label">قاعة مسجلة</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+          <div class="stat-number">+10K</div>
+          <div class="stat-label">حجز ناجح</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="stat-number">+50</div>
+          <div class="stat-label">مدينة في المملكة</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-icon"><i class="fas fa-heart"></i></div>
+          <div class="stat-number">98%</div>
+          <div class="stat-label">رضا العملاء</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-eyebrow">آراء عملائنا</div>
+      <h2 class="section-title">ماذا يقول <span>عملاؤنا؟</span></h2>
+      <div class="divider-gold mx-auto"></div>
+    </div>
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">تجربة رائعة من البداية للنهاية، حجزت قاعة زفافي عبر أمر وكانت أجمل من توقعاتي. الفريق متعاون جداً وسرعة الاستجابة مميزة.</div>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" class="testimonial-avatar" alt="محمد العمري">
+            <div>
+              <div class="testimonial-name">محمد العمري</div>
+              <div class="testimonial-city">الرياض</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">منصة أمر وفرت علي الكثير من الوقت والجهد، وجدت شاليه رائع بسعر ممتاز لحفل خطوبتنا، وخدمة المأذون كانت سريعة ومحترفة جداً.</div>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" class="testimonial-avatar" alt="سارة الغامدي">
+            <div>
+              <div class="testimonial-name">سارة الغامدي</div>
+              <div class="testimonial-city">جدة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">أنصح كل من يريد تنظيم مناسبة بالاستعانة بمنصة أمر، تجمع كل ما تحتاجه في مكان واحد وبأسعار تنافسية. أفضل تجربة حجز قاعات في المملكة.</div>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" class="testimonial-avatar" alt="فهد الشمري">
+            <div>
+              <div class="testimonial-name">فهد الشمري</div>
+              <div class="testimonial-city">الدمام</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="contact">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- Brand -->
+      <div class="col-lg-4 col-md-6">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <svg width="50" height="50" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="gBg2" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#1a6b48"/>
+                <stop offset="100%" stop-color="#0E3D2A"/>
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="95" fill="url(#gBg2)" stroke="#D4A017" stroke-width="3"/>
+            <polygon points="100,30 115,55 100,65 85,55" fill="#D4A017"/>
+            <polygon points="155,60 170,45 175,65 160,75" fill="#e74c3c"/>
+            <polygon points="45,55 35,40 25,60 40,68" fill="#2ecc71"/>
+            <polygon points="160,110 178,100 178,120 162,125" fill="#3498db"/>
+            <line x1="100" y1="65" x2="100" y2="130" stroke="#D4A017" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.7"/>
+            <line x1="160" y1="75" x2="125" y2="115" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+            <line x1="40" y1="68" x2="78" y2="112" stroke="#2ecc71" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+            <text x="100" y="162" text-anchor="middle" font-family="Cairo,Arial" font-size="32" font-weight="900" fill="#ffffff">أمر</text>
+            <text x="100" y="180" text-anchor="middle" font-family="Cairo,Arial" font-size="10" font-weight="600" fill="#D4A017" letter-spacing="1">لقطاع الأعمال</text>
+          </svg>
+          <div>
+            <div class="footer-logo-text">أمر</div>
+            <div style="font-size:11px;color:var(--gold);font-weight:700;letter-spacing:1px;">AMR PLATFORM</div>
+          </div>
+        </div>
+        <p class="footer-desc">منصة أمر هي الوجهة الأولى لحجز قاعات المناسبات والخدمات المرافقة في المملكة العربية السعودية. نجمع كل ما تحتاجه لمناسبتك في مكان واحد.</p>
+        <div class="footer-socials">
+          <a href="https://twitter.com" class="social-btn twitter" target="_blank"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://instagram.com" class="social-btn instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://snapchat.com" class="social-btn snapchat" target="_blank"><i class="fab fa-snapchat"></i></a>
+          <a href="https://wa.me/966500000000" class="social-btn whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-lg-2 col-md-6 col-6">
+        <div class="footer-heading">روابط سريعة</div>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+          <li><a href="#halls"><i class="fas fa-chevron-left"></i> حجز القاعات</a></li>
+          <li><a href="#officiant"><i class="fas fa-chevron-left"></i> المأذون الشرعي</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-left"></i> الخدمات</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i> من نحن</a></li>
+          <li><a href="#contact"><i class="fas fa-chevron-left"></i> تواصل معنا</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="col-lg-2 col-md-6 col-6">
+        <div class="footer-heading">خدماتنا</div>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-chevron-left"></i> قاعات الأفراح</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i> الاستراحات</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i> الشاليهات</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i> قاعات الاجتماعات</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i> خدمات التصوير</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i> الكوشة والزفة</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-heading">تواصل معنا</div>
+        <div class="footer-contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>الرياض، المملكة العربية السعودية، حي العليا، طريق الملك فهد</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-phone-alt"></i>
+          <span dir="ltr">+966 50 000 0000</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>info@amr-platform.sa</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-clock"></i>
+          <span>السبت – الخميس: 9 صباحاً – 10 مساءً</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span>© 2025 منصة أمر — جميع الحقوق محفوظة</span>
+      <div>
+        <a href="#">سياسة الخصوصية</a>
+        <a href="#">الشروط والأحكام</a>
+        <a href="#">سياسة الإلغاء</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== WHATSAPP FLOAT ===== -->
+<a href="https://wa.me/966500000000?text=مرحباً، أود الاستفسار عن حجز قاعة" class="whatsapp-float" target="_blank" title="تواصل معنا على واتساب">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Bootstrap JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* ===== NAVBAR SCROLL ===== */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ===== SMOOTH SCROLL ===== */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+/* ===== FILTER LOGIC ===== */
+function filterCategory(cat, clickedEl) {
+  // Update active state on buttons
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  if (clickedEl) {
+    clickedEl.classList.add('active');
+    // Also sync the other set
+    if (clickedEl.classList.contains('filter-btn')) {
+      document.querySelectorAll('.cat-card').forEach(c => {
+        if (c.getAttribute('onclick') && c.getAttribute('onclick').includes(`'${cat}'`)) c.classList.add('active');
+      });
+    } else {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(`'${cat}'`)) b.classList.add('active');
+      });
+    }
+  }
+
+  const items = document.querySelectorAll('.hall-item');
+  let visible = 0;
+  items.forEach(item => {
+    const match = cat === 'all' || item.dataset.category === cat;
+    item.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+  document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+}
+
+function resetFilters() {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  document.querySelector('.filter-btn').classList.add('active'); // "الكل"
+  document.querySelectorAll('.hall-item').forEach(i => i.style.display = '');
+  document.getElementById('noResults').style.display = 'none';
+  document.getElementById('filterCity').value = '';
+  document.getElementById('filterType').value = '';
+  document.getElementById('filterPrice').value = '';
+  document.getElementById('filterDate').value = '';
+}
+
+function doSearch() {
+  const type = document.getElementById('filterType').value;
+  if (type) {
+    filterCategory(type, null);
+    document.querySelector('.filter-btn').classList.remove('active');
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(`'${type}'`)) b.classList.add('active');
+    });
+  }
+  const hallsSection = document.getElementById('halls');
+  const top = hallsSection.getBoundingClientRect().top + window.scrollY - 80;
+  window.scrollTo({ top, behavior: 'smooth' });
+}
+
+/* ===== CAROUSEL ===== */
+function scrollCarousel(dir) {
+  const track = document.getElementById('servicesTrack');
+  track.scrollBy({ left: dir * -280, behavior: 'smooth' });
+}
+
+/* ===== ANIMATE STATS ON SCROLL ===== */
+const statNumbers = document.querySelectorAll('.stat-number');
+let animated = false;
+const observer = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting && !animated) {
+    animated = true;
+    statNumbers.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'all 0.6s ease';
+      setTimeout(() => {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      }, 200);
+    });
+  }
+}, { threshold: 0.3 });
+const statsSection = document.querySelector('.stats-section');
+if (statsSection) observer.observe(statsSection);
+</script>
+</body>
+</html>
