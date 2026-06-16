@@ -291,15 +291,17 @@
           transform: scale(1) translate(-8px, 0);
         }
       }
+
+      /* CHANGE 1: Lighter overlay — was rgba(20,5,50,0.35) / 0.2 / 0.75, now much lighter */
       .bgo {
         position: absolute;
         inset: 0;
         z-index: 1;
         background: linear-gradient(
           to bottom,
-          rgba(20, 5, 50, 0.35) 0%,
-          rgba(30, 6, 64, 0.2) 50%,
-          rgba(20, 5, 50, 0.75) 100%
+          rgba(20, 5, 50, 0.15) 0%,
+          rgba(30, 6, 64, 0.08) 50%,
+          rgba(20, 5, 50, 0.45) 100%
         );
       }
       .fl {
@@ -387,9 +389,10 @@
           0 0 0 1px rgba(212, 160, 23, 0.25);
         margin-bottom: 28px;
       }
+      /* CHANGE 2: 6 columns now (added Country + Order Type) */
       .sr {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(6, 1fr);
         gap: 12px;
       }
       .sg {
@@ -486,7 +489,7 @@
         text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
       }
 
-      /* ticker */
+      /* CHANGE 3: Ticker — AR moves right→left, EN moves left→right */
       .ticker-wrap {
         overflow: hidden;
         width: 100%;
@@ -502,10 +505,24 @@
         font-family: "Cairo", sans-serif;
         text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
         line-height: 1.5;
-        animation: ticker 55s linear infinite;
       }
-    
-      @keyframes ticker {
+      /* Arabic: right to left (start offscreen right, move to left) */
+      html[data-lang="ar"] .ticker-text {
+        animation: ticker-ar 55s linear infinite;
+      }
+      @keyframes ticker-ar {
+        0% {
+          transform: translateX(100%);
+        }
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+      /* English: left to right (start offscreen left, move to right) */
+      html[data-lang="en"] .ticker-text {
+        animation: ticker-en 55s linear infinite;
+      }
+      @keyframes ticker-en {
         0% {
           transform: translateX(-100%);
         }
@@ -727,6 +744,9 @@
         .ham {
           display: flex;
         }
+        .sr {
+          grid-template-columns: repeat(3, 1fr);
+        }
       }
       @media (max-width: 768px) {
         .ni {
@@ -736,7 +756,7 @@
           display: none;
         }
         .sr {
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: repeat(2, 1fr);
         }
         .bsf {
           font-size: 15px;
@@ -778,7 +798,7 @@
           padding: 76px 12px 72px;
         }
         .sr {
-          grid-template-columns: 1fr;
+          grid-template-columns: 1fr 1fr;
         }
         .sc {
           padding: 16px 16px 14px;
@@ -846,7 +866,12 @@
       /* ─── SERVICES ICON STRIP ─── */
       .svc-strip {
         width: 100%;
-        background: linear-gradient(135deg, #f3eeff 0%, #faf5ff 60%, #ede4ff 100%);
+        background: linear-gradient(
+          135deg,
+          #f3eeff 0%,
+          #faf5ff 60%,
+          #ede4ff 100%
+        );
         border-top: 2px solid rgba(107, 47, 160, 0.13);
         border-bottom: 2px solid rgba(107, 47, 160, 0.13);
         padding: 0;
@@ -966,10 +991,8 @@
         }
       }
     </style>
-
   </head>
   <body>
-
     <!-- ═══ NAV ═══ -->
     <nav id="nav">
       <div class="ni">
@@ -1074,6 +1097,26 @@
         <!-- SEARCH BOX -->
         <div class="sc">
           <div class="sr">
+            <!-- NEW: Country filter -->
+            <div class="sg">
+              <label class="sl">
+                <i class="fas fa-globe"></i>
+                <span class="ar">الدولة</span><span class="en">Country</span>
+              </label>
+              <select>
+                <option>
+                  <span class="ar">كل الدول</span
+                  ><span class="en">All Countries</span>
+                </option>
+                <option>Saudi Arabia / السعودية</option>
+                <option>UAE / الإمارات</option>
+                <option>Kuwait / الكويت</option>
+                <option>Bahrain / البحرين</option>
+                <option>Qatar / قطر</option>
+                <option>Oman / عُمان</option>
+              </select>
+            </div>
+
             <div class="sg">
               <label class="sl"
                 ><i class="fas fa-map-marker-alt"></i>
@@ -1089,6 +1132,7 @@
                 <option>Abha / أبها</option>
               </select>
             </div>
+
             <div class="sg">
               <label class="sl"
                 ><i class="fas fa-building"></i>
@@ -1103,6 +1147,7 @@
                 <option>Meeting Room / قاعة اجتماعات</option>
               </select>
             </div>
+
             <div class="sg">
               <label class="sl"
                 ><i class="fas fa-tag"></i> <span class="ar">نطاق السعر</span
@@ -1115,6 +1160,7 @@
                 <option>&gt; 10,000 SAR</option>
               </select>
             </div>
+
             <div class="sg">
               <label class="sl"
                 ><i class="fas fa-calendar"></i> <span class="ar">التاريخ</span
@@ -1122,7 +1168,38 @@
               >
               <input type="date" />
             </div>
+
+            <!-- NEW: Order Type filter -->
+            <div class="sg">
+              <label class="sl">
+                <i class="fas fa-sort-amount-down"></i>
+                <span class="ar">ترتيب حسب</span
+                ><span class="en">Order By</span>
+              </label>
+              <select>
+                <option>
+                  <span class="ar">الأعلى تقييماً</span
+                  ><span class="en">Top Rated</span>
+                </option>
+                <option>
+                  <span class="ar">الأقل سعراً</span
+                  ><span class="en">Lowest Price</span>
+                </option>
+                <option>
+                  <span class="ar">الأعلى سعراً</span
+                  ><span class="en">Highest Price</span>
+                </option>
+                <option>
+                  <span class="ar">الأحدث</span><span class="en">Newest</span>
+                </option>
+                <option>
+                  <span class="ar">الأكثر حجزاً</span
+                  ><span class="en">Most Booked</span>
+                </option>
+              </select>
+            </div>
           </div>
+
           <button class="bsf">
             <i
               class="fas fa-search"
@@ -1135,7 +1212,6 @@
 
         <!-- HERO TEXT -->
         <div class="ht">
-         
           <div class="ticker-wrap">
             <span class="ticker-text">
               <span class="ar"
@@ -1246,113 +1322,99 @@
     <!-- ═══ SERVICES ICON STRIP ═══ -->
     <div class="svc-strip">
       <div class="svc-inner">
-        <button class="svc-arrow" id="svcPrev" aria-label="السابق"><i class="fas fa-chevron-right"></i></button>
+        <button class="svc-arrow" id="svcPrev" aria-label="السابق">
+          <i class="fas fa-chevron-right"></i>
+        </button>
         <div class="svc-scroll" id="svcScroll">
-
           <a href="#" class="svc-item">
             <div class="si-icon"><i class="fas fa-cookie-bite"></i></div>
             <span class="ar">الحلويات والشوكولاتة</span>
             <span class="en">Sweets & Chocolate</span>
           </a>
-
           <a href="#" class="svc-item">
             <div class="si-icon"><i class="fas fa-mug-hot"></i></div>
             <span class="ar">التمور والقهوة</span>
             <span class="en">Dates & Coffee</span>
           </a>
-
           <a href="#" class="svc-item">
             <div class="si-icon"><i class="fas fa-female"></i></div>
             <span class="ar">وصيفة العروس</span>
             <span class="en">Bridesmaid</span>
           </a>
-
           <a href="#" class="svc-item">
             <div class="si-icon"><i class="fas fa-star"></i></div>
             <span class="ar">منصة العروس</span>
             <span class="en">Bridal Stage</span>
           </a>
-
           <a href="#" class="svc-item">
             <div class="si-icon"><i class="fas fa-paint-brush"></i></div>
             <span class="ar">منسق الاحتفالات</span>
             <span class="en">Event Coordinator</span>
           </a>
-
           <a href="#" class="svc-item">
             <div class="si-icon"><i class="fas fa-concierge-bell"></i></div>
             <span class="ar">مقدمو الاستقبال</span>
             <span class="en">Reception Hosts</span>
           </a>
-
           <a href="#" class="svc-item">
             <div class="si-icon"><i class="fas fa-pen-nib"></i></div>
             <span class="ar">مصممو جرافيكس</span>
             <span class="en">Graphic Designers</span>
           </a>
-
           <a href="#" class="svc-item">
             <div class="si-icon"><i class="fas fa-spa"></i></div>
-            <span class="ar">مراكز التجميل<br>(الكوفيرات)</span>
+            <span class="ar">مراكز التجميل<br />(الكوفيرات)</span>
             <span class="en">Beauty Centers</span>
           </a>
-
           <a href="#" class="svc-item">
             <div class="si-icon"><i class="fas fa-users"></i></div>
             <span class="ar">محلى العرضات</span>
             <span class="en">Dance Performers</span>
           </a>
-
           <a href="#" class="svc-item">
             <div class="si-icon"><i class="fas fa-music"></i></div>
-            <span class="ar">فرق غنائية<br>وأهازيج تراثية</span>
+            <span class="ar">فرق غنائية<br />وأهازيج تراثية</span>
             <span class="en">Music & Heritage</span>
           </a>
-
           <a href="#" class="svc-item">
             <div class="si-icon"><i class="fas fa-car"></i></div>
-            <span class="ar">خدمات صناديق<br>الحوالات</span>
+            <span class="ar">خدمات صناديق<br />الحوالات</span>
             <span class="en">Gift Box Services</span>
           </a>
-
           <a href="#" class="svc-item">
             <div class="si-icon"><i class="fas fa-shield-alt"></i></div>
-            <span class="ar">حراسات وتنظيم<br>مسارات</span>
+            <span class="ar">حراسات وتنظيم<br />مسارات</span>
             <span class="en">Security & Ushers</span>
           </a>
-
           <a href="#" class="svc-item">
             <div class="si-icon"><i class="fas fa-utensils"></i></div>
-            <span class="ar">تقديمات حفظ<br>الضيافة</span>
+            <span class="ar">تقديمات حفظ<br />الضيافة</span>
             <span class="en">Catering Services</span>
           </a>
-
           <a href="#" class="svc-item">
             <div class="si-icon"><i class="fas fa-camera"></i></div>
-            <span class="ar">تصوير وفتاة<br>المناسبة</span>
+            <span class="ar">تصوير وفتاة<br />المناسبة</span>
             <span class="en">Photography</span>
           </a>
-
           <a href="#" class="svc-item">
             <div class="si-icon"><i class="fas fa-drumstick-bite"></i></div>
             <span class="ar">بوفيه مفتوحة</span>
             <span class="en">Open Buffet</span>
           </a>
-
           <a href="#" class="svc-item">
             <div class="si-icon"><i class="fas fa-walking"></i></div>
-            <span class="ar">بروتوكولات<br>زفة العرسان</span>
+            <span class="ar">بروتوكولات<br />زفة العرسان</span>
             <span class="en">Wedding Parade</span>
           </a>
-
           <a href="#" class="svc-item">
             <div class="si-icon"><i class="fas fa-gem"></i></div>
-            <span class="ar">الذهب<br>والمجوهرات</span>
+            <span class="ar">الذهب<br />والمجوهرات</span>
             <span class="en">Gold & Jewelry</span>
           </a>
-
         </div>
-        <button class="svc-arrow" id="svcNext" aria-label="التالي"><i class="fas fa-chevron-left"></i></button>
+        <button class="svc-arrow" id="svcNext" aria-label="التالي">
+          <i class="fas fa-chevron-left"></i>
+        </button>
       </div>
     </div>
 
@@ -1500,10 +1562,11 @@
       t = setInterval(() => go(cur + 1), 5500);
 
       // Services strip scroll
-      const svcScroll = document.getElementById('svcScroll');
-      document.getElementById('svcPrev').onclick = () => svcScroll.scrollBy({ left: -240, behavior: 'smooth' });
-      document.getElementById('svcNext').onclick = () => svcScroll.scrollBy({ left: 240, behavior: 'smooth' });
+      const svcScroll = document.getElementById("svcScroll");
+      document.getElementById("svcPrev").onclick = () =>
+        svcScroll.scrollBy({ left: -240, behavior: "smooth" });
+      document.getElementById("svcNext").onclick = () =>
+        svcScroll.scrollBy({ left: 240, behavior: "smooth" });
     </script>
-    
   </body>
 </html>
