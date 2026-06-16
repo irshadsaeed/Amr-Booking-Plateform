@@ -1,1898 +1,353 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>أمر - منصة حجز قاعات المناسبات</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-      rel="stylesheet"
-    />
-    <style>
-      /* ===== RESET & BASE ===== */
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        font-family: "Cairo", sans-serif;
-        background: #fbf8f4;
-        color: #2a2230;
-        overflow-x: hidden;
-      }
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;overflow-x:hidden;background:#1e0640}
+:root{--pu:#6B2FA0;--pd:#3a1260;--gold:#D4A017;--glt:#f0c040;--ink:#1e1030}
 
-      /* ===== DESIGN TOKENS ===== */
-      :root {
-        --purple: #6b2fa0;
-        --purple-dark: #4a1f74;
-        --purple-light: #8b4cc8;
-        --gold: #d4a017;
-        --gold-light: #f0c040;
-        --emerald: #0e3d2a;
-        --cream: #fbf8f4;
-        --ink: #2a2230;
-        --white: #ffffff;
-        --shadow-sm: 0 2px 12px rgba(91, 44, 126, 0.08);
-        --shadow-md: 0 8px 32px rgba(91, 44, 126, 0.15);
-        --shadow-lg: 0 20px 60px rgba(91, 44, 126, 0.2);
-        --radius: 16px;
-        --transition: 0.25s ease;
-      }
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(74,31,116,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,160,23,.2)}
+.ni{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 28px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.lt{font-size:24px;font-weight:900;color:#fff}
+.ls{font-size:9px;color:var(--gold);font-weight:700;letter-spacing:2px}
+.nlinks{display:flex;gap:4px;list-style:none}
+.nlinks a{color:rgba(255,255,255,.85);font-size:14px;font-weight:600;padding:7px 16px;border-radius:8px;text-decoration:none;transition:.2s}
+.nlinks a:hover{background:rgba(255,255,255,.12);color:#fff}
+.nctas{display:flex;gap:10px}
+.btn-l{border:2px solid rgba(255,255,255,.6);color:#fff;background:transparent;border-radius:10px;padding:7px 22px;font-weight:700;font-size:13px;font-family:'Cairo',sans-serif;cursor:pointer;text-decoration:none;transition:.2s}
+.btn-l:hover{background:rgba(255,255,255,.15);color:#fff}
+.btn-r{background:var(--gold);color:var(--ink);border:none;border-radius:10px;padding:7px 22px;font-weight:900;font-size:13px;font-family:'Cairo',sans-serif;cursor:pointer;text-decoration:none;transition:.2s}
+.btn-r:hover{background:var(--glt)}
 
-      /* ===== NAVBAR — Exact match image 3 ===== */
-      #navbar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 1000;
-        background: var(--purple);
-        padding: 0;
-        transition: box-shadow 0.3s ease;
-      }
-      #navbar.scrolled {
-        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
-      }
-      .navbar-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        height: 64px;
-        padding: 0 28px;
-        gap: 20px;
-      }
-      /* Logo — right side (RTL) */
-      .nav-logo {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        text-decoration: none;
-        flex-shrink: 0;
-      }
-      .nav-logo-text {
-        font-size: 22px;
-        font-weight: 900;
-        color: var(--white);
-        line-height: 1;
-      }
-      .nav-logo-sub {
-        font-size: 9px;
-        color: var(--gold);
-        font-weight: 600;
-        letter-spacing: 1.5px;
-        line-height: 1;
-      }
-      /* Center nav links */
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        list-style: none;
-        margin: 0;
-        padding: 0;
-      }
-      .nav-links a {
-        color: rgba(255, 255, 255, 0.9);
-        font-weight: 600;
-        font-size: 14px;
-        padding: 6px 14px;
-        border-radius: 8px;
-        text-decoration: none;
-        transition:
-          color 0.2s,
-          background 0.2s;
-        font-family: "Cairo", sans-serif;
-        white-space: nowrap;
-      }
-      .nav-links a:hover {
-        color: #fff;
-        background: rgba(255, 255, 255, 0.12);
-      }
-      /* Right CTA buttons (image 3: "Log in" outline, "Register as a company" filled) */
-      .nav-ctas {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        flex-shrink: 0;
-      }
-      .btn-nav-login {
-        border: 2px solid rgba(255, 255, 255, 0.7);
-        color: white;
-        background: transparent;
-        border-radius: 10px;
-        padding: 7px 20px;
-        font-weight: 700;
-        font-size: 13px;
-        font-family: "Cairo", sans-serif;
-        cursor: pointer;
-        transition: all 0.2s;
-        text-decoration: none;
-        white-space: nowrap;
-      }
-      .btn-nav-login:hover {
-        background: rgba(255, 255, 255, 0.12);
-        color: white;
-        border-color: white;
-      }
-      .btn-nav-register {
-        background: white;
-        color: var(--purple);
-        border: 2px solid white;
-        border-radius: 10px;
-        padding: 7px 20px;
-        font-weight: 800;
-        font-size: 13px;
-        font-family: "Cairo", sans-serif;
-        cursor: pointer;
-        transition: all 0.2s;
-        text-decoration: none;
-        white-space: nowrap;
-      }
-      .btn-nav-register:hover {
-        background: var(--gold);
-        border-color: var(--gold);
-        color: var(--ink);
-      }
-      .navbar-toggler-custom {
-        display: none;
-        background: transparent;
-        border: 2px solid rgba(255, 255, 255, 0.5);
-        border-radius: 8px;
-        padding: 6px 10px;
-        cursor: pointer;
-        color: white;
-        font-size: 18px;
-      }
-      @media (max-width: 991px) {
-        .nav-links,
-        .nav-ctas {
-          display: none;
-        }
-        .nav-links.open,
-        .nav-ctas.open {
-          display: flex;
-        }
-        .navbar-toggler-custom {
-          display: block;
-        }
-        .navbar-inner {
-          flex-wrap: wrap;
-          height: auto;
-          padding: 12px 20px;
-        }
-        .nav-links {
-          flex-direction: column;
-          width: 100%;
-          gap: 0;
-          padding-bottom: 8px;
-        }
-        .nav-links a {
-          display: block;
-          padding: 10px 14px;
-        }
-        .nav-ctas {
-          flex-direction: row;
-          width: 100%;
-          padding-bottom: 10px;
-          justify-content: flex-start;
-        }
-      }
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 16px 80px;overflow:hidden}
 
-      /* ===== HERO — ANIMATED BG SYSTEM ===== */
-      .hero {
-        position: relative;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 120px 0 80px;
-        text-align: center;
-        overflow: hidden;
-      }
+/* BG SLIDES — full clear images, very light overlay */
+.bgl{position:absolute;inset:0;z-index:0}
+.bgs{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.8s ease;will-change:opacity}
+.bgs.on{opacity:1}
+.bgs:nth-child(1){animation:kb1 16s ease-in-out infinite alternate}
+.bgs:nth-child(2){animation:kb2 14s ease-in-out infinite alternate}
+.bgs:nth-child(3){animation:kb3 18s ease-in-out infinite alternate}
+.bgs:nth-child(4){animation:kb4 13s ease-in-out infinite alternate}
+@keyframes kb1{from{transform:scale(1.06)}to{transform:scale(1)translate(-10px,-6px)}}
+@keyframes kb2{from{transform:scale(1.08)translate(8px,0)}to{transform:scale(1)translate(-6px,8px)}}
+@keyframes kb3{from{transform:scale(1.05)translate(-5px,4px)}to{transform:scale(1.1)translate(6px,-6px)}}
+@keyframes kb4{from{transform:scale(1.07)translate(0,7px)}to{transform:scale(1)translate(-8px,0)}}
 
-      /* Background slides */
-      .hero-bg-layer {
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-      }
-      .hero-slide {
-        position: absolute;
-        inset: 0;
-        background-size: cover;
-        background-position: center;
-        opacity: 0;
-        transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1);
-        transform: scale(1.05);
-        animation: kenburns 8s ease-in-out infinite alternate;
-      }
-      .hero-slide.active {
-        opacity: 1;
-      }
-      @keyframes kenburns {
-        from {
-          transform: scale(1.05) translate(0, 0);
-        }
-        to {
-          transform: scale(1) translate(-8px, -4px);
-        }
-      }
-      /* Each slide has its own kenburns direction */
-      .hero-slide:nth-child(2) {
-        animation-direction: alternate-reverse;
-      }
-      .hero-slide:nth-child(3) {
-        animation: kenburns2 9s ease-in-out infinite alternate;
-      }
-      .hero-slide:nth-child(4) {
-        animation: kenburns3 7s ease-in-out infinite alternate;
-      }
-      @keyframes kenburns2 {
-        from {
-          transform: scale(1.08) translate(6px, 0);
-        }
-        to {
-          transform: scale(1) translate(-4px, 6px);
-        }
-      }
-      @keyframes kenburns3 {
-        from {
-          transform: scale(1.04) translate(-4px, 4px);
-        }
-        to {
-          transform: scale(1.1) translate(4px, -4px);
-        }
-      }
+/* VERY LIGHT overlay — just enough to show text, image stays clear */
+.bgo{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(20,5,50,.35) 0%,rgba(30,6,64,.2) 50%,rgba(20,5,50,.75) 100%)}
 
-      /* Gradient overlay */
-      .hero-overlay {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        background: linear-gradient(
-          135deg,
-          rgba(107, 47, 160, 0.8) 0%,
-          rgba(14, 61, 42, 0.55) 100%
-        );
-      }
+/* floating icons */
+.fl{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.fi{position:absolute;color:rgba(255,255,255,.18);font-size:32px;animation:fm 9s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(212,160,23,.4))}
+.fi:nth-child(1){top:12%;right:7%;animation-duration:7s;animation-delay:0s}
+.fi:nth-child(2){top:20%;left:10%;animation-duration:9s;animation-delay:1s}
+.fi:nth-child(3){top:55%;right:5%;animation-duration:8s;animation-delay:2s}
+.fi:nth-child(4){top:70%;left:7%;animation-duration:6s;animation-delay:.5s}
+.fi:nth-child(5){top:36%;right:18%;animation-duration:10s;animation-delay:1.5s}
+.fi:nth-child(6){top:78%;right:22%;animation-duration:7.5s;animation-delay:3s}
+@keyframes fm{0%,100%{transform:translateY(0)rotate(0)}40%{transform:translateY(-20px)rotate(8deg)}70%{transform:translateY(8px)rotate(-5deg)}}
 
-      /* ===== FLOATING ICONS LAYER ===== */
-      .icons-layer {
-        position: absolute;
-        inset: 0;
-        z-index: 2;
-        pointer-events: none;
-        overflow: hidden;
-      }
-      .float-icon {
-        position: absolute;
-        color: rgba(255, 255, 255, 0.18);
-        font-size: 36px;
-        opacity: 0;
-        transition: opacity 1s ease;
-        animation: floatOrbit 6s ease-in-out infinite;
-      }
-      .float-icon.visible {
-        opacity: 1;
-      }
-      .float-icon:nth-child(1) {
-        top: 12%;
-        right: 8%;
-        animation-duration: 7s;
-        animation-delay: 0s;
-      }
-      .float-icon:nth-child(2) {
-        top: 20%;
-        left: 12%;
-        animation-duration: 9s;
-        animation-delay: 1s;
-      }
-      .float-icon:nth-child(3) {
-        top: 55%;
-        right: 6%;
-        animation-duration: 8s;
-        animation-delay: 2s;
-      }
-      .float-icon:nth-child(4) {
-        top: 70%;
-        left: 8%;
-        animation-duration: 6s;
-        animation-delay: 0.5s;
-      }
-      .float-icon:nth-child(5) {
-        top: 35%;
-        right: 18%;
-        animation-duration: 10s;
-        animation-delay: 1.5s;
-      }
-      .float-icon:nth-child(6) {
-        top: 80%;
-        right: 20%;
-        animation-duration: 7s;
-        animation-delay: 3s;
-      }
-      .float-icon:nth-child(7) {
-        top: 15%;
-        left: 30%;
-        animation-duration: 8.5s;
-        animation-delay: 0.8s;
-      }
-      .float-icon:nth-child(8) {
-        top: 60%;
-        left: 20%;
-        animation-duration: 9.5s;
-        animation-delay: 2.5s;
-      }
+/* CONTENT */
+.hb{position:relative;z-index:3;width:100%;max-width:860px;display:flex;flex-direction:column;align-items:center;gap:0}
 
-      @keyframes floatOrbit {
-        0% {
-          transform: translateY(0px) rotate(0deg);
-        }
-        33% {
-          transform: translateY(-18px) rotate(6deg);
-        }
-        66% {
-          transform: translateY(8px) rotate(-4deg);
-        }
-        100% {
-          transform: translateY(0px) rotate(0deg);
-        }
-      }
+/* SEARCH BOX */
+.sc{width:100%;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border-radius:20px;padding:20px 24px 18px;box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 0 1px rgba(212,160,23,.25);margin-bottom:28px}
+.sr{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sg{display:flex;flex-direction:column}
+.sl{font-size:11px;font-weight:800;color:var(--pu);letter-spacing:.7px;margin-bottom:5px;display:flex;align-items:center;gap:4px}
+.sg select,.sg input{border:1.5px solid #ddd5f5;border-radius:10px;padding:10px 13px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:600;color:var(--ink);background:#f7f3ff;width:100%;-webkit-appearance:none;transition:.2s}
+.sg select:focus,.sg input:focus{outline:none;border-color:var(--pu);box-shadow:0 0 0 3px rgba(107,47,160,.08)}
+.bsf{margin-top:12px;width:100%;background:linear-gradient(100deg,#9a6c0a,var(--glt),#9a6c0a);background-size:200%;color:var(--ink);font-family:'Cairo',sans-serif;font-weight:900;font-size:16px;border:none;border-radius:12px;padding:13px;cursor:pointer;box-shadow:0 6px 24px rgba(212,160,23,.4);transition:.35s}
+.bsf:hover{background-position:right center;transform:translateY(-2px);box-shadow:0 12px 36px rgba(212,160,23,.6)}
 
-      /* Hero content */
-      .hero-content {
-        position: relative;
-        z-index: 3;
-        width: 100%;
-      }
-      .hero-eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: rgba(212, 160, 23, 0.15);
-        border: 1px solid rgba(212, 160, 23, 0.45);
-        color: var(--gold);
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 2px;
-        padding: 6px 20px;
-        border-radius: 50px;
-        margin-bottom: 22px;
-        backdrop-filter: blur(6px);
-      }
-      .hero-title {
-        font-size: clamp(30px, 5vw, 58px);
-        font-weight: 900;
-        color: white;
-        line-height: 1.25;
-        margin-bottom: 18px;
-        text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
-      }
-      .hero-title .gold-word {
-        color: var(--gold);
-        position: relative;
-      }
-      .hero-title .gold-word::after {
-        content: "";
-        position: absolute;
-        bottom: -3px;
-        right: 0;
-        left: 0;
-        height: 3px;
-        background: var(--gold);
-        border-radius: 2px;
-        opacity: 0.7;
-      }
-      .hero-sub {
-        font-size: 16px;
-        color: rgba(255, 255, 255, 0.88);
-        max-width: 560px;
-        margin: 0 auto 36px;
-        font-weight: 600;
-        line-height: 1.8;
-        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
-      }
+/* TEXT */
+.ht{text-align:center;margin-bottom:24px}
+.htitle{font-size:clamp(28px,4.5vw,54px);font-weight:700;color:#fff;line-height:1.25;margin-bottom:12px;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.gw{color:var(--glt);position:relative;display:inline-block}
+.gw::after{content:'';position:absolute;bottom:-3px;right:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px}
+.hsub{font-size:15px;font-weight:500;color:rgba(255,255,255,.88);line-height:1.9;max-width:520px;margin:0 auto;text-shadow:0 1px 10px rgba(0,0,0,.5)}
 
-      /* ===== SEARCH BAR ===== */
-      .search-card {
-        background: white;
-        border-radius: 20px;
-        padding: 22px 26px;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
-        max-width: 860px;
-        width: calc(100% - 32px);
-        margin: 0 auto 44px;
-      }
-      .search-card select,
-      .search-card input {
-        border: 1.5px solid #e8e0f0;
-        border-radius: 10px;
-        padding: 11px 14px;
-        font-family: "Cairo", sans-serif;
-        font-size: 14px;
-        font-weight: 600;
-        color: var(--ink);
-        width: 100%;
-        background: #fbf8ff;
-        transition: border-color 0.2s;
-        -webkit-appearance: none;
-      }
-      .search-card select:focus,
-      .search-card input:focus {
-        outline: none;
-        border-color: var(--purple);
-        box-shadow: 0 0 0 3px rgba(107, 47, 160, 0.1);
-      }
-      .search-label {
-        font-size: 11px;
-        font-weight: 800;
-        color: var(--purple);
-        letter-spacing: 1px;
-        margin-bottom: 5px;
-        display: block;
-      }
-      .btn-search {
-        background: linear-gradient(135deg, var(--gold), #f0c040);
-        color: var(--ink);
-        font-family: "Cairo", sans-serif;
-        font-weight: 900;
-        font-size: 16px;
-        border: none;
-        border-radius: 12px;
-        padding: 13px 32px;
-        width: 100%;
-        transition: all 0.25s;
-        box-shadow: 0 4px 20px rgba(212, 160, 23, 0.4);
-        cursor: pointer;
-      }
-      .btn-search:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 30px rgba(212, 160, 23, 0.55);
-      }
+/* CATEGORY CARDS */
+.cg{display:flex;gap:12px;width:100%;flex-wrap:wrap;justify-content:center}
+.cc{flex:1;min-width:140px;background:rgba(255,255,255,.1);backdrop-filter:blur(16px);border:1.5px solid rgba(255,255,255,.2);border-radius:16px;padding:18px 12px;text-align:center;color:#fff;cursor:pointer;text-decoration:none;transition:all .3s cubic-bezier(.2,.8,.3,1)}
+.cc:hover{background:rgba(212,160,23,.18);border-color:rgba(212,160,23,.55);transform:translateY(-5px);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.cc.on{background:rgba(212,160,23,.3);border-color:var(--gold);transform:translateY(-6px);box-shadow:0 0 0 2px rgba(212,160,23,.5),0 16px 38px rgba(0,0,0,.35)}
+.cc i{font-size:26px;color:var(--glt);margin-bottom:8px;display:block;transition:transform .3s}
+.cc.on i,.cc:hover i{transform:scale(1.2)}
+.cc h6{font-weight:800;font-size:13px;margin-bottom:3px}
+.cc p{font-size:11px;color:rgba(255,255,255,.6);margin:0}
 
-      /* ===== CATEGORY CARDS ===== */
-      .category-cards {
-        display: flex;
-        gap: 14px;
-        max-width: 860px;
-        width: 100%;
-        margin: 0 auto;
-        flex-wrap: wrap;
-        justify-content: center;
-        position: relative;
-        z-index: 3;
-      }
-      .cat-card {
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(12px);
-        border: 1.5px solid rgba(255, 255, 255, 0.22);
-        border-radius: 16px;
-        padding: 18px 16px;
-        flex: 1;
-        min-width: 155px;
-        text-align: center;
-        color: white;
-        cursor: pointer;
-        transition: all 0.28s;
-        text-decoration: none;
-      }
-      .cat-card:hover,
-      .cat-card.active {
-        background: rgba(212, 160, 23, 0.22);
-        border-color: var(--gold);
-        transform: translateY(-5px);
-        box-shadow: 0 10px 32px rgba(212, 160, 23, 0.3);
-        color: white;
-      }
-      .cat-card i {
-        font-size: 26px;
-        color: var(--gold);
-        margin-bottom: 8px;
-        display: block;
-      }
-      .cat-card h6 {
-        font-weight: 800;
-        font-size: 13px;
-        margin-bottom: 3px;
-      }
-      .cat-card p {
-        font-size: 11px;
-        color: rgba(255, 255, 255, 0.72);
-        margin: 0;
-      }
+/* DOTS */
+.dots{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:4;display:flex;gap:7px}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);border:none;padding:0;cursor:pointer;transition:.35s}
+.dot.on{background:var(--gold);width:24px;border-radius:4px}
 
-      /* Slide indicator dots */
-      .slide-dots {
-        position: absolute;
-        bottom: 24px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 4;
-        display: flex;
-        gap: 8px;
-      }
-      .dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.4);
-        transition: all 0.35s;
-        cursor: pointer;
-        border: none;
-        padding: 0;
-      }
-      .dot.active {
-        background: var(--gold);
-        width: 24px;
-        border-radius: 4px;
-      }
+/* ── FOOTER ── */
+footer{background:linear-gradient(180deg,#2a0a5e 0%,#1a0440 100%);color:rgba(255,255,255,.8);padding:0;border-top:2px solid rgba(212,160,23,.3)}
 
-      /* ===== SECTION HEADERS ===== */
-      .section-eyebrow {
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 3px;
-        color: var(--gold);
-        text-transform: uppercase;
-        margin-bottom: 8px;
-      }
-      .section-title {
-        font-size: clamp(26px, 4vw, 40px);
-        font-weight: 900;
-        color: var(--ink);
-        line-height: 1.25;
-      }
-      .section-title span {
-        color: var(--purple);
-      }
-      .divider-gold {
-        width: 56px;
-        height: 4px;
-        background: linear-gradient(90deg, var(--gold), transparent);
-        border-radius: 2px;
-        margin: 12px 0 22px;
-      }
+/* footer top bar */
+.f-top{background:rgba(212,160,23,.08);border-bottom:1px solid rgba(212,160,23,.15);padding:28px 0;text-align:center}
+.f-top h3{font-size:22px;font-weight:900;color:#fff;margin-bottom:6px}
+.f-top p{font-size:14px;color:rgba(255,255,255,.6)}
+.f-top .cta-row{display:flex;gap:14px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.f-top .ct1{background:var(--gold);color:var(--ink);border:none;border-radius:10px;padding:10px 28px;font-weight:900;font-size:14px;font-family:'Cairo',sans-serif;cursor:pointer;text-decoration:none;transition:.2s}
+.f-top .ct1:hover{background:var(--glt)}
+.f-top .ct2{border:2px solid rgba(255,255,255,.5);color:#fff;background:transparent;border-radius:10px;padding:10px 28px;font-weight:700;font-size:14px;font-family:'Cairo',sans-serif;cursor:pointer;text-decoration:none;transition:.2s}
+.f-top .ct2:hover{border-color:#fff;background:rgba(255,255,255,.1)}
 
-      /* ===== HALLS SECTION ===== */
-      .halls-section {
-        padding: 80px 0;
-        background: var(--cream);
-      }
-      .filter-bar {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        margin-bottom: 36px;
-        justify-content: center;
-      }
-      .filter-btn {
-        background: white;
-        border: 2px solid #e8e0f0;
-        color: var(--ink);
-        font-family: "Cairo", sans-serif;
-        font-weight: 700;
-        font-size: 13px;
-        padding: 8px 20px;
-        border-radius: 50px;
-        cursor: pointer;
-        transition: all 0.2s;
-      }
-      .filter-btn:hover,
-      .filter-btn.active {
-        background: var(--purple);
-        border-color: var(--purple);
-        color: white;
-      }
-      .filter-btn.reset {
-        background: #fee;
-        border-color: #fcc;
-        color: #c33;
-      }
-      .filter-btn.reset:hover {
-        background: #c33;
-        border-color: #c33;
-        color: white;
-      }
+/* footer main */
+.f-main{padding:50px 0 30px}
+.fcont{width:100%;max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:2fr 1fr 1fr 1.6fr;gap:32px}
+@media(max-width:900px){.fcont{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.fcont{grid-template-columns:1fr}}
 
-      .hall-card {
-        background: white;
-        border-radius: 20px;
-        overflow: hidden;
-        box-shadow: var(--shadow-sm);
-        transition: all 0.3s ease;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-      }
-      .hall-card:hover {
-        transform: translateY(-8px);
-        box-shadow: var(--shadow-lg);
-      }
-      .hall-card-img {
-        height: 210px;
-        object-fit: cover;
-        width: 100%;
-      }
-      .hall-card-body {
-        padding: 20px;
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-      }
-      .hall-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        background: rgba(107, 47, 160, 0.08);
-        color: var(--purple);
-        font-size: 12px;
-        font-weight: 700;
-        padding: 4px 12px;
-        border-radius: 50px;
-        margin-bottom: 10px;
-      }
-      .hall-name {
-        font-size: 17px;
-        font-weight: 900;
-        color: var(--ink);
-        margin-bottom: 6px;
-      }
-      .stars {
-        color: var(--gold);
-        font-size: 13px;
-        margin-bottom: 10px;
-      }
-      .hall-meta {
-        display: flex;
-        gap: 12px;
-        font-size: 12px;
-        color: #888;
-        font-weight: 600;
-        margin-bottom: 12px;
-      }
-      .hall-price {
-        font-size: 14px;
-        font-weight: 800;
-        color: var(--purple);
-        margin-bottom: 14px;
-      }
-      .hall-price span {
-        color: var(--gold);
-        font-size: 19px;
-      }
-      .btn-book {
-        background: linear-gradient(135deg, var(--gold), #f0c040);
-        color: var(--ink);
-        font-family: "Cairo", sans-serif;
-        font-weight: 900;
-        font-size: 14px;
-        border: none;
-        border-radius: 10px;
-        padding: 11px 20px;
-        width: 100%;
-        cursor: pointer;
-        transition: all 0.25s;
-        margin-top: auto;
-      }
-      .btn-book:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(212, 160, 23, 0.45);
-      }
+.f-brand .logo-big{font-size:32px;font-weight:900;color:#fff;margin-bottom:4px}
+.f-brand .logo-en{font-size:10px;color:var(--gold);font-weight:700;letter-spacing:2px;margin-bottom:14px}
+.f-brand p{font-size:13px;line-height:1.85;color:rgba(255,255,255,.5);margin-bottom:18px}
+.socs{display:flex;gap:9px;flex-wrap:wrap}
+.sb{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;text-decoration:none;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.12);transition:.25s}
+.sb:hover{transform:translateY(-3px)}
+.sb.tw:hover{background:#1da1f2;border-color:#1da1f2}
+.sb.ig:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);border-color:transparent}
+.sb.sn:hover{background:#fffc00;border-color:#fffc00;color:#333}
+.sb.wa:hover{background:#25d366;border-color:#25d366}
 
-      /* ===== OFFICIANT SECTION ===== */
-      .officiant-section {
-        padding: 80px 0;
-        background: white;
-      }
-      .officiant-card {
-        background: var(--cream);
-        border-radius: 24px;
-        overflow: hidden;
-        box-shadow: var(--shadow-md);
-      }
-      .officiant-img {
-        height: 100%;
-        min-height: 370px;
-        object-fit: cover;
-        width: 100%;
-      }
-      .officiant-content {
-        padding: 44px 38px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .officiant-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: rgba(212, 160, 23, 0.12);
-        color: var(--gold);
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 2px;
-        padding: 5px 14px;
-        border-radius: 50px;
-        border: 1px solid rgba(212, 160, 23, 0.3);
-        margin-bottom: 18px;
-        width: fit-content;
-      }
-      .officiant-title {
-        font-size: 30px;
-        font-weight: 900;
-        color: var(--ink);
-        margin-bottom: 14px;
-        line-height: 1.3;
-      }
-      .officiant-desc {
-        color: #666;
-        font-size: 14px;
-        line-height: 1.8;
-        margin-bottom: 22px;
-      }
-      .check-item {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 12px;
-        font-weight: 700;
-        font-size: 14px;
-        color: var(--ink);
-      }
-      .check-item i {
-        color: var(--emerald);
-        font-size: 17px;
-        min-width: 22px;
-      }
-      .btn-officiant {
-        background: var(--purple);
-        color: white;
-        font-family: "Cairo", sans-serif;
-        font-weight: 800;
-        font-size: 15px;
-        border: none;
-        border-radius: 12px;
-        padding: 13px 28px;
-        cursor: pointer;
-        transition: all 0.25s;
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        margin-top: 6px;
-        width: fit-content;
-      }
-      .btn-officiant:hover {
-        background: var(--purple-dark);
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(107, 47, 160, 0.4);
-      }
+.fh{font-size:14px;font-weight:800;color:#fff;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid rgba(212,160,23,.25);display:flex;align-items:center;gap:8px}
+.fh i{color:var(--gold)}
+.fl-list{list-style:none;padding:0}
+.fl-list li{margin-bottom:9px}
+.fl-list a{color:rgba(255,255,255,.5);text-decoration:none;font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;transition:color .2s;border-radius:6px;padding:2px 0}
+.fl-list a:hover{color:var(--gold)}
+.fl-list a i{font-size:9px;color:var(--gold);opacity:.6}
 
-      /* ===== SERVICES CAROUSEL ===== */
-      .services-section {
-        padding: 80px 0;
-        background: var(--cream);
-      }
-      .carousel-wrapper {
-        position: relative;
-      }
-      .services-track {
-        display: flex;
-        gap: 14px;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding: 10px 4px 20px;
-      }
-      .services-track::-webkit-scrollbar {
-        display: none;
-      }
-      .service-tile {
-        flex: 0 0 136px;
-        background: white;
-        border-radius: 16px;
-        padding: 22px 14px;
-        text-align: center;
-        scroll-snap-align: start;
-        box-shadow: var(--shadow-sm);
-        cursor: pointer;
-        transition: all 0.25s;
-        border: 2px solid transparent;
-      }
-      .service-tile:hover {
-        transform: translateY(-5px);
-        border-color: var(--gold);
-        box-shadow: 0 10px 30px rgba(212, 160, 23, 0.2);
-      }
-      .service-tile i {
-        font-size: 28px;
-        color: var(--purple);
-        margin-bottom: 10px;
-        display: block;
-        transition: color 0.2s;
-      }
-      .service-tile:hover i {
-        color: var(--gold);
-      }
-      .service-tile span {
-        font-size: 12px;
-        font-weight: 700;
-        color: var(--ink);
-        display: block;
-      }
-      .carousel-btn {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 42px;
-        height: 42px;
-        border-radius: 50%;
-        background: white;
-        border: 2px solid #e8e0f0;
-        color: var(--purple);
-        font-size: 15px;
-        cursor: pointer;
-        z-index: 2;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: var(--shadow-sm);
-        transition: all 0.2s;
-      }
-      .carousel-btn:hover {
-        background: var(--purple);
-        border-color: var(--purple);
-        color: white;
-      }
-      .carousel-btn.prev {
-        right: -21px;
-      }
-      .carousel-btn.next {
-        left: -21px;
-      }
+.fc-item{display:flex;align-items:flex-start;gap:11px;margin-bottom:14px;font-size:13px;color:rgba(255,255,255,.55);font-weight:600}
+.fc-item i{color:var(--gold);margin-top:2px;min-width:16px;font-size:14px}
 
-      /* ===== STATS SECTION ===== */
-      .stats-section {
-        padding: 80px 0;
-        background: var(--emerald);
-        position: relative;
-        overflow: hidden;
-      }
-      .stats-section::before {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 600px;
-        height: 600px;
-        background: radial-gradient(
-          circle,
-          rgba(212, 160, 23, 0.14) 0%,
-          transparent 70%
-        );
-        pointer-events: none;
-      }
-      .stat-item {
-        text-align: center;
-        padding: 28px 18px;
-      }
-      .stat-icon {
-        font-size: 34px;
-        color: var(--gold);
-        margin-bottom: 14px;
-        opacity: 0.8;
-      }
-      .stat-number {
-        font-size: clamp(38px, 5vw, 56px);
-        font-weight: 900;
-        color: var(--gold);
-        line-height: 1;
-        margin-bottom: 6px;
-      }
-      .stat-label {
-        font-size: 14px;
-        color: rgba(255, 255, 255, 0.8);
-        font-weight: 600;
-      }
+/* stats bar */
+.f-stats{background:rgba(212,160,23,.06);border-top:1px solid rgba(212,160,23,.12);border-bottom:1px solid rgba(212,160,23,.12);padding:24px 0}
+.f-stats .scont{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+@media(max-width:700px){.f-stats .scont{grid-template-columns:repeat(2,1fr)}}
+.stat-n{font-size:28px;font-weight:900;color:var(--gold)}
+.stat-l{font-size:12px;color:rgba(255,255,255,.5);font-weight:600;margin-top:2px}
 
-      /* ===== TESTIMONIALS ===== */
-      .testimonials-section {
-        padding: 80px 0;
-        background: white;
-      }
-      .testimonial-card {
-        background: var(--cream);
-        border-radius: 20px;
-        padding: 30px 26px;
-        box-shadow: var(--shadow-sm);
-        transition: all 0.3s;
-        height: 100%;
-        border: 2px solid transparent;
-      }
-      .testimonial-card:hover {
-        transform: translateY(-5px);
-        border-color: var(--gold);
-        box-shadow: var(--shadow-md);
-      }
-      .testimonial-stars {
-        color: var(--gold);
-        font-size: 14px;
-        margin-bottom: 12px;
-      }
-      .testimonial-text {
-        font-size: 14px;
-        color: #555;
-        line-height: 1.8;
-        font-weight: 600;
-        margin-bottom: 18px;
-        font-style: italic;
-      }
-      .testimonial-text::before {
-        content: '"';
-        color: var(--gold);
-        font-size: 28px;
-        line-height: 0;
-        vertical-align: -10px;
-        margin-left: 4px;
-      }
-      .testimonial-text::after {
-        content: '"';
-        color: var(--gold);
-        font-size: 28px;
-        line-height: 0;
-        vertical-align: -10px;
-        margin-right: 4px;
-      }
-      .testimonial-author {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .testimonial-avatar {
-        width: 48px;
-        height: 48px;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 3px solid var(--gold);
-      }
-      .testimonial-name {
-        font-weight: 800;
-        font-size: 14px;
-        color: var(--ink);
-      }
-      .testimonial-city {
-        font-size: 11px;
-        color: #888;
-        font-weight: 600;
-      }
+/* bottom bar */
+.f-bot{padding:18px 24px;text-align:center;background:rgba(0,0,0,.3);font-size:12px;color:rgba(255,255,255,.35);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;max-width:100%}
+.f-bot a{color:rgba(255,255,255,.45);text-decoration:none;margin:0 8px;transition:.2s}
+.f-bot a:hover{color:var(--gold)}
 
-      /* ===== FOOTER ===== */
-      footer {
-        background: var(--emerald);
-        color: rgba(255, 255, 255, 0.85);
-        padding: 70px 0 0;
-      }
-      .footer-logo-text {
-        font-size: 30px;
-        font-weight: 900;
-        color: white;
-      }
-      .footer-desc {
-        font-size: 13px;
-        line-height: 1.8;
-        color: rgba(255, 255, 255, 0.62);
-        margin: 10px 0 18px;
-      }
-      .footer-socials {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-      }
-      .social-btn {
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 15px;
-        transition: all 0.25s;
-        text-decoration: none;
-      }
-      .social-btn.twitter {
-        background: rgba(255, 255, 255, 0.1);
-        color: white;
-      }
-      .social-btn.twitter:hover {
-        background: #1da1f2;
-      }
-      .social-btn.instagram {
-        background: rgba(255, 255, 255, 0.1);
-        color: white;
-      }
-      .social-btn.instagram:hover {
-        background: #e1306c;
-      }
-      .social-btn.snapchat {
-        background: rgba(255, 255, 255, 0.1);
-        color: white;
-      }
-      .social-btn.snapchat:hover {
-        background: #fffc00;
-        color: #333;
-      }
-      .social-btn.whatsapp {
-        background: rgba(255, 255, 255, 0.1);
-        color: white;
-      }
-      .social-btn.whatsapp:hover {
-        background: #25d366;
-      }
-      .footer-heading {
-        font-size: 15px;
-        font-weight: 800;
-        color: white;
-        margin-bottom: 18px;
-        padding-bottom: 10px;
-        border-bottom: 2px solid rgba(212, 160, 23, 0.3);
-      }
-      .footer-links {
-        list-style: none;
-        padding: 0;
-      }
-      .footer-links li {
-        margin-bottom: 9px;
-      }
-      .footer-links a {
-        color: rgba(255, 255, 255, 0.62);
-        text-decoration: none;
-        font-size: 13px;
-        font-weight: 600;
-        transition: color 0.2s;
-        display: flex;
-        align-items: center;
-        gap: 7px;
-      }
-      .footer-links a:hover {
-        color: var(--gold);
-      }
-      .footer-contact-item {
-        display: flex;
-        align-items: flex-start;
-        gap: 11px;
-        margin-bottom: 13px;
-        font-size: 13px;
-        color: rgba(255, 255, 255, 0.62);
-        font-weight: 600;
-      }
-      .footer-contact-item i {
-        color: var(--gold);
-        margin-top: 2px;
-        min-width: 15px;
-      }
-      .footer-bottom {
-        background: rgba(0, 0, 0, 0.2);
-        margin-top: 50px;
-        padding: 17px 0;
-        text-align: center;
-        font-size: 12px;
-        color: rgba(255, 255, 255, 0.45);
-      }
-      .footer-bottom a {
-        color: rgba(255, 255, 255, 0.55);
-        text-decoration: none;
-        margin: 0 10px;
-        transition: color 0.2s;
-      }
-      .footer-bottom a:hover {
-        color: var(--gold);
-      }
+/* WA */
+.wa{position:fixed;bottom:26px;left:26px;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;text-decoration:none;z-index:998;box-shadow:0 4px 18px rgba(37,211,102,.5);animation:wap 2.5s infinite}
+.wa:hover{color:#fff;transform:scale(1.1);animation:none}
+@keyframes wap{0%,100%{box-shadow:0 4px 18px rgba(37,211,102,.5)}50%{box-shadow:0 4px 40px rgba(37,211,102,.8),0 0 0 12px rgba(37,211,102,.07)}}
+</style>
+</head>
+<body>
 
-      /* ===== WHATSAPP FLOAT ===== */
-      .whatsapp-float {
-        position: fixed;
-        bottom: 28px;
-        left: 28px;
-        width: 58px;
-        height: 58px;
-        background: #25d366;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        font-size: 26px;
-        text-decoration: none;
-        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
-        z-index: 999;
-        animation: pulse-wa 2.2s infinite;
-        transition: transform 0.2s;
-      }
-      .whatsapp-float:hover {
-        color: white;
-        transform: scale(1.1);
-        animation: none;
-      }
-      @keyframes pulse-wa {
-        0%,
-        100% {
-          box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
-        }
-        50% {
-          box-shadow:
-            0 4px 40px rgba(37, 211, 102, 0.8),
-            0 0 0 12px rgba(37, 211, 102, 0.08);
-        }
-      }
-
-      /* ===== NO RESULTS ===== */
-      #noResults {
-        display: none;
-        text-align: center;
-        padding: 60px 0;
-      }
-      #noResults i {
-        font-size: 46px;
-        color: #ddd;
-        margin-bottom: 14px;
-        display: block;
-      }
-      #noResults h5 {
-        color: #aaa;
-        font-weight: 700;
-      }
-    </style>
-  </head>
-  <body>
-    <!-- ===== NAVBAR — Image 3 exact layout ===== -->
-    <nav id="navbar">
-      <div class="navbar-inner">
-        <!-- Logo (right in RTL) -->
-        <a class="nav-logo" href="#">
-          <svg
-            width="48"
-            height="48"
-            viewBox="0 0 200 200"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <defs>
-              <radialGradient id="lgBg" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#4a1f74" />
-                <stop offset="100%" stop-color="#6B2FA0" />
-              </radialGradient>
-              <filter id="lglow">
-                <feGaussianBlur stdDeviation="3" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-            <circle
-              cx="100"
-              cy="100"
-              r="95"
-              fill="url(#lgBg)"
-              stroke="#D4A017"
-              stroke-width="3"
-            />
-            <polygon
-              points="100,28 116,56 100,66 84,56"
-              fill="#D4A017"
-              filter="url(#lglow)"
-            />
-            <polygon points="156,58 172,43 177,64 161,73" fill="#e74c3c" />
-            <polygon points="44,53 33,38 23,59 39,67" fill="#2ecc71" />
-            <polygon points="161,108 180,98 180,120 163,124" fill="#3498db" />
-            <line
-              x1="100"
-              y1="66"
-              x2="100"
-              y2="132"
-              stroke="#D4A017"
-              stroke-width="1.5"
-              stroke-dasharray="4,3"
-              opacity="0.7"
-            />
-            <line
-              x1="161"
-              y1="73"
-              x2="126"
-              y2="114"
-              stroke="#e74c3c"
-              stroke-width="1.5"
-              stroke-dasharray="4,3"
-              opacity="0.6"
-            />
-            <line
-              x1="39"
-              y1="67"
-              x2="79"
-              y2="111"
-              stroke="#2ecc71"
-              stroke-width="1.5"
-              stroke-dasharray="4,3"
-              opacity="0.6"
-            />
-            <text
-              x="100"
-              y="163"
-              text-anchor="middle"
-              font-family="Cairo,Arial"
-              font-size="30"
-              font-weight="900"
-              fill="#ffffff"
-            >
-              أمر
-            </text>
-            <text
-              x="100"
-              y="181"
-              text-anchor="middle"
-              font-family="Cairo,Arial"
-              font-size="9"
-              font-weight="600"
-              fill="#D4A017"
-              letter-spacing="1"
-            >
-              لقطاع الأعمال
-            </text>
-          </svg>
-          <div>
-            <div class="nav-logo-text">أمر</div>
-            <div class="nav-logo-sub">AMR PLATFORM</div>
-          </div>
-        </a>
-
-        <!-- Center nav links -->
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#halls">Booking event halls</a></li>
-        </ul>
-
-        <!-- Right CTA buttons (matches image 3) -->
-        <div class="nav-ctas" id="navCtas">
-          <a href="#" class="btn-nav-login">Log in</a>
-          <a href="#contact" class="btn-nav-register">Register as a company</a>
-        </div>
-
-        <button class="navbar-toggler-custom" id="navToggle">
-          <i class="fas fa-bars"></i>
-        </button>
-      </div>
-    </nav>
-
-    <!-- ===== HERO ===== -->
-    <section class="hero" id="home">
-      <!-- Background slides -->
-      <div class="hero-bg-layer">
-        <div
-          class="hero-slide active"
-          style="
-            background-image: url(&quot;https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1920&q=80&quot;);
-          "
-        ></div>
-        <div
-          class="hero-slide"
-          style="
-            background-image: url(&quot;https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=1920&q=80&quot;);
-          "
-        ></div>
-        <div
-          class="hero-slide"
-          style="
-            background-image: url(&quot;https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1920&q=80&quot;);
-          "
-        ></div>
-        <div
-          class="hero-slide"
-          style="
-            background-image: url(&quot;https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1920&q=80&quot;);
-          "
-        ></div>
-      </div>
-
-      <!-- Gradient overlay -->
-      <div class="hero-overlay"></div>
-
-      <!-- Floating icons layer (4 themes, swapped per slide) -->
-      <div class="icons-layer" id="iconsLayer">
-        <i class="float-icon fas fa-crown visible"></i>
-        <i class="float-icon fas fa-star visible"></i>
-        <i class="float-icon fas fa-heart visible"></i>
-        <i class="float-icon fas fa-music visible"></i>
-        <i class="float-icon fas fa-camera visible"></i>
-        <i class="float-icon fas fa-certificate visible"></i>
-        <i class="float-icon fas fa-gem visible"></i>
-        <i class="float-icon fas fa-glass-cheers visible"></i>
-      </div>
-
-      <!-- Hero content -->
-      <div class="hero-content container px-3">
-
-        <h1 class="hero-title">
-          كل خدمات <span class="gold-word">مناسبتك</span>
-          <br >
-          في مكان واحد
-        </h1>
-        <p class="hero-sub">
-          من حجز القاعات الفاخرة إلى المأذون الشرعي وكل الخدمات المرافقة<br />
-          نجعل مناسبتك لحظة لا تُنسى بكل سهولة واحترافية
-        </p>
-
-         <!-- Search bar -->
-        <div class="search-card">
-          <div class="row g-3 align-items-end">
-            <div class="col-6 col-md-3">
-              <label class="search-label"
-                ><i class="fas fa-map-marker-alt me-1"></i> المدينة</label
-              >
-              <select id="filterCity">
-                <option value="">كل المدن</option>
-                <option>الرياض</option>
-                <option>جدة</option>
-                <option>مكة المكرمة</option>
-                <option>المدينة المنورة</option>
-                <option>الدمام</option>
-                <option>الخبر</option>
-                <option>أبها</option>
-                <option>تبوك</option>
-              </select>
-            </div>
-            <div class="col-6 col-md-3">
-              <label class="search-label"
-                ><i class="fas fa-building me-1"></i> نوع القاعة</label
-              >
-              <select id="filterType">
-                <option value="">كل الأنواع</option>
-                <option value="hall">قاعة مناسبات</option>
-                <option value="rest">استراحة</option>
-                <option value="chalet">شاليه</option>
-                <option value="meeting">قاعة اجتماعات</option>
-              </select>
-            </div>
-            <div class="col-6 col-md-3">
-              <label class="search-label"
-                ><i class="fas fa-tag me-1"></i> نطاق السعر</label
-              >
-              <select id="filterPrice">
-                <option value="">كل الأسعار</option>
-                <option>أقل من 3,000 ريال</option>
-                <option>3,000 – 6,000 ريال</option>
-                <option>6,000 – 10,000 ريال</option>
-                <option>أكثر من 10,000 ريال</option>
-              </select>
-            </div>
-            <div class="col-6 col-md-3">
-              <label class="search-label"
-                ><i class="fas fa-calendar me-1"></i> التاريخ</label
-              >
-              <input type="date" id="filterDate" />
-            </div>
-            <div class="col-12">
-              <button class="btn-search" onclick="doSearch()">
-                <i class="fas fa-search me-2"></i> ابحث عن قاعتك المثالية
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Category cards -->
-        <div class="category-cards">
-          <a
-            href="#halls"
-            class="cat-card active"
-            onclick="filterCategory('hall', this)"
-          >
-            <i class="fas fa-crown"></i>
-            <h6>قاعات المناسبات</h6>
-            <p>أفخم القاعات الملكية</p>
-          </a>
-          <a
-            href="#halls"
-            class="cat-card"
-            onclick="filterCategory('rest', this)"
-          >
-            <i class="fas fa-tree"></i>
-            <h6>الاستراحات</h6>
-            <p>مساحات خضراء هادئة</p>
-          </a>
-          <a
-            href="#halls"
-            class="cat-card"
-            onclick="filterCategory('chalet', this)"
-          >
-            <i class="fas fa-water"></i>
-            <h6>الشاليهات</h6>
-            <p>إطلالات رائعة وخصوصية</p>
-          </a>
-          <a
-            href="#halls"
-            class="cat-card"
-            onclick="filterCategory('meeting', this)"
-          >
-            <i class="fas fa-briefcase"></i>
-            <h6>قاعات الاجتماعات</h6>
-            <p>بيئة أعمال احترافية</p>
-          </a>
-        </div>
-      </div>
-
-      <!-- Slide dots -->
-      <div class="slide-dots">
-        <button class="dot active" onclick="goSlide(0)"></button>
-        <button class="dot" onclick="goSlide(1)"></button>
-        <button class="dot" onclick="goSlide(2)"></button>
-        <button class="dot" onclick="goSlide(3)"></button>
-      </div>
-    </section>
-
-    <!-- ===== FOOTER ===== -->
-    <footer id="contact">
-      <div class="container">
-        <div class="row g-5">
-          <div class="col-lg-4 col-md-6">
-            <div class="d-flex align-items-center gap-3 mb-3">
-              <svg
-                width="46"
-                height="46"
-                viewBox="0 0 200 200"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <defs>
-                  <radialGradient id="fgBg" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#1a6b48" />
-                    <stop offset="100%" stop-color="#0E3D2A" />
-                  </radialGradient>
-                </defs>
-                <circle
-                  cx="100"
-                  cy="100"
-                  r="95"
-                  fill="url(#fgBg)"
-                  stroke="#D4A017"
-                  stroke-width="3"
-                />
-                <polygon points="100,30 115,55 100,65 85,55" fill="#D4A017" />
-                <polygon points="155,60 170,45 175,65 160,75" fill="#e74c3c" />
-                <polygon points="45,55 35,40 25,60 40,68" fill="#2ecc71" />
-                <line
-                  x1="100"
-                  y1="65"
-                  x2="100"
-                  y2="130"
-                  stroke="#D4A017"
-                  stroke-width="1.5"
-                  stroke-dasharray="4,3"
-                  opacity="0.7"
-                />
-                <line
-                  x1="160"
-                  y1="75"
-                  x2="125"
-                  y2="115"
-                  stroke="#e74c3c"
-                  stroke-width="1.5"
-                  stroke-dasharray="4,3"
-                  opacity="0.6"
-                />
-                <line
-                  x1="40"
-                  y1="68"
-                  x2="78"
-                  y2="112"
-                  stroke="#2ecc71"
-                  stroke-width="1.5"
-                  stroke-dasharray="4,3"
-                  opacity="0.6"
-                />
-                <text
-                  x="100"
-                  y="162"
-                  text-anchor="middle"
-                  font-family="Cairo,Arial"
-                  font-size="30"
-                  font-weight="900"
-                  fill="#ffffff"
-                >
-                  أمر
-                </text>
-                <text
-                  x="100"
-                  y="180"
-                  text-anchor="middle"
-                  font-family="Cairo,Arial"
-                  font-size="9"
-                  font-weight="600"
-                  fill="#D4A017"
-                  letter-spacing="1"
-                >
-                  لقطاع الأعمال
-                </text>
-              </svg>
-              <div>
-                <div class="footer-logo-text">أمر</div>
-                <div
-                  style="
-                    font-size: 10px;
-                    color: var(--gold);
-                    font-weight: 700;
-                    letter-spacing: 1px;
-                  "
-                >
-                  AMR PLATFORM
-                </div>
-              </div>
-            </div>
-            <p class="footer-desc">
-              منصة أمر هي الوجهة الأولى لحجز قاعات المناسبات والخدمات المرافقة
-              في المملكة العربية السعودية.
-            </p>
-            <div class="footer-socials">
-              <a
-                href="https://twitter.com"
-                class="social-btn twitter"
-                target="_blank"
-                ><i class="fab fa-x-twitter"></i
-              ></a>
-              <a
-                href="https://instagram.com"
-                class="social-btn instagram"
-                target="_blank"
-                ><i class="fab fa-instagram"></i
-              ></a>
-              <a
-                href="https://snapchat.com"
-                class="social-btn snapchat"
-                target="_blank"
-                ><i class="fab fa-snapchat"></i
-              ></a>
-              <a
-                href="https://wa.me/966500000000"
-                class="social-btn whatsapp"
-                target="_blank"
-                ><i class="fab fa-whatsapp"></i
-              ></a>
-            </div>
-          </div>
-          <div class="col-lg-2 col-md-6 col-6">
-            <div class="footer-heading">روابط سريعة</div>
-            <ul class="footer-links">
-              <li>
-                <a href="#"><i class="fas fa-chevron-left"></i> الرئيسية</a>
-              </li>
-              <li>
-                <a href="#halls"
-                  ><i class="fas fa-chevron-left"></i> حجز القاعات</a
-                >
-              </li>
-              <li>
-                <a href="#officiant"
-                  ><i class="fas fa-chevron-left"></i> المأذون الشرعي</a
-                >
-              </li>
-              <li>
-                <a href="#services"
-                  ><i class="fas fa-chevron-left"></i> الخدمات</a
-                >
-              </li>
-              <li>
-                <a href="#contact"
-                  ><i class="fas fa-chevron-left"></i> تواصل معنا</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="col-lg-2 col-md-6 col-6">
-            <div class="footer-heading">خدماتنا</div>
-            <ul class="footer-links">
-              <li>
-                <a href="#"
-                  ><i class="fas fa-chevron-left"></i> قاعات الأفراح</a
-                >
-              </li>
-              <li>
-                <a href="#"><i class="fas fa-chevron-left"></i> الاستراحات</a>
-              </li>
-              <li>
-                <a href="#"><i class="fas fa-chevron-left"></i> الشاليهات</a>
-              </li>
-              <li>
-                <a href="#"
-                  ><i class="fas fa-chevron-left"></i> قاعات الاجتماعات</a
-                >
-              </li>
-              <li>
-                <a href="#"
-                  ><i class="fas fa-chevron-left"></i> خدمات التصوير</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="col-lg-4 col-md-6">
-            <div class="footer-heading">تواصل معنا</div>
-            <div class="footer-contact-item">
-              <i class="fas fa-map-marker-alt"></i
-              ><span>الرياض، حي العليا، طريق الملك فهد</span>
-            </div>
-            <div class="footer-contact-item">
-              <i class="fas fa-phone-alt"></i
-              ><span dir="ltr">+966 50 000 0000</span>
-            </div>
-            <div class="footer-contact-item">
-              <i class="fas fa-envelope"></i><span>info@amr-platform.sa</span>
-            </div>
-            <div class="footer-contact-item">
-              <i class="fas fa-clock"></i
-              ><span>السبت – الخميس: 9 صباحاً – 10 مساءً</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <div
-          class="container d-flex flex-wrap justify-content-between align-items-center gap-2"
-        >
-          <span>© 2025 منصة أمر — جميع الحقوق محفوظة</span>
-          <div>
-            <a href="#">سياسة الخصوصية</a>
-            <a href="#">الشروط والأحكام</a>
-            <a href="#">سياسة الإلغاء</a>
-          </div>
-        </div>
-      </div>
-    </footer>
-
-    <!-- WhatsApp float -->
-    <a
-      href="https://wa.me/966500000000?text=مرحباً، أود الاستفسار عن حجز قاعة"
-      class="whatsapp-float"
-      target="_blank"
-    >
-      <i class="fab fa-whatsapp"></i>
+<nav id="nav">
+  <div class="ni">
+    <a class="logo" href="#">
+      <div><div class="lt">أمر</div><div class="ls">AMR PLATFORM</div></div>
     </a>
+    <ul class="nlinks">
+      <li><a href="#">الرئيسية</a></li>
+      <li><a href="#">الخدمات</a></li>
+      <li><a href="#">حجز القاعات</a></li>
+    </ul>
+    <div class="nctas">
+      <a href="#" class="btn-l">تسجيل الدخول</a>
+      <a href="#" class="btn-r">سجّل كشركة</a>
+    </div>
+  </div>
+</nav>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
-    <script>
-      /* ===== NAVBAR SCROLL ===== */
-      const navbar = document.getElementById("navbar");
-      window.addEventListener("scroll", () => {
-        navbar.classList.toggle("scrolled", window.scrollY > 60);
-      });
+<section class="hero">
+  <div class="bgl">
+    <div class="bgs on" style="background-image:url('amr/images/wedding-hall.png')"></div>
+    <div class="bgs" style="background-image:url('amr/images/rest-house.png')"></div>
+    <div class="bgs" style="background-image:url('amr/images/chalets.png')"></div>
+    <div class="bgs" style="background-image:url('amr/images/meeting-hal.png')"></div>
+  </div>
+  <div class="bgo"></div>
 
-      /* ===== MOBILE NAV TOGGLE ===== */
-      document.getElementById("navToggle").addEventListener("click", () => {
-        document.getElementById("navLinks").classList.toggle("open");
-        document.getElementById("navCtas").classList.toggle("open");
-      });
+  <div class="fl">
+    <i class="fi fas fa-crown"></i>
+    <i class="fi fas fa-star"></i>
+    <i class="fi fas fa-heart"></i>
+    <i class="fi fas fa-gem"></i>
+    <i class="fi fas fa-music"></i>
+    <i class="fi fas fa-certificate"></i>
+  </div>
 
-      /* ===== SMOOTH SCROLL ===== */
-      document.querySelectorAll('a[href^="#"]').forEach((a) => {
-        a.addEventListener("click", (e) => {
-          const id = a.getAttribute("href");
-          if (id === "#") return;
-          const target = document.querySelector(id);
-          if (target) {
-            e.preventDefault();
-            window.scrollTo({
-              top: target.getBoundingClientRect().top + window.scrollY - 72,
-              behavior: "smooth",
-            });
-          }
-        });
-      });
+  <div class="hb">
+    <div class="sc">
+      <div class="sr">
+        <div class="sg">
+          <label class="sl"><i class="fas fa-map-marker-alt"></i> المدينة</label>
+          <select>
+            <option>كل المدن</option><option>الرياض</option><option>جدة</option>
+            <option>مكة المكرمة</option><option>الدمام</option><option>أبها</option>
+          </select>
+        </div>
+        <div class="sg">
+          <label class="sl"><i class="fas fa-building"></i> نوع القاعة</label>
+          <select>
+            <option>كل الأنواع</option><option>قاعة مناسبات</option>
+            <option>استراحة</option><option>شاليه</option><option>قاعة اجتماعات</option>
+          </select>
+        </div>
+        <div class="sg">
+          <label class="sl"><i class="fas fa-tag"></i> نطاق السعر</label>
+          <select>
+            <option>كل الأسعار</option><option>أقل من 3,000 ريال</option>
+            <option>3,000 – 6,000 ريال</option><option>أكثر من 10,000 ريال</option>
+          </select>
+        </div>
+        <div class="sg">
+          <label class="sl"><i class="fas fa-calendar"></i> التاريخ</label>
+          <input type="date">
+        </div>
+      </div>
+      <button class="bsf"><i class="fas fa-search" style="margin-left:8px"></i>ابحث عن قاعتك المثالية</button>
+    </div>
 
-      /* ===== HERO SLIDESHOW ===== */
-      const slides = document.querySelectorAll(".hero-slide");
-      const dots = document.querySelectorAll(".dot");
-      const icons = document.querySelectorAll(".float-icon");
-      let current = 0;
-      let autoTimer;
+    <div class="ht">
+      <h1 class="htitle">كل خدمات <span class="gw">مناسبتك</span><br>في مكان واحد</h1>
+      <p class="hsub">من حجز القاعات الفاخرة إلى المأذون الشرعي وجميع الخدمات المرافقة<br>نجعل مناسبتك لحظة لا تُنسى بكل سهولة واحترافية</p>
+    </div>
 
-      // 4 icon themes per slide
-      const iconThemes = [
-        [
-          "fa-crown",
-          "fa-star",
-          "fa-heart",
-          "fa-music",
-          "fa-camera",
-          "fa-certificate",
-          "fa-gem",
-          "fa-glass-cheers",
-        ],
-        [
-          "fa-building",
-          "fa-key",
-          "fa-map-marker-alt",
-          "fa-couch",
-          "fa-door-open",
-          "fa-city",
-          "fa-landmark",
-          "fa-hotel",
-        ],
-        [
-          "fa-tree",
-          "fa-leaf",
-          "fa-water",
-          "fa-mountain",
-          "fa-sun",
-          "fa-wind",
-          "fa-feather",
-          "fa-seedling",
-        ],
-        [
-          "fa-briefcase",
-          "fa-laptop",
-          "fa-handshake",
-          "fa-chart-line",
-          "fa-users",
-          "fa-award",
-          "fa-shield-alt",
-          "fa-lightbulb",
-        ],
-      ];
+    <div class="cg">
+      <a href="#" class="cc on" onclick="go(0);return false">
+        <i class="fas fa-crown"></i><h6>قاعات المناسبات</h6><p>أفخم القاعات الملكية</p>
+      </a>
+      <a href="#" class="cc" onclick="go(1);return false">
+        <i class="fas fa-tree"></i><h6>الاستراحات</h6><p>مساحات خضراء هادئة</p>
+      </a>
+      <a href="#" class="cc" onclick="go(2);return false">
+        <i class="fas fa-swimming-pool"></i><h6>الشاليهات</h6><p>إطلالات رائعة وخصوصية</p>
+      </a>
+      <a href="#" class="cc" onclick="go(3);return false">
+        <i class="fas fa-briefcase"></i><h6>قاعات الاجتماعات</h6><p>بيئة أعمال احترافية</p>
+      </a>
+    </div>
+  </div>
 
-      function goSlide(n) {
-        slides[current].classList.remove("active");
-        dots[current].classList.remove("active");
+  <div class="dots">
+    <button class="dot on" onclick="go(0)"></button>
+    <button class="dot" onclick="go(1)"></button>
+    <button class="dot" onclick="go(2)"></button>
+    <button class="dot" onclick="go(3)"></button>
+  </div>
+</section>
 
-        // Fade out icons
-        icons.forEach((ic) => ic.classList.remove("visible"));
+<footer>
+  <div class="f-top">
+    <h3>هل أنت صاحب قاعة أو استراحة؟</h3>
+    <p>انضم إلى منصة أمر وابدأ استقبال الحجوزات فوراً</p>
+    <div class="cta-row">
+      <a href="#" class="ct1"><i class="fas fa-plus" style="margin-left:6px"></i>سجّل مكانك الآن</a>
+      <a href="#" class="ct2"><i class="fas fa-phone" style="margin-left:6px"></i>تواصل معنا</a>
+    </div>
+  </div>
 
-        current = (n + slides.length) % slides.length;
+  <div class="f-stats">
+    <div class="scont">
+      <div><div class="stat-n">+500</div><div class="stat-l">قاعة مسجّلة</div></div>
+      <div><div class="stat-n">+12K</div><div class="stat-l">حجز ناجح</div></div>
+      <div><div class="stat-n">+30</div><div class="stat-l">مدينة مغطّاة</div></div>
+      <div><div class="stat-n">98%</div><div class="stat-l">رضا العملاء</div></div>
+    </div>
+  </div>
 
-        slides[current].classList.add("active");
-        dots[current].classList.add("active");
+  <div class="f-main">
+    <div class="fcont">
+      <div class="f-brand">
+        <div class="logo-big">أمر</div>
+        <div class="logo-en">AMR PLATFORM</div>
+        <p>المنصة الأولى في المملكة لحجز قاعات المناسبات والاستراحات والشاليهات وقاعات الاجتماعات بكل سهولة واحترافية.</p>
+        <div class="socs">
+          <a class="sb tw"><i class="fab fa-x-twitter"></i></a>
+          <a class="sb ig"><i class="fab fa-instagram"></i></a>
+          <a class="sb sn"><i class="fab fa-snapchat"></i></a>
+          <a class="sb wa"><i class="fab fa-whatsapp"></i></a>
+          <a class="sb" style="hover:background:#0a66c2"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="fh"><i class="fas fa-link"></i>روابط سريعة</div>
+        <ul class="fl-list">
+          <li><a href="#"><i class="fas fa-chevron-left"></i>الرئيسية</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i>حجز القاعات</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i>المأذون الشرعي</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i>خدمات التصوير</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i>من نحن</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fh"><i class="fas fa-th-large"></i>خدماتنا</div>
+        <ul class="fl-list">
+          <li><a href="#"><i class="fas fa-chevron-left"></i>قاعات الأفراح</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i>الاستراحات</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i>الشاليهات</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i>قاعات الاجتماعات</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i>خدمات إضافية</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fh"><i class="fas fa-headset"></i>تواصل معنا</div>
+        <div class="fc-item"><i class="fas fa-map-marker-alt"></i><span>الرياض، حي العليا، طريق الملك فهد</span></div>
+        <div class="fc-item"><i class="fas fa-phone-alt"></i><span dir="ltr">+966 50 000 0000</span></div>
+        <div class="fc-item"><i class="fas fa-envelope"></i><span>info@amr-platform.sa</span></div>
+        <div class="fc-item"><i class="fas fa-clock"></i><span>السبت – الخميس: 9 ص – 10 م</span></div>
+        <div style="margin-top:16px;background:rgba(212,160,23,.1);border:1px solid rgba(212,160,23,.25);border-radius:12px;padding:14px;text-align:center">
+          <div style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:6px">تقييم العملاء</div>
+          <div style="color:var(--gold);font-size:18px;margin-bottom:4px">★★★★★</div>
+          <div style="font-size:13px;font-weight:700;color:#fff">4.9 / 5.0</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        // Swap icons after brief delay
-        setTimeout(() => {
-          const theme = iconThemes[current];
-          icons.forEach((ic, i) => {
-            // Remove all fa- icon classes
-            ic.className = "float-icon fas " + theme[i % theme.length];
-            void ic.offsetWidth;
-            ic.classList.add("visible");
-          });
-        }, 400);
+  <div class="f-bot">
+    <span>© 2025 منصة أمر — جميع الحقوق محفوظة</span>
+    <div>
+      <a href="#">سياسة الخصوصية</a>
+      <a href="#">الشروط والأحكام</a>
+      <a href="#">سياسة الإلغاء</a>
+    </div>
+  </div>
+</footer>
 
-        resetAuto();
-      }
+<a href="https://wa.me/966500000000" class="wa"><i class="fab fa-whatsapp"></i></a>
 
-      function resetAuto() {
-        clearInterval(autoTimer);
-        autoTimer = setInterval(() => goSlide(current + 1), 5000);
-      }
-
-      resetAuto();
-
-      /* ===== FILTER LOGIC ===== */
-      function filterCategory(cat, el) {
-        document
-          .querySelectorAll(".filter-btn")
-          .forEach((b) => b.classList.remove("active"));
-        document
-          .querySelectorAll(".cat-card")
-          .forEach((c) => c.classList.remove("active"));
-        if (el) el.classList.add("active");
-
-        const items = document.querySelectorAll(".hall-item");
-        let vis = 0;
-        items.forEach((item) => {
-          const show = cat === "all" || item.dataset.category === cat;
-          item.style.display = show ? "" : "none";
-          if (show) vis++;
-        });
-        document.getElementById("noResults").style.display =
-          vis === 0 ? "block" : "none";
-      }
-
-      function resetFilters() {
-        document
-          .querySelectorAll(".filter-btn")
-          .forEach((b) => b.classList.remove("active"));
-        document
-          .querySelectorAll(".cat-card")
-          .forEach((c) => c.classList.remove("active"));
-        document.querySelector(".filter-btn").classList.add("active");
-        document
-          .querySelectorAll(".hall-item")
-          .forEach((i) => (i.style.display = ""));
-        document.getElementById("noResults").style.display = "none";
-        ["filterCity", "filterType", "filterPrice", "filterDate"].forEach(
-          (id) => (document.getElementById(id).value = ""),
-        );
-      }
-
-      function doSearch() {
-        const type = document.getElementById("filterType").value;
-        filterCategory(type || "all", null);
-        if (type) {
-          document.querySelectorAll(".filter-btn").forEach((b) => {
-            if (
-              b.getAttribute("onclick") &&
-              b.getAttribute("onclick").includes(`'${type}'`)
-            )
-              b.classList.add("active");
-          });
-        } else {
-          document.querySelector(".filter-btn").classList.add("active");
-        }
-        const hallsSec = document.getElementById("halls");
-        window.scrollTo({
-          top: hallsSec.getBoundingClientRect().top + window.scrollY - 72,
-          behavior: "smooth",
-        });
-      }
-
-      /* ===== CAROUSEL ===== */
-      function scrollCarousel(dir) {
-        document
-          .getElementById("servicesTrack")
-          .scrollBy({ left: dir * -280, behavior: "smooth" });
-      }
-
-      /* ===== STATS ANIMATION ===== */
-      let animated = false;
-      const observer = new IntersectionObserver(
-        (entries) => {
-          if (entries[0].isIntersecting && !animated) {
-            animated = true;
-            document.querySelectorAll(".stat-number").forEach((el, i) => {
-              el.style.opacity = "0";
-              el.style.transform = "translateY(20px)";
-              el.style.transition = "all 0.6s ease";
-              setTimeout(
-                () => {
-                  el.style.opacity = "1";
-                  el.style.transform = "translateY(0)";
-                },
-                i * 120 + 100,
-              );
-            });
-          }
-        },
-        { threshold: 0.3 },
-      );
-      const statsSec = document.querySelector(".stats-section");
-      if (statsSec) observer.observe(statsSec);
-    </script>
-  </body>
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.style.boxShadow=scrollY>60?'0 4px 30px rgba(0,0,0,.5)':'');
+const sl=document.querySelectorAll('.bgs'),dt=document.querySelectorAll('.dot'),cc=document.querySelectorAll('.cc');
+let cur=0,t;
+const themes=[
+  ['fa-crown','fa-ring','fa-heart','fa-gem','fa-music','fa-certificate'],
+  ['fa-tree','fa-leaf','fa-seedling','fa-mountain','fa-sun','fa-feather'],
+  ['fa-swimming-pool','fa-umbrella-beach','fa-water','fa-moon','fa-star','fa-bed'],
+  ['fa-briefcase','fa-laptop','fa-handshake','fa-chart-line','fa-users','fa-lightbulb']
+];
+function go(n){
+  sl[cur].classList.remove('on');dt[cur].classList.remove('on');cc[cur].classList.remove('on');
+  cur=(n+sl.length)%sl.length;
+  sl[cur].classList.add('on');dt[cur].classList.add('on');cc[cur].classList.add('on');
+  const fi=document.querySelectorAll('.fi'),tm=themes[cur];
+  fi.forEach((f,i)=>{f.className='fi fas '+tm[i%tm.length]});
+  clearInterval(t);t=setInterval(()=>go(cur+1),5500);
+}
+t=setInterval(()=>go(cur+1),5500);
+</script>
+</body>
 </html>
