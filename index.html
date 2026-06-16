@@ -1,353 +1,1169 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Cairo',sans-serif;overflow-x:hidden;background:#1e0640}
-:root{--pu:#6B2FA0;--pd:#3a1260;--gold:#D4A017;--glt:#f0c040;--ink:#1e1030}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Cairo", sans-serif;
+        overflow-x: hidden;
+        background: #1e0640;
+      }
+      :root {
+        --pu: #6b2fa0;
+        --pd: #3a1260;
+        --gold: #d4a017;
+        --glt: #f0c040;
+        --ink: #1e1030;
+      }
 
-/* NAV */
-#nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(74,31,116,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,160,23,.2)}
-.ni{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 28px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.lt{font-size:24px;font-weight:900;color:#fff}
-.ls{font-size:9px;color:var(--gold);font-weight:700;letter-spacing:2px}
-.nlinks{display:flex;gap:4px;list-style:none}
-.nlinks a{color:rgba(255,255,255,.85);font-size:14px;font-weight:600;padding:7px 16px;border-radius:8px;text-decoration:none;transition:.2s}
-.nlinks a:hover{background:rgba(255,255,255,.12);color:#fff}
-.nctas{display:flex;gap:10px}
-.btn-l{border:2px solid rgba(255,255,255,.6);color:#fff;background:transparent;border-radius:10px;padding:7px 22px;font-weight:700;font-size:13px;font-family:'Cairo',sans-serif;cursor:pointer;text-decoration:none;transition:.2s}
-.btn-l:hover{background:rgba(255,255,255,.15);color:#fff}
-.btn-r{background:var(--gold);color:var(--ink);border:none;border-radius:10px;padding:7px 22px;font-weight:900;font-size:13px;font-family:'Cairo',sans-serif;cursor:pointer;text-decoration:none;transition:.2s}
-.btn-r:hover{background:var(--glt)}
+      /* ─── NAV ─── */
+      #nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 999;
+        background: rgba(74, 31, 116, 0.97);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(212, 160, 23, 0.2);
+        transition: box-shadow 0.3s;
+      }
+      .ni {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+        padding: 0 28px;
+        gap: 12px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        flex-shrink: 0;
+      }
+      .lt {
+        font-size: 24px;
+        font-weight: 900;
+        color: #fff;
+      }
+      .ls {
+        font-size: 9px;
+        color: var(--gold);
+        font-weight: 700;
+        letter-spacing: 2px;
+      }
+      .nlinks {
+        display: flex;
+        gap: 4px;
+        list-style: none;
+      }
+      .nlinks a {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 14px;
+        font-weight: 600;
+        padding: 7px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: 0.2s;
+        white-space: nowrap;
+      }
+      .nlinks a:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+      }
+      .nctas {
+        display: flex;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+      .btn-l {
+        border: 2px solid rgba(255, 255, 255, 0.6);
+        color: #fff;
+        background: transparent;
+        border-radius: 10px;
+        padding: 7px 22px;
+        font-weight: 700;
+        font-size: 13px;
+        font-family: "Cairo", sans-serif;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.2s;
+        white-space: nowrap;
+      }
+      .btn-l:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+      .btn-r {
+        background: var(--gold);
+        color: var(--ink);
+        border: none;
+        border-radius: 10px;
+        padding: 7px 22px;
+        font-weight: 900;
+        font-size: 13px;
+        font-family: "Cairo", sans-serif;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.2s;
+        white-space: nowrap;
+      }
+      .btn-r:hover {
+        background: var(--glt);
+      }
 
-/* HERO */
-.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 16px 80px;overflow:hidden}
+      /* hamburger */
+      .ham {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 6px;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .ham span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: #fff;
+        border-radius: 2px;
+        transition: 0.3s;
+      }
+      .mob-menu {
+        display: none;
+        flex-direction: column;
+        background: rgba(74, 31, 116, 0.99);
+        padding: 16px 20px 20px;
+        gap: 8px;
+        border-top: 1px solid rgba(212, 160, 23, 0.15);
+      }
+      .mob-menu a {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 14px;
+        font-weight: 600;
+        padding: 10px 14px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: 0.2s;
+      }
+      .mob-menu a:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .mob-menu .mob-ctas {
+        display: flex;
+        gap: 10px;
+        margin-top: 6px;
+      }
+      .mob-menu .mob-ctas .btn-l,
+      .mob-menu .mob-ctas .btn-r {
+        flex: 1;
+        text-align: center;
+      }
+      .mob-open .mob-menu {
+        display: flex;
+      }
 
-/* BG SLIDES — full clear images, very light overlay */
-.bgl{position:absolute;inset:0;z-index:0}
-.bgs{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.8s ease;will-change:opacity}
-.bgs.on{opacity:1}
-.bgs:nth-child(1){animation:kb1 16s ease-in-out infinite alternate}
-.bgs:nth-child(2){animation:kb2 14s ease-in-out infinite alternate}
-.bgs:nth-child(3){animation:kb3 18s ease-in-out infinite alternate}
-.bgs:nth-child(4){animation:kb4 13s ease-in-out infinite alternate}
-@keyframes kb1{from{transform:scale(1.06)}to{transform:scale(1)translate(-10px,-6px)}}
-@keyframes kb2{from{transform:scale(1.08)translate(8px,0)}to{transform:scale(1)translate(-6px,8px)}}
-@keyframes kb3{from{transform:scale(1.05)translate(-5px,4px)}to{transform:scale(1.1)translate(6px,-6px)}}
-@keyframes kb4{from{transform:scale(1.07)translate(0,7px)}to{transform:scale(1)translate(-8px,0)}}
+      /* ─── HERO ─── */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 90px 16px 80px;
+        overflow: hidden;
+      }
+      .bgl {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+      .bgs {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity 1.8s ease;
+        will-change: opacity;
+      }
+      .bgs.on {
+        opacity: 1;
+      }
+      .bgs:nth-child(1) {
+        animation: kb1 16s ease-in-out infinite alternate;
+      }
+      .bgs:nth-child(2) {
+        animation: kb2 14s ease-in-out infinite alternate;
+      }
+      .bgs:nth-child(3) {
+        animation: kb3 18s ease-in-out infinite alternate;
+      }
+      .bgs:nth-child(4) {
+        animation: kb4 13s ease-in-out infinite alternate;
+      }
+      @keyframes kb1 {
+        from {
+          transform: scale(1.06);
+        }
+        to {
+          transform: scale(1) translate(-10px, -6px);
+        }
+      }
+      @keyframes kb2 {
+        from {
+          transform: scale(1.08) translate(8px, 0);
+        }
+        to {
+          transform: scale(1) translate(-6px, 8px);
+        }
+      }
+      @keyframes kb3 {
+        from {
+          transform: scale(1.05) translate(-5px, 4px);
+        }
+        to {
+          transform: scale(1.1) translate(6px, -6px);
+        }
+      }
+      @keyframes kb4 {
+        from {
+          transform: scale(1.07) translate(0, 7px);
+        }
+        to {
+          transform: scale(1) translate(-8px, 0);
+        }
+      }
+      .bgo {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+          to bottom,
+          rgba(20, 5, 50, 0.35) 0%,
+          rgba(30, 6, 64, 0.2) 50%,
+          rgba(20, 5, 50, 0.75) 100%
+        );
+      }
+      .fl {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .fi {
+        position: absolute;
+        color: rgba(255, 255, 255, 0.18);
+        font-size: 32px;
+        animation: fm 9s ease-in-out infinite;
+        filter: drop-shadow(0 0 8px rgba(212, 160, 23, 0.4));
+      }
+      .fi:nth-child(1) {
+        top: 12%;
+        right: 7%;
+        animation-duration: 7s;
+        animation-delay: 0s;
+      }
+      .fi:nth-child(2) {
+        top: 20%;
+        left: 10%;
+        animation-duration: 9s;
+        animation-delay: 1s;
+      }
+      .fi:nth-child(3) {
+        top: 55%;
+        right: 5%;
+        animation-duration: 8s;
+        animation-delay: 2s;
+      }
+      .fi:nth-child(4) {
+        top: 70%;
+        left: 7%;
+        animation-duration: 6s;
+        animation-delay: 0.5s;
+      }
+      .fi:nth-child(5) {
+        top: 36%;
+        right: 18%;
+        animation-duration: 10s;
+        animation-delay: 1.5s;
+      }
+      .fi:nth-child(6) {
+        top: 78%;
+        right: 22%;
+        animation-duration: 7.5s;
+        animation-delay: 3s;
+      }
+      @keyframes fm {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0);
+        }
+        40% {
+          transform: translateY(-20px) rotate(8deg);
+        }
+        70% {
+          transform: translateY(8px) rotate(-5deg);
+        }
+      }
 
-/* VERY LIGHT overlay — just enough to show text, image stays clear */
-.bgo{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(20,5,50,.35) 0%,rgba(30,6,64,.2) 50%,rgba(20,5,50,.75) 100%)}
+      .ticker-wrap {
+        overflow: hidden;
+        width: 100%;
+        margin-top: 10px;
+      }
+      .ticker-text {
+        display: inline-block;
+        white-space: nowrap;
+        font-size: 30px;
+        font-weight: 700;
+        color: #fff;
+        font-family: "Cairo", sans-serif;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
+        line-height: 1.5;
+        animation: ticker 55s linear infinite;
+      }
+      @keyframes ticker {
+        0% {
+          transform: translateX(100%);
+        }
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+      .hb {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        max-width: 860px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+      }
 
-/* floating icons */
-.fl{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-.fi{position:absolute;color:rgba(255,255,255,.18);font-size:32px;animation:fm 9s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(212,160,23,.4))}
-.fi:nth-child(1){top:12%;right:7%;animation-duration:7s;animation-delay:0s}
-.fi:nth-child(2){top:20%;left:10%;animation-duration:9s;animation-delay:1s}
-.fi:nth-child(3){top:55%;right:5%;animation-duration:8s;animation-delay:2s}
-.fi:nth-child(4){top:70%;left:7%;animation-duration:6s;animation-delay:.5s}
-.fi:nth-child(5){top:36%;right:18%;animation-duration:10s;animation-delay:1.5s}
-.fi:nth-child(6){top:78%;right:22%;animation-duration:7.5s;animation-delay:3s}
-@keyframes fm{0%,100%{transform:translateY(0)rotate(0)}40%{transform:translateY(-20px)rotate(8deg)}70%{transform:translateY(8px)rotate(-5deg)}}
+      /* ─── SEARCH BOX ─── */
+      .sc {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        padding: 20px 24px 18px;
+        box-shadow:
+          0 24px 70px rgba(0, 0, 0, 0.5),
+          0 0 0 1px rgba(212, 160, 23, 0.25);
+        margin-bottom: 28px;
+      }
+      .sr {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .sg {
+        display: flex;
+        flex-direction: column;
+      }
+      .sl {
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--pu);
+        letter-spacing: 0.7px;
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .sg select,
+      .sg input {
+        border: 1.5px solid #ddd5f5;
+        border-radius: 10px;
+        padding: 10px 13px;
+        font-family: "Cairo", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+        background: #f7f3ff;
+        width: 100%;
+        -webkit-appearance: none;
+        transition: 0.2s;
+      }
+      .sg select:focus,
+      .sg input:focus {
+        outline: none;
+        border-color: var(--pu);
+        box-shadow: 0 0 0 3px rgba(107, 47, 160, 0.08);
+      }
+      .bsf {
+        margin-top: 12px;
+        width: 100%;
+        background: linear-gradient(100deg, #9a6c0a, var(--glt), #9a6c0a);
+        background-size: 200%;
+        color: var(--ink);
+        font-family: "Cairo", sans-serif;
+        font-weight: 900;
+        font-size: 16px;
+        border: none;
+        border-radius: 12px;
+        padding: 13px;
+        cursor: pointer;
+        box-shadow: 0 6px 24px rgba(212, 160, 23, 0.4);
+        transition: 0.35s;
+      }
+      .bsf:hover {
+        background-position: right center;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 36px rgba(212, 160, 23, 0.6);
+      }
 
-/* CONTENT */
-.hb{position:relative;z-index:3;width:100%;max-width:860px;display:flex;flex-direction:column;align-items:center;gap:0}
+      /* ─── HERO TEXT ─── */
+      .ht {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+      .htitle {
+        font-size: clamp(28px, 4.5vw, 54px);
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.25;
+        margin-bottom: 12px;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
+      }
+      .gw {
+        color: var(--glt);
+        position: relative;
+        display: inline-block;
+      }
+      .gw::after {
+        content: "";
+        position: absolute;
+        bottom: -3px;
+        right: 0;
+        left: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--gold), transparent);
+        border-radius: 2px;
+      }
+      .hsub {
+        font-size: 15px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.88);
+        line-height: 1.9;
+        max-width: 520px;
+        margin: 0 auto;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+      }
 
-/* SEARCH BOX */
-.sc{width:100%;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border-radius:20px;padding:20px 24px 18px;box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 0 1px rgba(212,160,23,.25);margin-bottom:28px}
-.sr{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.sg{display:flex;flex-direction:column}
-.sl{font-size:11px;font-weight:800;color:var(--pu);letter-spacing:.7px;margin-bottom:5px;display:flex;align-items:center;gap:4px}
-.sg select,.sg input{border:1.5px solid #ddd5f5;border-radius:10px;padding:10px 13px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:600;color:var(--ink);background:#f7f3ff;width:100%;-webkit-appearance:none;transition:.2s}
-.sg select:focus,.sg input:focus{outline:none;border-color:var(--pu);box-shadow:0 0 0 3px rgba(107,47,160,.08)}
-.bsf{margin-top:12px;width:100%;background:linear-gradient(100deg,#9a6c0a,var(--glt),#9a6c0a);background-size:200%;color:var(--ink);font-family:'Cairo',sans-serif;font-weight:900;font-size:16px;border:none;border-radius:12px;padding:13px;cursor:pointer;box-shadow:0 6px 24px rgba(212,160,23,.4);transition:.35s}
-.bsf:hover{background-position:right center;transform:translateY(-2px);box-shadow:0 12px 36px rgba(212,160,23,.6)}
+      /* ─── CATEGORY CARDS ─── */
+      .cg {
+        display: flex;
+        gap: 12px;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .cc {
+        flex: 1;
+        min-width: 130px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(16px);
+        border: 1.5px solid rgba(255, 255, 255, 0.2);
+        border-radius: 16px;
+        padding: 18px 12px;
+        text-align: center;
+        color: #fff;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
+      }
+      .cc:hover {
+        background: rgba(212, 160, 23, 0.18);
+        border-color: rgba(212, 160, 23, 0.55);
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      }
+      .cc.on {
+        background: rgba(212, 160, 23, 0.3);
+        border-color: var(--gold);
+        transform: translateY(-6px);
+        box-shadow:
+          0 0 0 2px rgba(212, 160, 23, 0.5),
+          0 16px 38px rgba(0, 0, 0, 0.35);
+      }
+      .cc i {
+        font-size: 26px;
+        color: var(--glt);
+        margin-bottom: 8px;
+        display: block;
+        transition: transform 0.3s;
+      }
+      .cc.on i,
+      .cc:hover i {
+        transform: scale(1.2);
+      }
+      .cc h6 {
+        font-weight: 800;
+        font-size: 13px;
+        margin-bottom: 3px;
+      }
+      .cc p {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.6);
+        margin: 0;
+      }
 
-/* TEXT */
-.ht{text-align:center;margin-bottom:24px}
-.htitle{font-size:clamp(28px,4.5vw,54px);font-weight:700;color:#fff;line-height:1.25;margin-bottom:12px;text-shadow:0 2px 20px rgba(0,0,0,.6)}
-.gw{color:var(--glt);position:relative;display:inline-block}
-.gw::after{content:'';position:absolute;bottom:-3px;right:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px}
-.hsub{font-size:15px;font-weight:500;color:rgba(255,255,255,.88);line-height:1.9;max-width:520px;margin:0 auto;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+      /* dots */
+      .dots {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 4;
+        display: flex;
+        gap: 7px;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        transition: 0.35s;
+      }
+      .dot.on {
+        background: var(--gold);
+        width: 24px;
+        border-radius: 4px;
+      }
 
-/* CATEGORY CARDS */
-.cg{display:flex;gap:12px;width:100%;flex-wrap:wrap;justify-content:center}
-.cc{flex:1;min-width:140px;background:rgba(255,255,255,.1);backdrop-filter:blur(16px);border:1.5px solid rgba(255,255,255,.2);border-radius:16px;padding:18px 12px;text-align:center;color:#fff;cursor:pointer;text-decoration:none;transition:all .3s cubic-bezier(.2,.8,.3,1)}
-.cc:hover{background:rgba(212,160,23,.18);border-color:rgba(212,160,23,.55);transform:translateY(-5px);box-shadow:0 12px 30px rgba(0,0,0,.3)}
-.cc.on{background:rgba(212,160,23,.3);border-color:var(--gold);transform:translateY(-6px);box-shadow:0 0 0 2px rgba(212,160,23,.5),0 16px 38px rgba(0,0,0,.35)}
-.cc i{font-size:26px;color:var(--glt);margin-bottom:8px;display:block;transition:transform .3s}
-.cc.on i,.cc:hover i{transform:scale(1.2)}
-.cc h6{font-weight:800;font-size:13px;margin-bottom:3px}
-.cc p{font-size:11px;color:rgba(255,255,255,.6);margin:0}
+      /* ═══════════════════════════════════════════
+         FOOTER — compact single section
+      ═══════════════════════════════════════════ */
+      footer {
+        background: linear-gradient(180deg, #1a0440 0%, #100230 100%);
+        border-top: 1px solid rgba(212, 160, 23, 0.18);
+      }
 
-/* DOTS */
-.dots{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:4;display:flex;gap:7px}
-.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);border:none;padding:0;cursor:pointer;transition:.35s}
-.dot.on{background:var(--gold);width:24px;border-radius:4px}
+      /* contact strip */
+      .f-contact-strip {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 22px 32px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px 28px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .f-ci {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 13px;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .f-ci:hover {
+        color: var(--glt);
+      }
+      .f-ci i {
+        color: var(--gold);
+        font-size: 13px;
+        flex-shrink: 0;
+      }
 
-/* ── FOOTER ── */
-footer{background:linear-gradient(180deg,#2a0a5e 0%,#1a0440 100%);color:rgba(255,255,255,.8);padding:0;border-top:2px solid rgba(212,160,23,.3)}
+      /* bottom strip */
+      .f-bot {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 14px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .f-copy {
+        font-size: 11.5px;
+        color: rgba(255, 255, 255, 0.3);
+        font-family: "Cairo", sans-serif;
+      }
+      .f-legal {
+        display: flex;
+        gap: 16px;
+      }
+      .f-legal a {
+        color: rgba(255, 255, 255, 0.3);
+        text-decoration: none;
+        font-size: 11.5px;
+        font-family: "Cairo", sans-serif;
+        transition: color 0.2s;
+      }
+      .f-legal a:hover {
+        color: var(--gold);
+      }
+      .f-socs {
+        display: flex;
+        gap: 7px;
+      }
+      .f-sb {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.06);
+        color: rgba(255, 255, 255, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        transition: 0.25s;
+      }
+      .f-sb:hover {
+        background: var(--gold);
+        color: var(--ink);
+        border-color: var(--gold);
+        transform: translateY(-2px);
+      }
 
-/* footer top bar */
-.f-top{background:rgba(212,160,23,.08);border-bottom:1px solid rgba(212,160,23,.15);padding:28px 0;text-align:center}
-.f-top h3{font-size:22px;font-weight:900;color:#fff;margin-bottom:6px}
-.f-top p{font-size:14px;color:rgba(255,255,255,.6)}
-.f-top .cta-row{display:flex;gap:14px;justify-content:center;margin-top:18px;flex-wrap:wrap}
-.f-top .ct1{background:var(--gold);color:var(--ink);border:none;border-radius:10px;padding:10px 28px;font-weight:900;font-size:14px;font-family:'Cairo',sans-serif;cursor:pointer;text-decoration:none;transition:.2s}
-.f-top .ct1:hover{background:var(--glt)}
-.f-top .ct2{border:2px solid rgba(255,255,255,.5);color:#fff;background:transparent;border-radius:10px;padding:10px 28px;font-weight:700;font-size:14px;font-family:'Cairo',sans-serif;cursor:pointer;text-decoration:none;transition:.2s}
-.f-top .ct2:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+      /* WA */
+      .wa {
+        position: fixed;
+        bottom: 26px;
+        left: 26px;
+        width: 56px;
+        height: 56px;
+        background: #25d366;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 26px;
+        text-decoration: none;
+        z-index: 998;
+        box-shadow: 0 4px 18px rgba(37, 211, 102, 0.5);
+        animation: wap 2.5s infinite;
+      }
+      .wa:hover {
+        color: #fff;
+        transform: scale(1.1);
+        animation: none;
+      }
+      @keyframes wap {
+        0%,
+        100% {
+          box-shadow: 0 4px 18px rgba(37, 211, 102, 0.5);
+        }
+        50% {
+          box-shadow:
+            0 4px 40px rgba(37, 211, 102, 0.8),
+            0 0 0 12px rgba(37, 211, 102, 0.07);
+        }
+      }
 
-/* footer main */
-.f-main{padding:50px 0 30px}
-.fcont{width:100%;max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:2fr 1fr 1fr 1.6fr;gap:32px}
-@media(max-width:900px){.fcont{grid-template-columns:1fr 1fr}}
-@media(max-width:500px){.fcont{grid-template-columns:1fr}}
+      /* ─────────────────────────────
+         RESPONSIVE BREAKPOINTS
+      ───────────────────────────── */
 
-.f-brand .logo-big{font-size:32px;font-weight:900;color:#fff;margin-bottom:4px}
-.f-brand .logo-en{font-size:10px;color:var(--gold);font-weight:700;letter-spacing:2px;margin-bottom:14px}
-.f-brand p{font-size:13px;line-height:1.85;color:rgba(255,255,255,.5);margin-bottom:18px}
-.socs{display:flex;gap:9px;flex-wrap:wrap}
-.sb{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;text-decoration:none;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.12);transition:.25s}
-.sb:hover{transform:translateY(-3px)}
-.sb.tw:hover{background:#1da1f2;border-color:#1da1f2}
-.sb.ig:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);border-color:transparent}
-.sb.sn:hover{background:#fffc00;border-color:#fffc00;color:#333}
-.sb.wa:hover{background:#25d366;border-color:#25d366}
+      /* 1024px tablet landscape */
+      @media (max-width: 1024px) {
+        .f-top {
+          grid-template-columns: 1fr 1fr;
+          gap: 28px 36px;
+        }
+        .nlinks {
+          display: none;
+        }
+        .ham {
+          display: flex;
+        }
+      }
 
-.fh{font-size:14px;font-weight:800;color:#fff;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid rgba(212,160,23,.25);display:flex;align-items:center;gap:8px}
-.fh i{color:var(--gold)}
-.fl-list{list-style:none;padding:0}
-.fl-list li{margin-bottom:9px}
-.fl-list a{color:rgba(255,255,255,.5);text-decoration:none;font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;transition:color .2s;border-radius:6px;padding:2px 0}
-.fl-list a:hover{color:var(--gold)}
-.fl-list a i{font-size:9px;color:var(--gold);opacity:.6}
+      /* 768px tablet portrait */
+      @media (max-width: 768px) {
+        .ni {
+          padding: 0 18px;
+        }
+        .nctas {
+          display: none;
+        }
 
-.fc-item{display:flex;align-items:flex-start;gap:11px;margin-bottom:14px;font-size:13px;color:rgba(255,255,255,.55);font-weight:600}
-.fc-item i{color:var(--gold);margin-top:2px;min-width:16px;font-size:14px}
+        /* hero search 2-col grid */
+        .sr {
+          grid-template-columns: 1fr 1fr;
+        }
+        .bsf {
+          font-size: 15px;
+        }
 
-/* stats bar */
-.f-stats{background:rgba(212,160,23,.06);border-top:1px solid rgba(212,160,23,.12);border-bottom:1px solid rgba(212,160,23,.12);padding:24px 0}
-.f-stats .scont{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
-@media(max-width:700px){.f-stats .scont{grid-template-columns:repeat(2,1fr)}}
-.stat-n{font-size:28px;font-weight:900;color:var(--gold)}
-.stat-l{font-size:12px;color:rgba(255,255,255,.5);font-weight:600;margin-top:2px}
+        .hsub {
+          font-size: 14px;
+        }
 
-/* bottom bar */
-.f-bot{padding:18px 24px;text-align:center;background:rgba(0,0,0,.3);font-size:12px;color:rgba(255,255,255,.35);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;max-width:100%}
-.f-bot a{color:rgba(255,255,255,.45);text-decoration:none;margin:0 8px;transition:.2s}
-.f-bot a:hover{color:var(--gold)}
+        /* category cards 2×2 */
+        .cg {
+          gap: 10px;
+        }
+        .cc {
+          min-width: calc(50% - 10px);
+          flex: none;
+        }
 
-/* WA */
-.wa{position:fixed;bottom:26px;left:26px;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;text-decoration:none;z-index:998;box-shadow:0 4px 18px rgba(37,211,102,.5);animation:wap 2.5s infinite}
-.wa:hover{color:#fff;transform:scale(1.1);animation:none}
-@keyframes wap{0%,100%{box-shadow:0 4px 18px rgba(37,211,102,.5)}50%{box-shadow:0 4px 40px rgba(37,211,102,.8),0 0 0 12px rgba(37,211,102,.07)}}
-</style>
-</head>
-<body>
+        .f-contact-strip {
+          padding: 18px 20px;
+          gap: 8px 20px;
+        }
+        .f-bot {
+          padding: 14px 20px;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+        .f-legal {
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+      }
 
-<nav id="nav">
-  <div class="ni">
-    <a class="logo" href="#">
-      <div><div class="lt">أمر</div><div class="ls">AMR PLATFORM</div></div>
-    </a>
-    <ul class="nlinks">
-      <li><a href="#">الرئيسية</a></li>
-      <li><a href="#">الخدمات</a></li>
-      <li><a href="#">حجز القاعات</a></li>
-    </ul>
-    <div class="nctas">
-      <a href="#" class="btn-l">تسجيل الدخول</a>
-      <a href="#" class="btn-r">سجّل كشركة</a>
-    </div>
-  </div>
-</nav>
+      /* 480px mobile */
+      @media (max-width: 480px) {
+        .ni {
+          height: 56px;
+          padding: 0 16px;
+        }
+        .lt {
+          font-size: 20px;
+        }
 
-<section class="hero">
-  <div class="bgl">
-    <div class="bgs on" style="background-image:url('images/wedding-hall.png')"></div>
-    <div class="bgs" style="background-image:url('images/rest-house.png')"></div>
-    <div class="bgs" style="background-image:url('images/chalets.png')"></div>
-    <div class="bgs" style="background-image:url('images/meeting-hal.png')"></div>
-  </div>
-  <div class="bgo"></div>
+        .hero {
+          padding: 76px 12px 72px;
+        }
 
-  <div class="fl">
-    <i class="fi fas fa-crown"></i>
-    <i class="fi fas fa-star"></i>
-    <i class="fi fas fa-heart"></i>
-    <i class="fi fas fa-gem"></i>
-    <i class="fi fas fa-music"></i>
-    <i class="fi fas fa-certificate"></i>
-  </div>
+        /* search single col */
+        .sr {
+          grid-template-columns: 1fr;
+        }
+        .sc {
+          padding: 16px 16px 14px;
+          border-radius: 16px;
+        }
 
-  <div class="hb">
-    <div class="sc">
-      <div class="sr">
-        <div class="sg">
-          <label class="sl"><i class="fas fa-map-marker-alt"></i> المدينة</label>
-          <select>
-            <option>كل المدن</option><option>الرياض</option><option>جدة</option>
-            <option>مكة المكرمة</option><option>الدمام</option><option>أبها</option>
-          </select>
-        </div>
-        <div class="sg">
-          <label class="sl"><i class="fas fa-building"></i> نوع القاعة</label>
-          <select>
-            <option>كل الأنواع</option><option>قاعة مناسبات</option>
-            <option>استراحة</option><option>شاليه</option><option>قاعة اجتماعات</option>
-          </select>
-        </div>
-        <div class="sg">
-          <label class="sl"><i class="fas fa-tag"></i> نطاق السعر</label>
-          <select>
-            <option>كل الأسعار</option><option>أقل من 3,000 ريال</option>
-            <option>3,000 – 6,000 ريال</option><option>أكثر من 10,000 ريال</option>
-          </select>
-        </div>
-        <div class="sg">
-          <label class="sl"><i class="fas fa-calendar"></i> التاريخ</label>
-          <input type="date">
-        </div>
-      </div>
-      <button class="bsf"><i class="fas fa-search" style="margin-left:8px"></i>ابحث عن قاعتك المثالية</button>
-    </div>
+        .htitle {
+          font-size: clamp(22px, 7vw, 34px);
+        }
+        .hsub {
+          font-size: 13px;
+          line-height: 1.75;
+        }
 
-    <div class="ht">
-      <h1 class="htitle">كل خدمات <span class="gw">مناسبتك</span><br>في مكان واحد</h1>
-      <p class="hsub">من حجز القاعات الفاخرة إلى المأذون الشرعي وجميع الخدمات المرافقة<br>نجعل مناسبتك لحظة لا تُنسى بكل سهولة واحترافية</p>
-    </div>
+        /* category cards single row scrollable */
+        .cg {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          padding-bottom: 4px;
+          justify-content: flex-start;
+          scrollbar-width: none;
+        }
+        .cg::-webkit-scrollbar {
+          display: none;
+        }
+        .cc {
+          min-width: 130px;
+          flex-shrink: 0;
+          flex: none;
+        }
 
-    <div class="cg">
-      <a href="#" class="cc on" onclick="go(0);return false">
-        <i class="fas fa-crown"></i><h6>قاعات المناسبات</h6><p>أفخم القاعات الملكية</p>
-      </a>
-      <a href="#" class="cc" onclick="go(1);return false">
-        <i class="fas fa-tree"></i><h6>الاستراحات</h6><p>مساحات خضراء هادئة</p>
-      </a>
-      <a href="#" class="cc" onclick="go(2);return false">
-        <i class="fas fa-swimming-pool"></i><h6>الشاليهات</h6><p>إطلالات رائعة وخصوصية</p>
-      </a>
-      <a href="#" class="cc" onclick="go(3);return false">
-        <i class="fas fa-briefcase"></i><h6>قاعات الاجتماعات</h6><p>بيئة أعمال احترافية</p>
-      </a>
-    </div>
-  </div>
+        /* footer */
+        .f-contact-strip {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+        .f-socs {
+          margin-top: 4px;
+        }
 
-  <div class="dots">
-    <button class="dot on" onclick="go(0)"></button>
-    <button class="dot" onclick="go(1)"></button>
-    <button class="dot" onclick="go(2)"></button>
-    <button class="dot" onclick="go(3)"></button>
-  </div>
-</section>
+        .wa {
+          width: 48px;
+          height: 48px;
+          font-size: 22px;
+          bottom: 18px;
+          left: 18px;
+        }
 
-<footer>
-  <div class="f-top">
-    <h3>هل أنت صاحب قاعة أو استراحة؟</h3>
-    <p>انضم إلى منصة أمر وابدأ استقبال الحجوزات فوراً</p>
-    <div class="cta-row">
-      <a href="#" class="ct1"><i class="fas fa-plus" style="margin-left:6px"></i>سجّل مكانك الآن</a>
-      <a href="#" class="ct2"><i class="fas fa-phone" style="margin-left:6px"></i>تواصل معنا</a>
-    </div>
-  </div>
+        /* fi icons: hide some on tiny screens */
+        .fi:nth-child(3),
+        .fi:nth-child(5),
+        .fi:nth-child(6) {
+          display: none;
+        }
+      }
 
-  <div class="f-stats">
-    <div class="scont">
-      <div><div class="stat-n">+500</div><div class="stat-l">قاعة مسجّلة</div></div>
-      <div><div class="stat-n">+12K</div><div class="stat-l">حجز ناجح</div></div>
-      <div><div class="stat-n">+30</div><div class="stat-l">مدينة مغطّاة</div></div>
-      <div><div class="stat-n">98%</div><div class="stat-l">رضا العملاء</div></div>
-    </div>
-  </div>
-
-  <div class="f-main">
-    <div class="fcont">
-      <div class="f-brand">
-        <div class="logo-big">أمر</div>
-        <div class="logo-en">AMR PLATFORM</div>
-        <p>المنصة الأولى في المملكة لحجز قاعات المناسبات والاستراحات والشاليهات وقاعات الاجتماعات بكل سهولة واحترافية.</p>
-        <div class="socs">
-          <a class="sb tw"><i class="fab fa-x-twitter"></i></a>
-          <a class="sb ig"><i class="fab fa-instagram"></i></a>
-          <a class="sb sn"><i class="fab fa-snapchat"></i></a>
-          <a class="sb wa"><i class="fab fa-whatsapp"></i></a>
-          <a class="sb" style="hover:background:#0a66c2"><i class="fab fa-linkedin-in"></i></a>
-        </div>
-      </div>
-      <div>
-        <div class="fh"><i class="fas fa-link"></i>روابط سريعة</div>
-        <ul class="fl-list">
-          <li><a href="#"><i class="fas fa-chevron-left"></i>الرئيسية</a></li>
-          <li><a href="#"><i class="fas fa-chevron-left"></i>حجز القاعات</a></li>
-          <li><a href="#"><i class="fas fa-chevron-left"></i>المأذون الشرعي</a></li>
-          <li><a href="#"><i class="fas fa-chevron-left"></i>خدمات التصوير</a></li>
-          <li><a href="#"><i class="fas fa-chevron-left"></i>من نحن</a></li>
+      /* 360px very small */
+      @media (max-width: 360px) {
+        .cc {
+          min-width: 110px;
+          padding: 14px 8px;
+        }
+        .cc i {
+          font-size: 22px;
+        }
+        .cc h6 {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ═══ NAV ═══ -->
+    <nav id="nav">
+      <div class="ni">
+        <a class="logo" href="#">
+          <div>
+            <div class="lt">أمر</div>
+            <div class="ls">AMR PLATFORM</div>
+          </div>
+        </a>
+        <ul class="nlinks">
+          <li><a href="#">الرئيسية</a></li>
+          <li><a href="#">الخدمات</a></li>
+          <li><a href="#">حجز القاعات</a></li>
         </ul>
+        <div class="nctas">
+          <a href="#" class="btn-l">تسجيل الدخول</a>
+          <a href="#" class="btn-r">سجّل كشركة</a>
+        </div>
+        <button
+          class="ham"
+          onclick="
+            document
+              .getElementById('nav')
+              .parentElement.querySelector('nav')
+              .classList.toggle('mob-open')
+          "
+          aria-label="القائمة"
+        >
+          <span></span><span></span><span></span>
+        </button>
       </div>
-      <div>
-        <div class="fh"><i class="fas fa-th-large"></i>خدماتنا</div>
-        <ul class="fl-list">
-          <li><a href="#"><i class="fas fa-chevron-left"></i>قاعات الأفراح</a></li>
-          <li><a href="#"><i class="fas fa-chevron-left"></i>الاستراحات</a></li>
-          <li><a href="#"><i class="fas fa-chevron-left"></i>الشاليهات</a></li>
-          <li><a href="#"><i class="fas fa-chevron-left"></i>قاعات الاجتماعات</a></li>
-          <li><a href="#"><i class="fas fa-chevron-left"></i>خدمات إضافية</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="fh"><i class="fas fa-headset"></i>تواصل معنا</div>
-        <div class="fc-item"><i class="fas fa-map-marker-alt"></i><span>الرياض، حي العليا، طريق الملك فهد</span></div>
-        <div class="fc-item"><i class="fas fa-phone-alt"></i><span dir="ltr">+966 50 000 0000</span></div>
-        <div class="fc-item"><i class="fas fa-envelope"></i><span>info@amr-platform.sa</span></div>
-        <div class="fc-item"><i class="fas fa-clock"></i><span>السبت – الخميس: 9 ص – 10 م</span></div>
-        <div style="margin-top:16px;background:rgba(212,160,23,.1);border:1px solid rgba(212,160,23,.25);border-radius:12px;padding:14px;text-align:center">
-          <div style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:6px">تقييم العملاء</div>
-          <div style="color:var(--gold);font-size:18px;margin-bottom:4px">★★★★★</div>
-          <div style="font-size:13px;font-weight:700;color:#fff">4.9 / 5.0</div>
+      <div class="mob-menu">
+        <a href="#">الرئيسية</a>
+        <a href="#">الخدمات</a>
+        <a href="#">حجز القاعات</a>
+        <div class="mob-ctas">
+          <a href="#" class="btn-l">تسجيل الدخول</a>
+          <a href="#" class="btn-r">سجّل كشركة</a>
         </div>
       </div>
-    </div>
-  </div>
+    </nav>
 
-  <div class="f-bot">
-    <span>© 2025 منصة أمر — جميع الحقوق محفوظة</span>
-    <div>
-      <a href="#">سياسة الخصوصية</a>
-      <a href="#">الشروط والأحكام</a>
-      <a href="#">سياسة الإلغاء</a>
-    </div>
-  </div>
-</footer>
+    <!-- ═══ HERO ═══ -->
+    <section class="hero">
+      <div class="bgl">
+        <div
+          class="bgs on"
+          style="background-image: url(&quot;images/wedding-hall.png&quot;)"
+        ></div>
+        <div
+          class="bgs"
+          style="background-image: url(&quot;images/rest-house.png&quot;)"
+        ></div>
+        <div
+          class="bgs"
+          style="background-image: url(&quot;images/chalets.png&quot;)"
+        ></div>
+        <div
+          class="bgs"
+          style="background-image: url(&quot;images/meeting-hal.png&quot;)"
+        ></div>
+      </div>
+      <div class="bgo"></div>
 
-<a href="https://wa.me/966500000000" class="wa"><i class="fab fa-whatsapp"></i></a>
+      <div class="fl">
+        <i class="fi fas fa-crown"></i>
+        <i class="fi fas fa-star"></i>
+        <i class="fi fas fa-heart"></i>
+        <i class="fi fas fa-gem"></i>
+        <i class="fi fas fa-music"></i>
+        <i class="fi fas fa-certificate"></i>
+      </div>
 
-<script>
-const nav=document.getElementById('nav');
-window.addEventListener('scroll',()=>nav.style.boxShadow=scrollY>60?'0 4px 30px rgba(0,0,0,.5)':'');
-const sl=document.querySelectorAll('.bgs'),dt=document.querySelectorAll('.dot'),cc=document.querySelectorAll('.cc');
-let cur=0,t;
-const themes=[
-  ['fa-crown','fa-ring','fa-heart','fa-gem','fa-music','fa-certificate'],
-  ['fa-tree','fa-leaf','fa-seedling','fa-mountain','fa-sun','fa-feather'],
-  ['fa-swimming-pool','fa-umbrella-beach','fa-water','fa-moon','fa-star','fa-bed'],
-  ['fa-briefcase','fa-laptop','fa-handshake','fa-chart-line','fa-users','fa-lightbulb']
-];
-function go(n){
-  sl[cur].classList.remove('on');dt[cur].classList.remove('on');cc[cur].classList.remove('on');
-  cur=(n+sl.length)%sl.length;
-  sl[cur].classList.add('on');dt[cur].classList.add('on');cc[cur].classList.add('on');
-  const fi=document.querySelectorAll('.fi'),tm=themes[cur];
-  fi.forEach((f,i)=>{f.className='fi fas '+tm[i%tm.length]});
-  clearInterval(t);t=setInterval(()=>go(cur+1),5500);
-}
-t=setInterval(()=>go(cur+1),5500);
-</script>
-</body>
+      <div class="hb">
+        <div class="sc">
+          <div class="sr">
+            <div class="sg">
+              <label class="sl"
+                ><i class="fas fa-map-marker-alt"></i> المدينة</label
+              >
+              <select>
+                <option>كل المدن</option>
+                <option>الرياض</option>
+                <option>جدة</option>
+                <option>مكة المكرمة</option>
+                <option>الدمام</option>
+                <option>أبها</option>
+              </select>
+            </div>
+            <div class="sg">
+              <label class="sl"
+                ><i class="fas fa-building"></i> نوع القاعة</label
+              >
+              <select>
+                <option>كل الأنواع</option>
+                <option>قاعة مناسبات</option>
+                <option>استراحة</option>
+                <option>شاليه</option>
+                <option>قاعة اجتماعات</option>
+              </select>
+            </div>
+            <div class="sg">
+              <label class="sl"><i class="fas fa-tag"></i> نطاق السعر</label>
+              <select>
+                <option>كل الأسعار</option>
+                <option>أقل من 3,000 ريال</option>
+                <option>3,000 – 6,000 ريال</option>
+                <option>أكثر من 10,000 ريال</option>
+              </select>
+            </div>
+            <div class="sg">
+              <label class="sl"><i class="fas fa-calendar"></i> التاريخ</label>
+              <input type="date" />
+            </div>
+          </div>
+          <button class="bsf">
+            <i class="fas fa-search" style="margin-left: 8px"></i>ابحث عن قاعتك
+            المثالية
+          </button>
+        </div>
+
+        <div class="ht">
+          <div class="ticker-wrap">
+            <span class="ticker-text">
+              تُمكّن منصة المناسبات المستفيدين من الوصول بسرعة إلى
+              <span class="gw">القاعات المتاحة</span> وفق التاريخ المطلوب، مع
+              إمكانية <span class="gw">المقارنة والحجز</span> بكل سهولة.<br />
+              كما تمنح القاعات فرصة عرض
+              <span class="gw">الأيام الشاغرة</span> وتسويقها وبيعها بكفاءة، مما
+              يسهم في رفع <span class="gw">معدلات الإشغال</span> وزيادة
+            </span>
+          </div>
+          <p class="hsub">
+            من حجز القاعات الفاخرة إلى المأذون الشرعي وجميع الخدمات المرافقة<br />نجعل
+            مناسبتك لحظة لا تُنسى بكل سهولة واحترافية
+          </p>
+        </div>
+
+        <div class="cg">
+          <a
+            href="#"
+            class="cc on"
+            onclick="
+              go(0);
+              return false;
+            "
+          >
+            <i class="fas fa-archway"></i>
+            <h6>قاعات المناسبات</h6>
+            <p>أفخم القاعات الملكية</p>
+          </a>
+          <a
+            href="#"
+            class="cc"
+            onclick="
+              go(1);
+              return false;
+            "
+          >
+            <i class="fas fa-house-user"></i>
+            <h6>الاستراحات</h6>
+            <p>فلل فاخرة مع حدائق</p>
+          </a>
+          <a
+            href="#"
+            class="cc"
+            onclick="
+              go(2);
+              return false;
+            "
+          >
+            <i class="fas fa-swimming-pool"></i>
+            <h6>الشاليهات</h6>
+            <p>إطلالات رائعة وخصوصية</p>
+          </a>
+          <a
+            href="#"
+            class="cc"
+            onclick="
+              go(3);
+              return false;
+            "
+          >
+            <i class="fas fa-briefcase"></i>
+            <h6>قاعات الاجتماعات</h6>
+            <p>بيئة أعمال احترافية</p>
+          </a>
+        </div>
+      </div>
+
+      <div class="dots">
+        <button class="dot on" onclick="go(0)"></button>
+        <button class="dot" onclick="go(1)"></button>
+        <button class="dot" onclick="go(2)"></button>
+        <button class="dot" onclick="go(3)"></button>
+      </div>
+    </section>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer>
+      <!-- Contact info strip -->
+      <div class="f-contact-strip">
+        <a class="f-ci" href="#">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>الرياض، حي العليا، طريق الملك فهد</span>
+        </a>
+        <a class="f-ci" href="tel:+966500000000">
+          <i class="fas fa-phone-alt"></i>
+          <span dir="ltr">+966 50 000 0000</span>
+        </a>
+        <a class="f-ci" href="mailto:info@amr-platform.sa">
+          <i class="fas fa-envelope"></i>
+          <span>info@amr-platform.sa</span>
+        </a>
+        <span class="f-ci">
+          <i class="fas fa-clock"></i>
+          <span>السبت – الخميس: 9ص – 10م</span>
+        </span>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="f-bot">
+        <span class="f-copy">© 2025 منصة أمر — جميع الحقوق محفوظة</span>
+        <div class="f-legal">
+          <a href="#">سياسة الخصوصية</a>
+          <a href="#">الشروط</a>
+          <a href="#">الإلغاء</a>
+        </div>
+        <div class="f-socs">
+          <a class="f-sb" href="#" aria-label="X"
+            ><i class="fab fa-x-twitter"></i
+          ></a>
+          <a class="f-sb" href="#" aria-label="Instagram"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a class="f-sb" href="#" aria-label="Snapchat"
+            ><i class="fab fa-snapchat"></i
+          ></a>
+          <a
+            class="f-sb"
+            href="https://wa.me/966500000000"
+            aria-label="WhatsApp"
+            ><i class="fab fa-whatsapp"></i
+          ></a>
+        </div>
+      </div>
+    </footer>
+
+    <a href="https://wa.me/966500000000" class="wa"
+      ><i class="fab fa-whatsapp"></i
+    ></a>
+
+    <script>
+      // Nav scroll shadow
+      const nav = document.getElementById("nav");
+      window.addEventListener(
+        "scroll",
+        () =>
+          (nav.style.boxShadow =
+            scrollY > 60 ? "0 4px 30px rgba(0,0,0,.5)" : ""),
+      );
+
+      // Mobile menu toggle (fix: correct selector)
+      document.querySelector(".ham").onclick = () =>
+        nav.classList.toggle("mob-open");
+
+      // Slideshow
+      const sl = document.querySelectorAll(".bgs"),
+        dt = document.querySelectorAll(".dot"),
+        cc = document.querySelectorAll(".cc");
+      let cur = 0,
+        t;
+      const themes = [
+        [
+          "fa-crown",
+          "fa-ring",
+          "fa-heart",
+          "fa-gem",
+          "fa-music",
+          "fa-certificate",
+        ],
+        [
+          "fa-tree",
+          "fa-leaf",
+          "fa-seedling",
+          "fa-mountain",
+          "fa-sun",
+          "fa-feather",
+        ],
+        [
+          "fa-swimming-pool",
+          "fa-umbrella-beach",
+          "fa-water",
+          "fa-moon",
+          "fa-star",
+          "fa-bed",
+        ],
+        [
+          "fa-briefcase",
+          "fa-laptop",
+          "fa-handshake",
+          "fa-chart-line",
+          "fa-users",
+          "fa-lightbulb",
+        ],
+      ];
+      function go(n) {
+        sl[cur].classList.remove("on");
+        dt[cur].classList.remove("on");
+        cc[cur].classList.remove("on");
+        cur = (n + sl.length) % sl.length;
+        sl[cur].classList.add("on");
+        dt[cur].classList.add("on");
+        cc[cur].classList.add("on");
+        const fi = document.querySelectorAll(".fi"),
+          tm = themes[cur];
+        fi.forEach((f, i) => (f.className = "fi fas " + tm[i % tm.length]));
+        clearInterval(t);
+        t = setInterval(() => go(cur + 1), 5500);
+      }
+      t = setInterval(() => go(cur + 1), 5500);
+    </script>
+  </body>
 </html>
