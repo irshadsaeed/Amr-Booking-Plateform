@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-lang="ar">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta name="google" content="notranslate" />
     <link
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
       rel="stylesheet"
@@ -33,6 +34,41 @@
         --gold: #d4a017;
         --glt: #f0c040;
         --ink: #1e1030;
+      }
+
+      /* ─── LANG TOGGLE ─── */
+      .lang-btn {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1.5px solid rgba(255, 255, 255, 0.35);
+        color: #fff;
+        border-radius: 8px;
+        padding: 5px 14px;
+        font-family: "Cairo", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+        flex-shrink: 0;
+        letter-spacing: 0.5px;
+      }
+      .lang-btn:hover {
+        background: var(--gold);
+        color: var(--ink);
+        border-color: var(--gold);
+      }
+
+      /* hide/show by lang */
+      html[data-lang="ar"] .en {
+        display: none !important;
+      }
+      html[data-lang="en"] .ar {
+        display: none !important;
+      }
+      html[data-lang="en"] {
+        direction: ltr;
+      }
+      html[data-lang="ar"] {
+        direction: rtl;
       }
 
       /* ─── NAV ─── */
@@ -96,6 +132,7 @@
         display: flex;
         gap: 10px;
         flex-shrink: 0;
+        align-items: center;
       }
       .btn-l {
         border: 2px solid rgba(255, 255, 255, 0.6);
@@ -131,8 +168,6 @@
       .btn-r:hover {
         background: var(--glt);
       }
-
-      /* hamburger */
       .ham {
         display: none;
         background: none;
@@ -285,7 +320,6 @@
         top: 12%;
         right: 7%;
         animation-duration: 7s;
-        animation-delay: 0s;
       }
       .fi:nth-child(2) {
         top: 20%;
@@ -330,30 +364,6 @@
         }
       }
 
-      .ticker-wrap {
-        overflow: hidden;
-        width: 100%;
-        margin-top: 10px;
-      }
-      .ticker-text {
-        display: inline-block;
-        white-space: nowrap;
-        font-size: 30px;
-        font-weight: 700;
-        color: #fff;
-        font-family: "Cairo", sans-serif;
-        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
-        line-height: 1.5;
-        animation: ticker 55s linear infinite;
-      }
-      @keyframes ticker {
-        0% {
-          transform: translateX(100%);
-        }
-        100% {
-          transform: translateX(-100%);
-        }
-      }
       .hb {
         position: relative;
         z-index: 3;
@@ -476,6 +486,33 @@
         text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
       }
 
+      /* ticker */
+      .ticker-wrap {
+        overflow: hidden;
+        width: 100%;
+        margin-top: 10px;
+        margin-bottom: 14px;
+      }
+      .ticker-text {
+        display: inline-block;
+        white-space: nowrap;
+        font-size: 30px;
+        font-weight: 700;
+        color: #fff;
+        font-family: "Cairo", sans-serif;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
+        line-height: 1.5;
+        animation: ticker 55s linear infinite;
+      }
+      @keyframes ticker {
+        0% {
+          transform: translateX(100%);
+        }
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+
       /* ─── CATEGORY CARDS ─── */
       .cg {
         display: flex;
@@ -560,15 +597,11 @@
         border-radius: 4px;
       }
 
-      /* ═══════════════════════════════════════════
-         FOOTER — compact single section
-      ═══════════════════════════════════════════ */
+      /* ─── FOOTER ─── */
       footer {
         background: linear-gradient(180deg, #1a0440 0%, #100230 100%);
         border-top: 1px solid rgba(212, 160, 23, 0.18);
       }
-
-      /* contact strip */
       .f-contact-strip {
         max-width: 1200px;
         margin: 0 auto;
@@ -597,8 +630,6 @@
         font-size: 13px;
         flex-shrink: 0;
       }
-
-      /* bottom strip */
       .f-bot {
         max-width: 1200px;
         margin: 0 auto;
@@ -652,8 +683,6 @@
         border-color: var(--gold);
         transform: translateY(-2px);
       }
-
-      /* WA */
       .wa {
         position: fixed;
         bottom: 26px;
@@ -689,16 +718,8 @@
         }
       }
 
-      /* ─────────────────────────────
-         RESPONSIVE BREAKPOINTS
-      ───────────────────────────── */
-
-      /* 1024px tablet landscape */
+      /* ─── RESPONSIVE ─── */
       @media (max-width: 1024px) {
-        .f-top {
-          grid-template-columns: 1fr 1fr;
-          gap: 28px 36px;
-        }
         .nlinks {
           display: none;
         }
@@ -706,8 +727,6 @@
           display: flex;
         }
       }
-
-      /* 768px tablet portrait */
       @media (max-width: 768px) {
         .ni {
           padding: 0 18px;
@@ -715,20 +734,15 @@
         .nctas {
           display: none;
         }
-
-        /* hero search 2-col grid */
         .sr {
           grid-template-columns: 1fr 1fr;
         }
         .bsf {
           font-size: 15px;
         }
-
         .hsub {
           font-size: 14px;
         }
-
-        /* category cards 2×2 */
         .cg {
           gap: 10px;
         }
@@ -736,7 +750,6 @@
           min-width: calc(50% - 10px);
           flex: none;
         }
-
         .f-contact-strip {
           padding: 18px 20px;
           gap: 8px 20px;
@@ -752,8 +765,6 @@
           gap: 10px;
         }
       }
-
-      /* 480px mobile */
       @media (max-width: 480px) {
         .ni {
           height: 56px;
@@ -762,12 +773,9 @@
         .lt {
           font-size: 20px;
         }
-
         .hero {
           padding: 76px 12px 72px;
         }
-
-        /* search single col */
         .sr {
           grid-template-columns: 1fr;
         }
@@ -775,7 +783,6 @@
           padding: 16px 16px 14px;
           border-radius: 16px;
         }
-
         .htitle {
           font-size: clamp(22px, 7vw, 34px);
         }
@@ -783,8 +790,6 @@
           font-size: 13px;
           line-height: 1.75;
         }
-
-        /* category cards single row scrollable */
         .cg {
           flex-wrap: nowrap;
           overflow-x: auto;
@@ -800,8 +805,6 @@
           flex-shrink: 0;
           flex: none;
         }
-
-        /* footer */
         .f-contact-strip {
           flex-direction: column;
           align-items: flex-start;
@@ -810,7 +813,6 @@
         .f-socs {
           margin-top: 4px;
         }
-
         .wa {
           width: 48px;
           height: 48px;
@@ -818,16 +820,15 @@
           bottom: 18px;
           left: 18px;
         }
-
-        /* fi icons: hide some on tiny screens */
         .fi:nth-child(3),
         .fi:nth-child(5),
         .fi:nth-child(6) {
           display: none;
         }
+        .ticker-text {
+          font-size: 20px;
+        }
       }
-
-      /* 360px very small */
       @media (max-width: 360px) {
         .cc {
           min-width: 110px;
@@ -841,8 +842,10 @@
         }
       }
     </style>
+
   </head>
   <body>
+
     <!-- ═══ NAV ═══ -->
     <nav id="nav">
       <div class="ni">
@@ -853,35 +856,63 @@
           </div>
         </a>
         <ul class="nlinks">
-          <li><a href="#">الرئيسية</a></li>
-          <li><a href="#">الخدمات</a></li>
-          <li><a href="#">حجز القاعات</a></li>
+          <li>
+            <a href="#"
+              ><span class="ar">الرئيسية</span><span class="en">Home</span></a
+            >
+          </li>
+          <li>
+            <a href="#"
+              ><span class="ar">الخدمات</span
+              ><span class="en">Services</span></a
+            >
+          </li>
+          <li>
+            <a href="#"
+              ><span class="ar">حجز القاعات</span
+              ><span class="en">Book a Hall</span></a
+            >
+          </li>
         </ul>
         <div class="nctas">
-          <a href="#" class="btn-l">تسجيل الدخول</a>
-          <a href="#" class="btn-r">سجّل كشركة</a>
+          <a href="#" class="btn-l"
+            ><span class="ar">تسجيل الدخول</span
+            ><span class="en">Login</span></a
+          >
+          <a href="#" class="btn-r"
+            ><span class="ar">سجّل كشركة</span
+            ><span class="en">Register Company</span></a
+          >
+          <button class="lang-btn" onclick="toggleLang()">EN | عر</button>
         </div>
-        <button
-          class="ham"
-          onclick="
-            document
-              .getElementById('nav')
-              .parentElement.querySelector('nav')
-              .classList.toggle('mob-open')
-          "
-          aria-label="القائمة"
-        >
+        <button class="ham" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
       </div>
       <div class="mob-menu">
-        <a href="#">الرئيسية</a>
-        <a href="#">الخدمات</a>
-        <a href="#">حجز القاعات</a>
+        <a href="#"
+          ><span class="ar">الرئيسية</span><span class="en">Home</span></a
+        >
+        <a href="#"
+          ><span class="ar">الخدمات</span><span class="en">Services</span></a
+        >
+        <a href="#"
+          ><span class="ar">حجز القاعات</span
+          ><span class="en">Book a Hall</span></a
+        >
         <div class="mob-ctas">
-          <a href="#" class="btn-l">تسجيل الدخول</a>
-          <a href="#" class="btn-r">سجّل كشركة</a>
+          <a href="#" class="btn-l"
+            ><span class="ar">تسجيل الدخول</span
+            ><span class="en">Login</span></a
+          >
+          <a href="#" class="btn-r"
+            ><span class="ar">سجّل كشركة</span
+            ><span class="en">Register</span></a
+          >
         </div>
+        <button class="lang-btn" style="margin-top: 6px" onclick="toggleLang()">
+          EN | عر
+        </button>
       </div>
     </nav>
 
@@ -906,7 +937,6 @@
         ></div>
       </div>
       <div class="bgo"></div>
-
       <div class="fl">
         <i class="fi fas fa-crown"></i>
         <i class="fi fas fa-star"></i>
@@ -917,70 +947,114 @@
       </div>
 
       <div class="hb">
+        <!-- SEARCH BOX -->
         <div class="sc">
           <div class="sr">
             <div class="sg">
               <label class="sl"
-                ><i class="fas fa-map-marker-alt"></i> المدينة</label
+                ><i class="fas fa-map-marker-alt"></i>
+                <span class="ar">المدينة</span
+                ><span class="en">City</span></label
               >
               <select>
-                <option>كل المدن</option>
-                <option>الرياض</option>
-                <option>جدة</option>
-                <option>مكة المكرمة</option>
-                <option>الدمام</option>
-                <option>أبها</option>
+                <option><span class="ar">كل المدن</span></option>
+                <option>Riyadh / الرياض</option>
+                <option>Jeddah / جدة</option>
+                <option>Makkah / مكة المكرمة</option>
+                <option>Dammam / الدمام</option>
+                <option>Abha / أبها</option>
               </select>
             </div>
             <div class="sg">
               <label class="sl"
-                ><i class="fas fa-building"></i> نوع القاعة</label
+                ><i class="fas fa-building"></i>
+                <span class="ar">نوع القاعة</span
+                ><span class="en">Hall Type</span></label
               >
               <select>
-                <option>كل الأنواع</option>
-                <option>قاعة مناسبات</option>
-                <option>استراحة</option>
-                <option>شاليه</option>
-                <option>قاعة اجتماعات</option>
+                <option><span class="ar">كل الأنواع</span></option>
+                <option>Wedding Hall / قاعة مناسبات</option>
+                <option>Rest House / استراحة</option>
+                <option>Chalet / شاليه</option>
+                <option>Meeting Room / قاعة اجتماعات</option>
               </select>
             </div>
             <div class="sg">
-              <label class="sl"><i class="fas fa-tag"></i> نطاق السعر</label>
+              <label class="sl"
+                ><i class="fas fa-tag"></i> <span class="ar">نطاق السعر</span
+                ><span class="en">Price Range</span></label
+              >
               <select>
-                <option>كل الأسعار</option>
-                <option>أقل من 3,000 ريال</option>
-                <option>3,000 – 6,000 ريال</option>
-                <option>أكثر من 10,000 ريال</option>
+                <option><span class="ar">كل الأسعار</span></option>
+                <option>&lt; 3,000 SAR</option>
+                <option>3,000 – 6,000 SAR</option>
+                <option>&gt; 10,000 SAR</option>
               </select>
             </div>
             <div class="sg">
-              <label class="sl"><i class="fas fa-calendar"></i> التاريخ</label>
+              <label class="sl"
+                ><i class="fas fa-calendar"></i> <span class="ar">التاريخ</span
+                ><span class="en">Date</span></label
+              >
               <input type="date" />
             </div>
           </div>
           <button class="bsf">
-            <i class="fas fa-search" style="margin-left: 8px"></i>ابحث عن قاعتك
-            المثالية
+            <i
+              class="fas fa-search"
+              style="margin-left: 8px; margin-right: 8px"
+            ></i>
+            <span class="ar">ابحث عن قاعتك المثالية</span>
+            <span class="en">Find Your Perfect Hall</span>
           </button>
         </div>
 
+        <!-- HERO TEXT -->
         <div class="ht">
+          <h1 class="htitle">
+            <span class="ar"
+              >كل خدمات <span class="gw">مناسبتك</span><br />في مكان واحد</span
+            >
+            <span class="en"
+              >All Services for <span class="gw">Your Occasion</span><br />In
+              One Place</span
+            >
+          </h1>
           <div class="ticker-wrap">
             <span class="ticker-text">
-              تُمكّن منصة المناسبات المستفيدين من الوصول بسرعة إلى
-              <span class="gw">القاعات المتاحة</span> وفق التاريخ المطلوب، مع
-              إمكانية <span class="gw">المقارنة والحجز</span> بكل سهولة.<br />
-              كما تمنح القاعات فرصة عرض
-              <span class="gw">الأيام الشاغرة</span> وتسويقها وبيعها بكفاءة، مما
-              يسهم في رفع <span class="gw">معدلات الإشغال</span> وزيادة
+              <span class="ar"
+                >تُمكّن منصة المناسبات المستفيدين من الوصول بسرعة إلى
+                <span class="gw">القاعات المتاحة</span> وفق التاريخ المطلوب، مع
+                إمكانية <span class="gw">المقارنة والحجز</span> بكل سهولة.
+                &nbsp;&nbsp;&nbsp; كما تمنح القاعات فرصة عرض
+                <span class="gw">الأيام الشاغرة</span> وتسويقها وبيعها بكفاءة،
+                مما يسهم في رفع <span class="gw">معدلات الإشغال</span> وزيادة
+                الأرباح.</span
+              >
+              <span class="en"
+                >The platform enables users to quickly access
+                <span class="gw">available halls</span> by date, compare
+                options, and book with ease. &nbsp;&nbsp;&nbsp; Venues can list
+                <span class="gw">vacant days</span>, market them efficiently,
+                and increase <span class="gw">occupancy rates</span> and
+                revenue.</span
+              >
             </span>
           </div>
           <p class="hsub">
-            من حجز القاعات الفاخرة إلى المأذون الشرعي وجميع الخدمات المرافقة<br />نجعل
-            مناسبتك لحظة لا تُنسى بكل سهولة واحترافية
+            <span class="ar"
+              >من حجز القاعات الفاخرة إلى المأذون الشرعي وجميع الخدمات
+              المرافقة<br />نجعل مناسبتك لحظة لا تُنسى بكل سهولة واحترافية</span
+            >
+            <span class="en"
+              >From luxury hall bookings to all accompanying services<br />We
+              make your occasion unforgettable with ease and
+              professionalism</span
+            >
           </p>
         </div>
 
+        <!-- CATEGORY CARDS -->
         <div class="cg">
           <a
             href="#"
@@ -991,8 +1065,14 @@
             "
           >
             <i class="fas fa-archway"></i>
-            <h6>قاعات المناسبات</h6>
-            <p>أفخم القاعات الملكية</p>
+            <h6>
+              <span class="ar">قاعات المناسبات</span
+              ><span class="en">Wedding Halls</span>
+            </h6>
+            <p>
+              <span class="ar">أفخم القاعات الملكية</span
+              ><span class="en">Luxury royal halls</span>
+            </p>
           </a>
           <a
             href="#"
@@ -1003,8 +1083,14 @@
             "
           >
             <i class="fas fa-house-user"></i>
-            <h6>الاستراحات</h6>
-            <p>فلل فاخرة مع حدائق</p>
+            <h6>
+              <span class="ar">الاستراحات</span
+              ><span class="en">Rest Houses</span>
+            </h6>
+            <p>
+              <span class="ar">فلل فاخرة مع حدائق</span
+              ><span class="en">Luxury villas with gardens</span>
+            </p>
           </a>
           <a
             href="#"
@@ -1015,8 +1101,13 @@
             "
           >
             <i class="fas fa-swimming-pool"></i>
-            <h6>الشاليهات</h6>
-            <p>إطلالات رائعة وخصوصية</p>
+            <h6>
+              <span class="ar">الشاليهات</span><span class="en">Chalets</span>
+            </h6>
+            <p>
+              <span class="ar">إطلالات رائعة وخصوصية</span
+              ><span class="en">Amazing views & privacy</span>
+            </p>
           </a>
           <a
             href="#"
@@ -1027,8 +1118,14 @@
             "
           >
             <i class="fas fa-briefcase"></i>
-            <h6>قاعات الاجتماعات</h6>
-            <p>بيئة أعمال احترافية</p>
+            <h6>
+              <span class="ar">قاعات الاجتماعات</span
+              ><span class="en">Meeting Rooms</span>
+            </h6>
+            <p>
+              <span class="ar">بيئة أعمال احترافية</span
+              ><span class="en">Professional business setting</span>
+            </p>
           </a>
         </div>
       </div>
@@ -1043,11 +1140,11 @@
 
     <!-- ═══ FOOTER ═══ -->
     <footer>
-      <!-- Contact info strip -->
       <div class="f-contact-strip">
         <a class="f-ci" href="#">
           <i class="fas fa-map-marker-alt"></i>
-          <span>الرياض، حي العليا، طريق الملك فهد</span>
+          <span class="ar">الرياض، حي العليا، طريق الملك فهد</span>
+          <span class="en">Riyadh, Al Olaya, King Fahd Road</span>
         </a>
         <a class="f-ci" href="tel:+966500000000">
           <i class="fas fa-phone-alt"></i>
@@ -1059,17 +1156,27 @@
         </a>
         <span class="f-ci">
           <i class="fas fa-clock"></i>
-          <span>السبت – الخميس: 9ص – 10م</span>
+          <span class="ar">السبت – الخميس: 9ص – 10م</span>
+          <span class="en">Sat – Thu: 9AM – 10PM</span>
         </span>
       </div>
-
-      <!-- Bottom bar -->
       <div class="f-bot">
-        <span class="f-copy">© 2025 منصة أمر — جميع الحقوق محفوظة</span>
+        <span class="f-copy">
+          <span class="ar">© 2025 منصة أمر — جميع الحقوق محفوظة</span>
+          <span class="en">© 2025 AMR Platform — All Rights Reserved</span>
+        </span>
         <div class="f-legal">
-          <a href="#">سياسة الخصوصية</a>
-          <a href="#">الشروط</a>
-          <a href="#">الإلغاء</a>
+          <a href="#"
+            ><span class="ar">سياسة الخصوصية</span
+            ><span class="en">Privacy Policy</span></a
+          >
+          <a href="#"
+            ><span class="ar">الشروط</span><span class="en">Terms</span></a
+          >
+          <a href="#"
+            ><span class="ar">الإلغاء</span
+            ><span class="en">Cancellation</span></a
+          >
         </div>
         <div class="f-socs">
           <a class="f-sb" href="#" aria-label="X"
@@ -1096,6 +1203,15 @@
     ></a>
 
     <script>
+      // Lang toggle
+      function toggleLang() {
+        const html = document.documentElement;
+        const isAr = html.getAttribute("data-lang") === "ar";
+        html.setAttribute("data-lang", isAr ? "en" : "ar");
+        html.setAttribute("dir", isAr ? "ltr" : "rtl");
+        html.setAttribute("lang", isAr ? "en" : "ar");
+      }
+
       // Nav scroll shadow
       const nav = document.getElementById("nav");
       window.addEventListener(
@@ -1105,7 +1221,7 @@
             scrollY > 60 ? "0 4px 30px rgba(0,0,0,.5)" : ""),
       );
 
-      // Mobile menu toggle (fix: correct selector)
+      // Mobile menu
       document.querySelector(".ham").onclick = () =>
         nav.classList.toggle("mob-open");
 
@@ -1117,7 +1233,7 @@
         t;
       const themes = [
         [
-          "fa-crown",
+          "fa-archway",
           "fa-ring",
           "fa-heart",
           "fa-gem",
@@ -1125,7 +1241,7 @@
           "fa-certificate",
         ],
         [
-          "fa-tree",
+          "fa-house-user",
           "fa-leaf",
           "fa-seedling",
           "fa-mountain",
@@ -1165,5 +1281,6 @@
       }
       t = setInterval(() => go(cur + 1), 5500);
     </script>
+    
   </body>
 </html>
