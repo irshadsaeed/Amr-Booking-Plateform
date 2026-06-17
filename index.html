@@ -75,6 +75,11 @@
         direction: rtl;
       }
 
+      .svc-track-wrap,
+      .svc-track {
+        direction: ltr !important;
+      }
+
       /* NAV */
       #nav {
         position: relative;
@@ -680,11 +685,11 @@
         display: flex;
         align-items: stretch;
         width: max-content;
-        animation: svc-rtl 60s linear infinite;
+        /* animation: svc-rtl 60s linear infinite; */
         padding: 8px 0;
       }
       .svc-track.paused {
-        animation-play-state: paused;
+        /* animation-play-state: paused; */
       }
       @keyframes svc-rtl {
         0% {
@@ -1643,110 +1648,168 @@
       t = setInterval(() => go(cur + 1), 5500);
 
       // ─── Services Strip ───
-      // Single source list. Built once into a clean array, then rendered
-      // twice back-to-back so the CSS marquee (translateX -50%) loops seamlessly,
-      // with every card sharing the EXACT same markup/size (fixes the
-      // mismatched icon-box sizes from the old hand-duplicated HTML).
       const SERVICES = [
-        { icon: "fa-list-alt", ar: "خدمات صناديق الحوالات", en: "Gift Box Services" },
+        {
+          icon: "fa-list-alt",
+          ar: "خدمات صناديق الحوالات",
+          en: "Gift Box Services",
+        },
         { icon: "fa-car", ar: "إعاشة", en: "Catering" },
-        { icon: "fa-music", ar: "فرق غنائية وأهازيج تراثية", en: "Music & Heritage" },
+        {
+          icon: "fa-music",
+          ar: "فرق غنائية وأهازيج تراثية",
+          en: "Music & Heritage",
+        },
         { icon: "fa-users", ar: "محلى العرضات", en: "Dance Performers" },
-        { icon: "fa-spa", ar: "مراكز التجميل (الكوفيرات)", en: "Beauty Centers" },
+        {
+          icon: "fa-spa",
+          ar: "مراكز التجميل (الكوفيرات)",
+          en: "Beauty Centers",
+        },
         { icon: "fa-pen-nib", ar: "مصممو جرافيكس", en: "Graphic Designers" },
         { icon: "fa-microphone", ar: "مقدمو الاحتفالات", en: "Event MCs" },
         { icon: "fa-video", ar: "مسقو (خوشة)", en: "Decoration" },
-        { icon: "fa-concierge-bell", ar: "مقدمو الاستقبال", en: "Reception Hosts" },
+        {
+          icon: "fa-concierge-bell",
+          ar: "مقدمو الاستقبال",
+          en: "Reception Hosts",
+        },
         { icon: "fa-star", ar: "منصة العروس", en: "Bridal Stage" },
         { icon: "fa-female", ar: "وصيفة العروس", en: "Bridesmaid" },
         { icon: "fa-mug-hot", ar: "التمور والقهوة", en: "Dates & Coffee" },
-        { icon: "fa-cookie-bite", ar: "الحلويات والشوكولاتة", en: "Sweets & Chocolate" },
+        {
+          icon: "fa-cookie-bite",
+          ar: "الحلويات والشوكولاتة",
+          en: "Sweets & Chocolate",
+        },
         { icon: "fa-gem", ar: "الذهب والمجوهرات", en: "Gold & Jewelry" },
-        { icon: "fa-walking", ar: "بروتوكولات زفة العرسان", en: "Wedding Parade" },
+        {
+          icon: "fa-walking",
+          ar: "بروتوكولات زفة العرسان",
+          en: "Wedding Parade",
+        },
         { icon: "fa-drumstick-bite", ar: "بوفيه مفتوحة", en: "Open Buffet" },
         { icon: "fa-camera", ar: "تصوير المناسبة", en: "Photography" },
         { icon: "fa-utensils", ar: "تقديمات الضيافة", en: "Catering Services" },
-        { icon: "fa-shield-alt", ar: "جمعيات حفظ الضيافة", en: "Hospitality Assoc." },
-        { icon: "fa-road", ar: "جراسات وتنظيم مسارات", en: "Security & Ushers" },
+        {
+          icon: "fa-shield-alt",
+          ar: "جمعيات حفظ الضيافة",
+          en: "Hospitality Assoc.",
+        },
+        {
+          icon: "fa-road",
+          ar: "جراسات وتنظيم مسارات",
+          en: "Security & Ushers",
+        },
       ];
 
-      function svcCardHTML(s) {
+      function svcHTML(s) {
         return (
-          '<a href="#" class="svc-item">' +
-          '<div class="si-icon"><i class="fas ' + s.icon + '"></i></div>' +
-          '<span class="ar">' + s.ar + "</span>" +
-          '<span class="en">' + s.en + "</span>" +
-          "</a>"
+          '<a href="#" class="svc-item"><div class="si-icon"><i class="fas ' +
+          s.icon +
+          '"></i></div><span class="ar">' +
+          s.ar +
+          '</span><span class="en">' +
+          s.en +
+          "</span></a>"
         );
       }
 
       const track = document.getElementById("svcTrack");
-      // Render the list twice for a seamless infinite loop
-      track.innerHTML = SERVICES.map(svcCardHTML).join("") + SERVICES.map(svcCardHTML).join("");
+      const wrap = document.getElementById("svcWrap");
+      const btnL = document.getElementById("svcLeft");
+      const btnR = document.getElementById("svcRight");
 
-      (function () {
-        const wrap = document.getElementById("svcWrap");
-        const btnL = document.getElementById("svcLeft");
-        const btnR = document.getElementById("svcRight");
+      // 3 copies = seamless loop no matter how wide the screen
+      track.innerHTML =
+        SERVICES.map(svcHTML).join("") +
+        SERVICES.map(svcHTML).join("") +
+        SERVICES.map(svcHTML).join("");
+      track.style.cssText =
+        "display:flex;align-items:center;width:max-content;will-change:transform;";
+      wrap.style.cssText = "overflow:hidden;flex:1;cursor:grab;";
 
-        wrap.addEventListener("mouseenter", () => track.classList.add("paused"));
-        wrap.addEventListener("mouseleave", () => {
-          if (!isDragging) track.classList.remove("paused");
-        });
+      let pos = 0,
+        speed = 0.6,
+        paused = false,
+        isDragging = false,
+        dragStartX = 0,
+        dragStartPos = 0;
 
-        let isDragging = false,
-          startX = 0,
-          scrollLeft = 0;
+      function loopPos() {
+        const third = track.scrollWidth / 3;
+        if (pos >= third * 2) pos -= third;
+        if (pos < 0) pos += third;
+      }
 
-        wrap.addEventListener("mousedown", (e) => {
-          isDragging = true;
-          track.classList.add("paused");
-          wrap.classList.add("dragging");
-          startX = e.clientX;
-          scrollLeft = wrap.scrollLeft;
-          e.preventDefault();
-        });
-        document.addEventListener("mousemove", (e) => {
-          if (!isDragging) return;
-          wrap.scrollLeft = scrollLeft - (e.clientX - startX);
-        });
-        document.addEventListener("mouseup", () => {
-          if (!isDragging) return;
-          isDragging = false;
-          wrap.classList.remove("dragging");
-          track.classList.remove("paused");
-        });
-
-        wrap.addEventListener(
-          "touchstart",
-          (e) => {
-            isDragging = true;
-            track.classList.add("paused");
-            startX = e.touches[0].clientX;
-            scrollLeft = wrap.scrollLeft;
-          },
-          { passive: true },
-        );
-        wrap.addEventListener(
-          "touchmove",
-          (e) => {
-            if (!isDragging) return;
-            wrap.scrollLeft = scrollLeft - (e.touches[0].clientX - startX);
-          },
-          { passive: true },
-        );
-        wrap.addEventListener("touchend", () => {
-          isDragging = false;
-          track.classList.remove("paused");
-        });
-
-        btnL.addEventListener("click", () => {
-          wrap.scrollLeft -= 300;
-        });
-        btnR.addEventListener("click", () => {
-          wrap.scrollLeft += 300;
-        });
+      (function tick() {
+        if (!paused && !isDragging) {
+          pos += speed;
+          loopPos();
+        }
+        track.style.transform = "translateX(" + -pos + "px)";
+        requestAnimationFrame(tick);
       })();
+
+      wrap.addEventListener("mouseenter", () => {
+        paused = true;
+      });
+      wrap.addEventListener("mouseleave", () => {
+        if (!isDragging) paused = false;
+      });
+
+      wrap.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        paused = true;
+        wrap.style.cursor = "grabbing";
+        dragStartX = e.clientX;
+        dragStartPos = pos;
+        e.preventDefault();
+      });
+      document.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        pos = dragStartPos - (e.clientX - dragStartX);
+        loopPos();
+      });
+      document.addEventListener("mouseup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        paused = false;
+        wrap.style.cursor = "grab";
+      });
+
+      wrap.addEventListener(
+        "touchstart",
+        (e) => {
+          isDragging = true;
+          paused = true;
+          dragStartX = e.touches[0].clientX;
+          dragStartPos = pos;
+        },
+        { passive: true },
+      );
+      wrap.addEventListener(
+        "touchmove",
+        (e) => {
+          if (!isDragging) return;
+          pos = dragStartPos - (e.touches[0].clientX - dragStartX);
+          loopPos();
+        },
+        { passive: true },
+      );
+      wrap.addEventListener("touchend", () => {
+        isDragging = false;
+        paused = false;
+      });
+
+      btnL.addEventListener("click", () => {
+        pos -= 300;
+        loopPos();
+      });
+      btnR.addEventListener("click", () => {
+        pos += 300;
+        loopPos();
+      });
     </script>
   </body>
 </html>
