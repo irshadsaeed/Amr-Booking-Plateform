@@ -1,16 +1,18 @@
+ml
+
 <!doctype html>
-<html lang="ar" dir="rtl" data-lang="ar">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-    <meta name="google" content="notranslate" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>خدمات الشركاء | أمر تم</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap"
       rel="stylesheet"
     />
     <link
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
       rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
     <style>
       *,
@@ -20,1796 +22,1097 @@
         margin: 0;
         padding: 0;
       }
+      :root {
+        --brand: #6b2e99;
+        --brand-dark: #3d1a5c;
+        --brand-mid: #8b3ec8;
+        --brand-light: #c084fc;
+        --brand-glow: rgba(107, 46, 153, 0.38);
+        --brand-soft: #f5eef8;
+        --brand-pale: #ede9fe;
+        --brand-border: #e2d0f5;
+        --gold: #f59e0b;
+        --gold-light: #fcd34d;
+        --gold-warm: #fbbf24;
+        --text-main: #1a1035;
+        --text-sub: #6e6e8a;
+        --white: #fff;
+        --bg-page: #f2ecfa;
+        --nav-h: 68px;
+      }
       html {
         scroll-behavior: smooth;
-        height: 100%;
       }
       body {
         font-family: "Cairo", sans-serif;
-        overflow: hidden;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        background: #1e0640;
-      }
-      :root {
-        --pu: #6b2fa0;
-        --pd: #3a1260;
-        --gold: #d4a017;
-        --glt: #f0c040;
-        --ink: #1e1030;
-        --svc-icon: 46px;
-        --svc-item-w: 96px;
-      }
-
-      /* LANG TOGGLE */
-      .lang-btn {
-        background: rgba(255, 255, 255, 0.12);
-        border: 1.5px solid rgba(255, 255, 255, 0.35);
-        color: #fff;
-        border-radius: 8px;
-        padding: 5px 14px;
-        font-family: "Cairo", sans-serif;
-        font-size: 13px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: 0.2s;
-        flex-shrink: 0;
-        letter-spacing: 0.5px;
-      }
-      .lang-btn:hover {
-        background: var(--gold);
-        color: var(--ink);
-        border-color: var(--gold);
-      }
-      html[data-lang="ar"] .en {
-        display: none !important;
-      }
-      html[data-lang="en"] .ar {
-        display: none !important;
-      }
-      html[data-lang="en"] {
-        direction: ltr;
-      }
-      html[data-lang="ar"] {
+        color: var(--text-main);
+        overflow-x: hidden;
         direction: rtl;
+        position: relative;
+        background: #0c0420;
       }
 
-      .svc-track-wrap,
-      .svc-track {
-        direction: ltr !important;
+      /* CLEARER, ANIMATED background — slow pan + zoom, lighter wash */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: -3%;
+        background: url("images/services/cake.jpg") center center / cover
+          no-repeat;
+        filter: saturate(1.15) contrast(1.05) brightness(1.05);
+        z-index: -2;
+        animation: bgPan 22s ease-in-out infinite alternate;
+      }
+      @keyframes bgPan {
+        0% {
+          transform: scale(1) translate(0, 0);
+        }
+        50% {
+          transform: scale(1.1) translate(-1.5%, -1%);
+        }
+        100% {
+          transform: scale(1.16) translate(1%, -2%);
+        }
+      }
+
+      /* Much lighter overlay — only enough for nav/text legibility,
+         transparent through the middle so the photo is clearly visible */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(8, 2, 26, 0.5) 0%,
+          rgba(8, 2, 26, 0.08) 25%,
+          rgba(8, 2, 26, 0.03) 55%,
+          rgba(8, 2, 26, 0.3) 100%
+        );
+        z-index: -1;
+      }
+
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--brand-border);
+        border-radius: 99px;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      button {
+        font-family: "Cairo", sans-serif;
       }
 
       /* NAV */
-      #nav {
-        position: relative;
+      .nav {
+        position: fixed;
         top: 0;
-        left: 0;
-        right: 0;
-        z-index: 999;
-        background: rgba(74, 31, 116, 0.97);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(212, 160, 23, 0.2);
-        transition: box-shadow 0.3s;
-        flex-shrink: 0;
-      }
-      .ni {
+        inset-inline: 0;
+        z-index: 900;
+        height: var(--nav-h);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        height: 64px;
-        padding: 0 28px;
-        gap: 12px;
+        padding: 0 clamp(16px, 4vw, 40px);
+        background: rgba(8, 2, 26, 0.72);
+        backdrop-filter: blur(28px) saturate(1.6);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        transition: background 0.4s;
       }
-      .logo {
+      .nav-logo {
         display: flex;
         align-items: center;
         gap: 10px;
-        text-decoration: none;
-        flex-shrink: 0;
-      }
-      .lt {
-        font-size: 24px;
+        font-size: 20px;
         font-weight: 900;
         color: #fff;
-      }
-      .ls {
-        font-size: 9px;
-        color: var(--gold);
-        font-weight: 700;
-        letter-spacing: 2px;
-      }
-      .nlinks {
-        display: flex;
-        gap: 4px;
-        list-style: none;
-      }
-      .nlinks a {
-        color: rgba(255, 255, 255, 0.85);
-        font-size: 14px;
-        font-weight: 600;
-        padding: 7px 16px;
-        border-radius: 8px;
         text-decoration: none;
-        transition: 0.2s;
-        white-space: nowrap;
       }
-      .nlinks a:hover {
-        background: rgba(255, 255, 255, 0.12);
-        color: #fff;
-      }
-      .nctas {
-        display: flex;
-        gap: 10px;
-        flex-shrink: 0;
-        align-items: center;
-      }
-      .btn-l {
-        border: 2px solid rgba(255, 255, 255, 0.6);
-        color: #fff;
-        background: transparent;
+      .logo-gem {
+        width: 34px;
+        height: 34px;
         border-radius: 10px;
-        padding: 7px 22px;
-        font-weight: 700;
-        font-size: 13px;
-        font-family: "Cairo", sans-serif;
-        cursor: pointer;
-        text-decoration: none;
-        transition: 0.2s;
-        white-space: nowrap;
-      }
-      .btn-l:hover {
-        background: rgba(255, 255, 255, 0.15);
-      }
-      .btn-r {
-        background: var(--gold);
-        color: var(--ink);
-        border: none;
-        border-radius: 10px;
-        padding: 7px 22px;
-        font-weight: 900;
-        font-size: 13px;
-        font-family: "Cairo", sans-serif;
-        cursor: pointer;
-        text-decoration: none;
-        transition: 0.2s;
-        white-space: nowrap;
-      }
-      .btn-r:hover {
-        background: var(--glt);
-      }
-      .ham {
-        display: none;
-        background: none;
-        border: none;
-        cursor: pointer;
-        padding: 6px;
-        flex-direction: column;
-        gap: 5px;
-      }
-      .ham span {
-        display: block;
-        width: 22px;
-        height: 2px;
-        background: #fff;
-        border-radius: 2px;
-        transition: 0.3s;
-      }
-      .mob-menu {
-        display: none;
-        flex-direction: column;
-        background: rgba(74, 31, 116, 0.99);
-        padding: 16px 20px 20px;
-        gap: 8px;
-        border-top: 1px solid rgba(212, 160, 23, 0.15);
-      }
-      .mob-menu a {
-        color: rgba(255, 255, 255, 0.85);
-        font-size: 14px;
-        font-weight: 600;
-        padding: 10px 14px;
-        border-radius: 8px;
-        text-decoration: none;
-        transition: 0.2s;
-      }
-      .mob-menu a:hover {
-        background: rgba(255, 255, 255, 0.1);
-      }
-      .mob-menu .mob-ctas {
-        display: flex;
-        gap: 10px;
-        margin-top: 6px;
-      }
-      .mob-menu .mob-ctas .btn-l,
-      .mob-menu .mob-ctas .btn-r {
-        flex: 1;
-        text-align: center;
-      }
-      .mob-open .mob-menu {
-        display: flex;
-      }
-
-      /* HERO */
-      .hero {
-        position: relative;
-        flex: 1;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        overflow: hidden;
-      }
-      .bgl {
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-      }
-      .bgs {
-        position: absolute;
-        inset: 0;
-        background-size: cover;
-        background-position: center;
-        opacity: 0;
-        transition: opacity 1.8s ease;
-        will-change: opacity;
-      }
-      .bgs.on {
-        opacity: 1;
-      }
-      .bgs:nth-child(1) {
-        animation: kb1 16s ease-in-out infinite alternate;
-      }
-      .bgs:nth-child(2) {
-        animation: kb2 14s ease-in-out infinite alternate;
-      }
-      .bgs:nth-child(3) {
-        animation: kb3 18s ease-in-out infinite alternate;
-      }
-      .bgs:nth-child(4) {
-        animation: kb4 13s ease-in-out infinite alternate;
-      }
-      @keyframes kb1 {
-        from {
-          transform: scale(1.06);
-        }
-        to {
-          transform: scale(1) translate(-10px, -6px);
-        }
-      }
-      @keyframes kb2 {
-        from {
-          transform: scale(1.08) translate(8px, 0);
-        }
-        to {
-          transform: scale(1) translate(-6px, 8px);
-        }
-      }
-      @keyframes kb3 {
-        from {
-          transform: scale(1.05) translate(-5px, 4px);
-        }
-        to {
-          transform: scale(1.1) translate(6px, -6px);
-        }
-      }
-      @keyframes kb4 {
-        from {
-          transform: scale(1.07) translate(0, 7px);
-        }
-        to {
-          transform: scale(1) translate(-8px, 0);
-        }
-      }
-      .bgo {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
         background: linear-gradient(
-          to bottom,
-          rgba(20, 5, 50, 0.15) 0%,
-          rgba(30, 6, 64, 0.08) 50%,
-          rgba(20, 5, 50, 0.45) 100%
+          135deg,
+          var(--brand-mid),
+          var(--brand-light)
         );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        animation: gem-breathe 3s ease-in-out infinite;
       }
-      .fl {
-        position: absolute;
-        inset: 0;
-        z-index: 2;
-        pointer-events: none;
-        overflow: hidden;
-      }
-      .fi {
-        position: absolute;
-        color: rgba(255, 255, 255, 0.18);
-        font-size: 32px;
-        animation: fm 9s ease-in-out infinite;
-        filter: drop-shadow(0 0 8px rgba(212, 160, 23, 0.4));
-      }
-      .fi:nth-child(1) {
-        top: 12%;
-        right: 7%;
-        animation-duration: 7s;
-      }
-      .fi:nth-child(2) {
-        top: 20%;
-        left: 10%;
-        animation-duration: 9s;
-        animation-delay: 1s;
-      }
-      .fi:nth-child(3) {
-        top: 55%;
-        right: 5%;
-        animation-duration: 8s;
-        animation-delay: 2s;
-      }
-      .fi:nth-child(4) {
-        top: 70%;
-        left: 7%;
-        animation-duration: 6s;
-        animation-delay: 0.5s;
-      }
-      .fi:nth-child(5) {
-        top: 36%;
-        right: 18%;
-        animation-duration: 10s;
-        animation-delay: 1.5s;
-      }
-      .fi:nth-child(6) {
-        top: 78%;
-        right: 22%;
-        animation-duration: 7.5s;
-        animation-delay: 3s;
-      }
-      @keyframes fm {
+      @keyframes gem-breathe {
         0%,
         100% {
-          transform: translateY(0) rotate(0);
+          box-shadow: 0 4px 16px var(--brand-glow);
         }
-        40% {
-          transform: translateY(-20px) rotate(8deg);
-        }
-        70% {
-          transform: translateY(8px) rotate(-5deg);
+        50% {
+          box-shadow: 0 4px 28px rgba(140, 62, 200, 0.6);
         }
       }
-      .hb {
-        position: relative;
-        z-index: 3;
-        width: 100%;
-        max-width: 860px;
+      .nav-actions {
         display: flex;
-        flex-direction: column;
         align-items: center;
-        gap: 0;
-      }
-
-      /* SEARCH BOX */
-      .sc {
-        width: 100%;
-        max-width: 780px;
-        margin-left: auto;
-        margin-right: auto;
-        background: rgba(255, 255, 255, 0.96);
-        backdrop-filter: blur(20px);
-        border-radius: 14px;
-        padding: 10px 14px 9px;
-        box-shadow:
-          0 16px 48px rgba(0, 0, 0, 0.42),
-          0 0 0 1px rgba(212, 160, 23, 0.22);
-        margin-bottom: 16px;
-        margin-top: 15px;
-      }
-      .sr {
-        display: grid;
-        grid-template-columns: repeat(6, 1fr);
         gap: 6px;
       }
-      .sg {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-      }
-      .sl {
-        font-size: 9px;
-        font-weight: 800;
-        color: var(--pu);
-        letter-spacing: 0.6px;
-        margin-bottom: 3px;
+      .nav-icon-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.06);
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 14px;
+        cursor: pointer;
         display: flex;
         align-items: center;
-        gap: 3px;
-        white-space: nowrap;
-        overflow: hidden;
-      }
-      .sg select,
-      .sg input[type="date"] {
-        border: 1.5px solid #ddd5f5;
-        border-radius: 7px;
-        padding: 5px 8px;
-        font-family: "Cairo", sans-serif;
-        font-size: 11px;
-        font-weight: 600;
-        color: var(--ink);
-        background: #f7f3ff;
-        width: 100%;
-        min-width: 0;
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        appearance: none;
-        transition: 0.2s;
-        box-sizing: border-box;
-        height: 30px;
-        line-height: 1;
-      }
-      .sg select:focus,
-      .sg input[type="date"]:focus {
-        outline: none;
-        border-color: var(--pu);
-        box-shadow: 0 0 0 3px rgba(107, 47, 160, 0.08);
-      }
-      .sg input[type="date"]::-webkit-calendar-picker-indicator {
-        opacity: 0.5;
-        cursor: pointer;
-        width: 14px;
-        height: 14px;
-      }
-      .bsf {
-        margin-top: 7px;
-        width: 100%;
-        background: linear-gradient(100deg, #9a6c0a, var(--glt), #9a6c0a);
-        background-size: 200%;
-        color: var(--ink);
-        font-family: "Cairo", sans-serif;
-        font-weight: 900;
-        font-size: 14px;
-        border: none;
-        border-radius: 9px;
-        padding: 8px;
-        cursor: pointer;
-        box-shadow: 0 5px 20px rgba(212, 160, 23, 0.4);
-        transition: 0.35s;
-      }
-      .bsf:hover {
-        background-position: right center;
-        transform: translateY(-2px);
-        box-shadow: 0 10px 30px rgba(212, 160, 23, 0.6);
-      }
-
-      /* HERO TEXT */
-      .ht {
-        text-align: center;
-        margin-bottom: 10px;
-      }
-      .htitle {
-        font-size: clamp(28px, 4.5vw, 54px);
-        font-weight: 700;
-        color: #fff;
-        line-height: 1.25;
-        margin-bottom: 12px;
-        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
-      }
-      .gw {
-        color: var(--glt);
-        position: relative;
-        display: inline-block;
-      }
-      .gw::after {
-        content: "";
-        position: absolute;
-        bottom: -3px;
-        right: 0;
-        left: 0;
-        height: 3px;
-        background: linear-gradient(90deg, var(--gold), transparent);
-        border-radius: 2px;
-      }
-      .hsub {
-        font-size: 15px;
-        font-weight: 500;
-        color: rgba(255, 255, 255, 0.88);
-        line-height: 1.9;
-        max-width: 520px;
-        margin: 0 auto;
-        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
-      }
-      .ticker-wrap {
-        overflow: hidden;
-        width: 100%;
-        margin-top: 6px;
-        margin-bottom: 8px;
-      }
-      .ticker-text {
-        display: inline-block;
-        white-space: nowrap;
-        font-size: 22px;
-        font-weight: 700;
-        color: #fff;
-        font-family: "Cairo", sans-serif;
-        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
-        line-height: 1.4;
-      }
-      html[data-lang="ar"] .ticker-text {
-        animation: ticker-ar 55s linear infinite;
-      }
-      @keyframes ticker-ar {
-        0% {
-          transform: translateX(-100%);
-        }
-        100% {
-          transform: translateX(100%);
-        }
-      }
-      html[data-lang="en"] .ticker-text {
-        animation: ticker-en 55s linear infinite;
-      }
-      @keyframes ticker-en {
-        0% {
-          transform: translateX(100%);
-        }
-        100% {
-          transform: translateX(-100%);
-        }
-      }
-
-      /* CATEGORY CARDS */
-      .cg {
-        display: flex;
-        gap: 8px;
-        width: 100%;
-        flex-wrap: wrap;
         justify-content: center;
+        transition: all 0.2s;
       }
-      .cc {
-        flex: 1;
-        min-width: 120px;
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(16px);
-        border: 1.5px solid rgba(255, 255, 255, 0.2);
-        border-radius: 14px;
-        padding: 12px 10px;
-        text-align: center;
+      .nav-icon-btn:hover {
+        background: rgba(107, 46, 153, 0.25);
         color: #fff;
-        cursor: pointer;
-        text-decoration: none;
-        transition: all 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
       }
-      .cc:hover {
-        background: rgba(212, 160, 23, 0.18);
-        border-color: rgba(212, 160, 23, 0.55);
-        transform: translateY(-5px);
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
-      }
-      .cc.on {
-        background: rgba(212, 160, 23, 0.3);
-        border-color: var(--gold);
-        transform: translateY(-6px);
-        box-shadow:
-          0 0 0 2px rgba(212, 160, 23, 0.5),
-          0 16px 38px rgba(0, 0, 0, 0.35);
-      }
-      .cc i {
-        font-size: 26px;
-        color: var(--glt);
-        margin-bottom: 8px;
-        display: block;
-        transition: transform 0.3s;
-      }
-      .cc.on i,
-      .cc:hover i {
-        transform: scale(1.2);
-      }
-      .cc h6 {
-        font-weight: 800;
-        font-size: 13px;
-        margin-bottom: 3px;
-      }
-      .cc p {
-        font-size: 11px;
-        color: rgba(255, 255, 255, 0.6);
-        margin: 0;
-      }
-      .dots {
-        position: absolute;
-        bottom: 20px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 4;
+      .nav-cta {
         display: flex;
+        align-items: center;
         gap: 7px;
-      }
-      .dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.3);
+        padding: 9px 18px;
+        border-radius: 10px;
+        background: var(--brand);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
         border: none;
-        padding: 0;
         cursor: pointer;
-        transition: 0.35s;
+        box-shadow: 0 4px 16px var(--brand-glow);
+        transition: all 0.25s;
       }
-      .dot.on {
-        background: var(--gold);
-        width: 24px;
-        border-radius: 4px;
+      .nav-cta:hover {
+        background: var(--brand-mid);
+        transform: translateY(-1px);
       }
 
-      /* ═══ SERVICES STRIP — rebuilt for perfectly uniform cards ═══ */
-      .svc-strip {
-        width: 100%;
-        background: #f0e8f8;
-        border-top: none;
-        border-bottom: none;
-        flex-shrink: 0;
+      /* Hero strip — gives the background image room to show & breathe
+         before the content plate begins */
+      .hero-strip {
+        height: 120px;
         position: relative;
         z-index: 5;
-        user-select: none;
-        overflow: hidden;
       }
-      .svc-inner {
-        display: flex;
-        align-items: stretch;
-      }
-      .svc-arrow {
-        flex-shrink: 0;
-        width: 34px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: #fff;
-        border: none;
-        cursor: pointer;
-        color: #7c3aed;
-        font-size: 14px;
-        z-index: 2;
-        position: relative;
-        transition: background 0.15s;
-      }
-      .svc-arrow:hover {
-        background: #f3eeff;
-      }
-      .svc-track-wrap {
-        overflow: hidden;
-        flex: 1;
-        cursor: grab;
-        scrollbar-width: none;
-        display: flex;
-        align-items: center;
-      }
-      .svc-track-wrap::-webkit-scrollbar {
-        display: none;
-      }
-      .svc-track-wrap.dragging {
-        cursor: grabbing;
-      }
-      .svc-track {
-        display: flex;
-        align-items: stretch;
-        width: max-content;
-        /* animation: svc-rtl 60s linear infinite; */
-        padding: 8px 0;
-      }
-      .svc-track.paused {
-        /* animation-play-state: paused; */
-      }
-      @keyframes svc-rtl {
-        0% {
-          transform: translateX(0);
-        }
-        100% {
-          transform: translateX(-50%);
-        }
-      }
-      /* Uniform fixed-size card — this is the core fix */
-      .svc-item {
-        flex: 0 0 var(--svc-item-w);
-        width: var(--svc-item-w);
-        height: 88px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        cursor: pointer;
-        transition:
-          background 0.15s,
-          transform 0.15s;
-        text-decoration: none;
-        background-color: #fff;
-        border-radius: 12px;
-        margin: 0 4px;
-        padding: 8px 6px;
-        box-shadow: 0 1px 3px rgba(60, 20, 110, 0.06);
-      }
-      .svc-item:hover {
-        background: #faf7ff;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(124, 58, 237, 0.18);
-      }
-      .svc-item .si-icon {
-        width: var(--svc-icon);
-        height: var(--svc-icon);
-        min-width: var(--svc-icon);
-        min-height: var(--svc-icon);
-        border-radius: 13px;
-        background: #f5f0fc;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 19px;
-        color: #7c3aed;
-        transition:
-          background 0.2s,
-          color 0.2s,
-          transform 0.2s;
-        flex-shrink: 0;
-      }
-      .svc-item:hover .si-icon {
-        background: #7c3aed;
-        color: #fff;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 14px rgba(124, 58, 237, 0.32);
-      }
-      .svc-item span {
-        font-size: 10px;
-        font-weight: 700;
+      .hero-tag {
+        position: absolute;
+        bottom: 26px;
+        inset-inline: 0;
         text-align: center;
-        line-height: 1.25;
-        color: #1a0a3c;
-        font-family: "Cairo", sans-serif;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        width: 100%;
-        word-break: break-word;
-      }
-      html[data-lang="en"] .svc-item span {
-        font-size: 9.5px;
+        color: #fff;
+        font-weight: 800;
+        font-size: clamp(18px, 2.6vw, 28px);
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
+        letter-spacing: 0.3px;
+        animation: fade-rise 0.7s ease both;
       }
 
-      /* FOOTER */
-      footer {
-        background: linear-gradient(180deg, #1a0440 0%, #100230 100%);
-        border-top: 1px solid rgba(212, 160, 23, 0.18);
-        flex-shrink: 0;
+      /* PLATE — frosted glass card so background stays visible behind it
+         while the data on top stays crisp and high-contrast */
+      .plate {
+        /* background: rgba(255, 255, 255, 0.95); */
+        /* backdrop-filter: blur(20px) saturate(1.5); */
+        border-radius: 40px 40px 0 0;
+        position: relative;
+        z-index: 20;
+        padding: clamp(28px, 4vw, 56px) clamp(16px, 4vw, 48px) 100px;
+        box-shadow:
+          0 -14px 60px rgba(0, 0, 0, 0.3),
+          0 -1px 0 rgba(255, 255, 255, 0.6),
+          inset 0 1px 0 rgba(255, 255, 255, 0.5);
       }
-      .f-bot {
-        max-width: 1200px;
+      .plate-inner {
+        max-width: 1440px;
         margin: 0 auto;
-        padding: 8px 32px;
+      }
+
+      /* TOP TABS */
+      .top-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 36px;
+      }
+      .top-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 9px 22px;
+        border-radius: 99px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        border: 1.5px solid var(--brand-border);
+        background: #fff;
+        color: var(--brand);
+        transition: all 0.25s;
+        cursor: pointer;
+      }
+      .top-tab:hover {
+        background: var(--brand-soft);
+        border-color: var(--brand-mid);
+      }
+      .top-tab.active {
+        background: var(--brand);
+        color: #fff;
+        border-color: var(--brand);
+        box-shadow: 0 4px 18px var(--brand-glow);
+      }
+
+      /* LAYOUT */
+      .layout {
+        display: grid;
+        grid-template-columns: 252px 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      @media (max-width: 1080px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          order: -1;
+        }
+      }
+
+      /* SIDEBAR */
+      .sidebar {
+        position: sticky;
+        top: calc(var(--nav-h) + 16px);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .sb-card {
+        background: #fff;
+        border-radius: 24px;
+        border: 1px solid rgba(107, 46, 153, 0.09);
+        box-shadow:
+          0 4px 24px rgba(107, 46, 153, 0.11),
+          0 1px 4px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+      }
+      .sb-head {
+        padding: 15px 18px 13px;
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 8px;
+        gap: 9px;
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--brand);
+        border-bottom: 1px solid var(--brand-soft);
+        background: linear-gradient(
+          to bottom,
+          rgba(107, 46, 153, 0.03),
+          transparent
+        );
       }
-      .f-copy {
-        font-size: 11.5px;
-        color: rgba(255, 255, 255, 0.3);
-        font-family: "Cairo", sans-serif;
+      .sb-head i {
+        font-size: 13px;
+        color: var(--brand-mid);
       }
-      .f-legal {
+      .cat-list {
+        padding: 10px 12px;
         display: flex;
-        gap: 16px;
-        flex-wrap: wrap;
+        flex-direction: column;
+        gap: 6px;
       }
-      .f-legal a {
-        color: rgba(255, 255, 255, 0.3);
-        text-decoration: none;
-        font-size: 11.5px;
-        font-family: "Cairo", sans-serif;
-        transition: color 0.2s;
+      @media (max-width: 1080px) {
+        .cat-list {
+          flex-direction: row;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          padding: 10px;
+          gap: 8px;
+          scrollbar-width: none;
+        }
       }
-      .f-legal a:hover {
-        color: var(--gold);
-      }
-      .f-socs {
+      .cat-btn {
+        width: 100%;
         display: flex;
-        gap: 7px;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: var(--brand-soft);
+        border: 1.5px solid transparent;
+        cursor: pointer;
+        transition: all 0.25s;
+        text-align: right;
+        flex-shrink: 0;
       }
-      .f-sb {
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
+      .cat-btn:hover {
+        background: var(--brand-pale);
+        border-color: var(--brand-border);
+      }
+      .cat-btn.active {
+        background: var(--brand);
+        border-color: var(--brand);
+        box-shadow: 0 4px 14px var(--brand-glow);
+      }
+      .cat-num {
+        min-width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        flex-shrink: 0;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 12px;
-        text-decoration: none;
-        background: rgba(255, 255, 255, 0.06);
-        color: rgba(255, 255, 255, 0.5);
-        border: 1px solid rgba(255, 255, 255, 0.09);
-        transition: 0.25s;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--brand), var(--brand-mid));
+        color: #fff;
+        transition: all 0.25s;
+      }
+      .cat-btn.active .cat-num {
+        background: rgba(255, 255, 255, 0.22);
+      }
+      .cat-name {
+        flex: 1;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--brand);
+        line-height: 1.3;
+      }
+      .cat-btn.active .cat-name {
+        color: #fff;
+      }
+      .cat-arr {
+        font-size: 11px;
+        color: #c4b5d4;
         flex-shrink: 0;
       }
-      .f-sb:hover {
-        background: var(--gold);
-        color: var(--ink);
-        border-color: var(--gold);
-        transform: translateY(-2px);
+      .cat-btn.active .cat-arr {
+        color: rgba(255, 255, 255, 0.55);
       }
-      .wa {
-        position: fixed;
-        bottom: 20px;
-        left: 20px;
-        width: 50px;
-        height: 50px;
-        background: #25d366;
-        border-radius: 50%;
+
+      /* MAIN */
+      .main-col {
+        min-width: 0;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        gap: 12px;
+      }
+      .section-title {
+        font-size: 22px;
+        font-weight: 900;
+        color: var(--brand);
+      }
+      .total-badge {
+        background: var(--brand);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 4px 16px;
+        border-radius: 99px;
+      }
+      .results-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+      .results-txt {
+        font-size: 13px;
+        color: var(--text-sub);
+      }
+      .results-txt strong {
+        color: var(--brand);
+        font-weight: 800;
+      }
+      .view-btns {
+        display: flex;
+        gap: 6px;
+      }
+      .vbtn {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        background: #fff;
+        border: 1.5px solid var(--brand-border);
+        color: #b0a0c8;
+        font-size: 14px;
+        cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
+        transition: all 0.2s;
+      }
+      .vbtn.active,
+      .vbtn:hover {
+        color: var(--brand);
+        border-color: var(--brand-mid);
+        background: var(--brand-soft);
+      }
+
+      /* GRID */
+      .srv-grid {
+        display: grid;
+        gap: 22px;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+      }
+      .srv-grid.list {
+        grid-template-columns: 1fr;
+      }
+
+      /* SERVICE CARD — image shrunk to a clean header strip; the data block
+         (company, rating, stats) is now the dominant, high-contrast focus */
+      .srv-card {
+        background: #fff;
+        border-radius: 28px;
+        border: 1.5px solid rgba(107, 46, 153, 0.07);
+        box-shadow:
+          0 4px 24px rgba(107, 46, 153, 0.11),
+          0 1px 4px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+        transition:
+          transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+          box-shadow 0.28s ease,
+          border-color 0.22s;
+        animation: card-appear 0.5s ease both;
+        will-change: transform;
+      }
+      .srv-card:hover {
+        transform: translateY(-8px) scale(1.01);
+        box-shadow:
+          0 20px 60px rgba(107, 46, 153, 0.24),
+          0 4px 16px rgba(0, 0, 0, 0.1);
+        border-color: rgba(107, 46, 153, 0.3);
+      }
+      @keyframes card-appear {
+        from {
+          opacity: 0;
+          transform: translateY(32px) scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .card-banner {
+        height: 130px;
+        position: relative;
+        overflow: hidden;
+        flex-shrink: 0;
+        background: linear-gradient(
+          145deg,
+          #08142e 0%,
+          #1a3a72 50%,
+          #2155cc 100%
+        );
+      }
+      .card-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.55s ease;
+      }
+      .srv-card:hover .card-img {
+        transform: scale(1.06);
+      }
+      /* Much lighter grade — image stays clear, badge stays readable */
+      .card-img-grade {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+          to top,
+          rgba(8, 2, 26, 0.4) 0%,
+          rgba(8, 2, 26, 0.04) 38%,
+          transparent 60%
+        );
+      }
+      .card-cat-badge {
+        position: absolute;
+        top: 13px;
+        right: 13px;
+        z-index: 5;
+        background: rgba(8, 2, 26, 0.58);
+        backdrop-filter: blur(12px);
         color: #fff;
-        font-size: 24px;
-        text-decoration: none;
-        z-index: 998;
-        box-shadow: 0 4px 18px rgba(37, 211, 102, 0.5);
-        animation: wap 2.5s infinite;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 5px 14px;
+        border-radius: 99px;
+        border: 1px solid rgba(255, 255, 255, 0.13);
       }
-      .wa:hover {
+      /* Data block now sits on its own clean panel, clearly above the image */
+      .card-body {
+        padding: 18px 20px 20px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(180deg, #fff 0%, var(--brand-soft) 100%);
+        position: relative;
+        z-index: 2;
+      }
+      .card-company {
+        font-size: 17px;
+        font-weight: 800;
+        color: var(--brand-dark);
+        margin-bottom: 12px;
+        line-height: 1.3;
+      }
+      .card-footer {
+        padding-top: 14px;
+        border-top: 1px solid #e6d6f2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: auto;
+      }
+      .card-price {
+        font-size: 17px;
+        font-weight: 900;
+        color: var(--brand);
+      }
+      .card-cta {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .btn-pri {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 11px 16px;
+        border-radius: 12px;
+        background: var(--brand);
         color: #fff;
-        transform: scale(1.1);
-        animation: none;
+        border: none;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 4px 14px var(--brand-glow);
+        transition: all 0.25s;
       }
-      @keyframes wap {
-        0%,
-        100% {
-          box-shadow: 0 4px 18px rgba(37, 211, 102, 0.5);
-        }
-        50% {
-          box-shadow:
-            0 4px 40px rgba(37, 211, 102, 0.8),
-            0 0 0 12px rgba(37, 211, 102, 0.07);
-        }
+      .btn-pri:hover {
+        background: var(--brand-mid);
+        transform: translateY(-1px);
       }
 
-      /* ═══ RESPONSIVE — ALL BREAKPOINTS ═══ */
-
-      /* Large tablet / small desktop: hide main nav links, show hamburger */
-      @media (max-width: 1024px) {
-        .nlinks {
-          display: none;
-        }
-        .ham {
-          display: flex;
-        }
-        .sr {
-          grid-template-columns: repeat(3, 1fr);
-        }
-        .hb {
-          max-width: 700px;
-        }
-        .sc {
-          max-width: 100%;
-        }
+      /* Empty */
+      .empty-state {
+        display: none;
+        text-align: center;
+        padding: 80px 20px;
+      }
+      .empty-state.show {
+        display: block;
+      }
+      .empty-state i {
+        font-size: 56px;
+        color: var(--brand-border);
+        display: block;
+        margin-bottom: 20px;
+      }
+      .empty-state h3 {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--brand);
+        margin-bottom: 8px;
+      }
+      .empty-state p {
+        font-size: 14px;
+        color: var(--text-sub);
       }
 
-      /* Tablet */
-      @media (max-width: 768px) {
-        .ni {
-          padding: 0 18px;
+      @keyframes fade-rise {
+        from {
+          opacity: 0;
+          transform: translateY(36px);
         }
-        .nctas {
-          display: none;
-        }
-        .sr {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .bsf {
-          font-size: 14px;
-          padding: 9px;
-        }
-        .hsub {
-          font-size: 13px;
-        }
-        .cg {
-          gap: 8px;
-        }
-        .cc {
-          min-width: calc(50% - 8px);
-          flex: none;
-        }
-        .ticker-text {
-          font-size: 18px;
-        }
-        /* Footer */
-        .f-bot {
-          padding: 8px 20px;
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 6px;
-        }
-        .f-legal {
-          flex-wrap: wrap;
-          gap: 10px;
-        }
-        /* Services strip */
-        :root {
-          --svc-icon: 40px;
-          --svc-item-w: 84px;
-        }
-        .svc-item {
-          height: 80px;
-          margin: 0 3px;
-        }
-        .svc-item span {
-          font-size: 9px;
+        to {
+          opacity: 1;
+          transform: translateY(0);
         }
       }
-
-      /* Mobile (≤ 480px) */
-      @media (max-width: 480px) {
-        /* Nav */
-        .ni {
-          height: 54px;
-          padding: 0 14px;
-        }
-        .lt {
-          font-size: 20px;
-        }
-        /* Hero */
-        .hero {
-          padding: 10px 12px 10px;
-        }
-        .hb {
-          gap: 0;
-        }
-        /* Search box */
-        .sc {
-          padding: 10px 12px 8px;
-          border-radius: 12px;
-          max-width: 100%;
-        }
-        .sr {
-          grid-template-columns: 1fr 1fr;
-          gap: 6px;
-        }
-        .sl {
-          font-size: 9px;
-        }
-        .sg select,
-        .sg input[type="date"] {
-          font-size: 11px;
-          height: 30px;
-          padding: 5px 7px;
-        }
-        .bsf {
-          font-size: 14px;
-          padding: 9px 10px;
-        }
-        /* Ticker */
-        .ticker-text {
-          font-size: 14px;
-        }
-        /* Category cards — horizontal scroll */
-        .cg {
-          flex-wrap: nowrap;
-          overflow-x: auto;
-          padding-bottom: 4px;
-          justify-content: flex-start;
-          scrollbar-width: none;
-          -webkit-overflow-scrolling: touch;
-        }
-        .cg::-webkit-scrollbar {
-          display: none;
-        }
-        .cc {
-          min-width: 118px;
-          flex-shrink: 0;
-          flex: none;
-          padding: 12px 8px;
-        }
-        .cc i {
-          font-size: 22px;
-          margin-bottom: 6px;
-        }
-        .cc h6 {
-          font-size: 12px;
-        }
-        .cc p {
-          font-size: 10px;
-        }
-        /* Footer */
-        .f-bot {
-          padding: 8px 16px;
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 6px;
-        }
-        .f-legal {
-          flex-wrap: wrap;
-          gap: 8px;
-        }
-        .f-copy,
-        .f-legal a {
-          font-size: 11px;
-        }
-        .f-socs {
-          margin-top: 2px;
-        }
-        /* WhatsApp */
-        .wa {
-          width: 44px;
-          height: 44px;
-          font-size: 20px;
-          bottom: 14px;
-          left: 14px;
-        }
-        /* Floating icons — hide extras */
-        .fi:nth-child(3),
-        .fi:nth-child(5),
-        .fi:nth-child(6) {
-          display: none;
-        }
-        /* Services strip */
-        :root {
-          --svc-icon: 36px;
-          --svc-item-w: 72px;
-        }
-        .svc-arrow {
-          width: 26px;
-          font-size: 12px;
-        }
-        .svc-item {
-          height: 74px;
-          margin: 0 3px;
-          padding: 6px 4px;
-          gap: 4px;
-        }
-        .svc-item .si-icon {
-          border-radius: 10px;
-          font-size: 16px;
-        }
-        .svc-item span {
-          font-size: 8.5px;
-        }
+      .fade-up {
+        animation: fade-rise 0.6s ease both;
       }
-
-      /* Small mobile (≤ 390px) */
-      @media (max-width: 390px) {
-        .sr {
-          grid-template-columns: 1fr 1fr;
-        }
-        .sc {
-          padding: 8px 10px 7px;
-        }
-        .sg select,
-        .sg input[type="date"] {
-          font-size: 10.5px;
-          height: 28px;
-          padding: 4px 6px;
-        }
-        .bsf {
-          font-size: 13px;
-          padding: 8px 10px;
-        }
-        .cc {
-          min-width: 108px;
-          padding: 10px 7px;
-        }
-        .cc i {
-          font-size: 20px;
-        }
-        .cc h6 {
-          font-size: 11px;
-        }
-        :root {
-          --svc-icon: 32px;
-          --svc-item-w: 64px;
-        }
-        .svc-item {
-          height: 68px;
-          margin: 0 2px;
-          padding: 5px 3px;
-        }
-        .svc-item .si-icon {
-          border-radius: 9px;
-          font-size: 14px;
-        }
-        .svc-item span {
-          font-size: 8px;
-        }
-        .ticker-text {
-          font-size: 13px;
-        }
-        .lt {
-          font-size: 18px;
-        }
-      }
-
-      /* Very small (≤ 320px) */
-      @media (max-width: 320px) {
-        .ni {
-          height: 50px;
-          padding: 0 12px;
-        }
-        .lt {
-          font-size: 16px;
-        }
-        .sc {
-          padding: 7px 8px 6px;
-          border-radius: 10px;
-        }
-        .sr {
-          grid-template-columns: 1fr 1fr;
-          gap: 5px;
-        }
-        .cc {
-          min-width: 96px;
-          padding: 8px 6px;
-        }
-        .bsf {
-          font-size: 12px;
-          padding: 8px;
-        }
-        :root {
-          --svc-icon: 28px;
-          --svc-item-w: 58px;
-        }
-        .svc-item {
-          height: 62px;
-        }
-        .svc-item .si-icon {
-          border-radius: 8px;
-          font-size: 12px;
-        }
-        .svc-item span {
-          font-size: 7.5px;
-        }
-        .f-bot {
-          padding: 6px 12px;
-        }
-      }
-
-      /* Short viewport heights (landscape phones / small laptops) */
-      @media (max-height: 700px) {
-        .ht {
-          margin-bottom: 4px;
-        }
-        .ticker-wrap {
-          margin-top: 2px;
-          margin-bottom: 4px;
-        }
-        .sc {
-          margin-bottom: 8px;
-        }
-      }
-      @media (max-height: 560px) {
-        .cg {
-          display: none;
-        }
-        .dots {
-          display: none;
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          transition-duration: 0.001ms !important;
         }
       }
     </style>
   </head>
+
   <body>
-    <!-- ═══ NAV ═══ -->
-    <nav id="nav">
-      <div class="ni">
-        <a class="logo" href="#">
-          <div>
-            <div class="lt">أمر</div>
-            <div class="ls">AMR PLATFORM</div>
-          </div>
-        </a>
-        <ul class="nlinks">
-          <li>
-            <a href="#"
-              ><span class="ar">الرئيسية</span><span class="en">Home</span></a
-            >
-          </li>
-          <li>
-            <a href="#"
-              ><span class="ar">الخدمات</span
-              ><span class="en">Services</span></a
-            >
-          </li>
-          <li>
-            <a href="#"
-              ><span class="ar">حجز القاعات</span
-              ><span class="en">Book a Hall</span></a
-            >
-          </li>
-        </ul>
-        <div class="nctas">
-          <a href="#" class="btn-l"
-            ><span class="ar">تسجيل الدخول</span
-            ><span class="en">Login</span></a
-          >
-          <a href="#" class="btn-r"
-            ><span class="ar">سجّل كشركة</span
-            ><span class="en">Register Company</span></a
-          >
-          <button class="lang-btn" onclick="toggleLang()">EN | عر</button>
-        </div>
-        <button class="ham" aria-label="Menu">
-          <span></span><span></span><span></span>
+    <!-- NAV -->
+    <nav class="nav">
+      <a href="https://halls.amrtm.com.sa" class="nav-logo">
+        <div class="logo-gem">✦</div>
+        أمر تم
+      </a>
+      <div class="nav-actions">
+        <button class="nav-icon-btn"><i class="fa fa-bell"></i></button>
+        <button class="nav-icon-btn">
+          <i class="fa fa-cart-shopping"></i>
         </button>
-      </div>
-      <div class="mob-menu">
-        <a href="#"
-          ><span class="ar">الرئيسية</span><span class="en">Home</span></a
-        >
-        <a href="#"
-          ><span class="ar">الخدمات</span><span class="en">Services</span></a
-        >
-        <a href="#"
-          ><span class="ar">حجز القاعات</span
-          ><span class="en">Book a Hall</span></a
-        >
-        <div class="mob-ctas">
-          <a href="#" class="btn-l"
-            ><span class="ar">تسجيل الدخول</span
-            ><span class="en">Login</span></a
-          >
-          <a href="#" class="btn-r"
-            ><span class="ar">سجّل كشركة</span
-            ><span class="en">Register</span></a
-          >
-        </div>
-        <button class="lang-btn" style="margin-top: 6px" onclick="toggleLang()">
-          EN | عر
+        <button class="nav-icon-btn"><i class="fa fa-user-circle"></i></button>
+        <button class="nav-cta">
+          <i class="fa fa-plus"></i><span>طلب جديد</span>
         </button>
       </div>
     </nav>
 
-    <!-- ═══ HERO ═══ -->
-    <section class="hero">
-      <div class="bgl">
-        <div
-          class="bgs on"
-          style="background-image: url(&quot;images/wedding-hall.png&quot;)"
-        ></div>
-        <div
-          class="bgs"
-          style="background-image: url(&quot;images/rest-house.png&quot;)"
-        ></div>
-        <div
-          class="bgs"
-          style="background-image: url(&quot;images/chalets.png&quot;)"
-        ></div>
-        <div
-          class="bgs"
-          style="background-image: url(&quot;images/meeting-hal.png&quot;)"
-        ></div>
-      </div>
-      <div class="bgo"></div>
-      <div class="fl">
-        <i class="fi fas fa-crown"></i>
-        <i class="fi fas fa-star"></i>
-        <i class="fi fas fa-heart"></i>
-        <i class="fi fas fa-gem"></i>
-        <i class="fi fas fa-music"></i>
-        <i class="fi fas fa-certificate"></i>
-      </div>
-
-      <div class="hb">
-        <!-- SEARCH BOX -->
-        <div class="sc">
-          <div class="sr">
-            <div class="sg">
-              <label class="sl"
-                ><i class="fas fa-globe"></i><span class="ar">الدولة</span
-                ><span class="en">Country</span></label
-              >
-              <select>
-                <option>
-                  <span class="ar">كل الدول</span
-                  ><span class="en">All Countries</span>
-                </option>
-                <option>Saudi Arabia / السعودية</option>
-                <option>UAE / الإمارات</option>
-                <option>Kuwait / الكويت</option>
-                <option>Bahrain / البحرين</option>
-                <option>Qatar / قطر</option>
-                <option>Oman / عُمان</option>
-              </select>
-            </div>
-            <div class="sg">
-              <label class="sl"
-                ><i class="fas fa-map-marker-alt"></i
-                ><span class="ar">المدينة</span
-                ><span class="en">City</span></label
-              >
-              <select>
-                <option><span class="ar">كل المدن</span></option>
-                <option>Riyadh / الرياض</option>
-                <option>Jeddah / جدة</option>
-                <option>Makkah / مكة المكرمة</option>
-                <option>Dammam / الدمام</option>
-                <option>Abha / أبها</option>
-              </select>
-            </div>
-            <div class="sg">
-              <label class="sl"
-                ><i class="fas fa-building"></i
-                ><span class="ar">نوع القاعة</span
-                ><span class="en">Hall Type</span></label
-              >
-              <select>
-                <option><span class="ar">كل الأنواع</span></option>
-                <option>Wedding Hall / قاعة مناسبات</option>
-                <option>Rest House / استراحة</option>
-                <option>Chalet / شاليه</option>
-                <option>Meeting Room / قاعة اجتماعات</option>
-              </select>
-            </div>
-            <div class="sg">
-              <label class="sl"
-                ><i class="fas fa-tag"></i><span class="ar">نطاق السعر</span
-                ><span class="en">Price Range</span></label
-              >
-              <select>
-                <option><span class="ar">كل الأسعار</span></option>
-                <option>&lt; 3,000 SAR</option>
-                <option>3,000 – 6,000 SAR</option>
-                <option>&gt; 10,000 SAR</option>
-              </select>
-            </div>
-            <div class="sg">
-              <label class="sl"
-                ><i class="fas fa-calendar"></i><span class="ar">التاريخ</span
-                ><span class="en">Date</span></label
-              >
-              <input type="date" />
-            </div>
-            <div class="sg">
-              <label class="sl"
-                ><i class="fas fa-sort-amount-down"></i
-                ><span class="ar">ترتيب حسب</span
-                ><span class="en">Order By</span></label
-              >
-              <select>
-                <option>
-                  <span class="ar">الأعلى تقييماً</span
-                  ><span class="en">Top Rated</span>
-                </option>
-                <option>
-                  <span class="ar">الأقل سعراً</span
-                  ><span class="en">Lowest Price</span>
-                </option>
-                <option>
-                  <span class="ar">الأعلى سعراً</span
-                  ><span class="en">Highest Price</span>
-                </option>
-                <option>
-                  <span class="ar">الأحدث</span><span class="en">Newest</span>
-                </option>
-                <option>
-                  <span class="ar">الأكثر حجزاً</span
-                  ><span class="en">Most Booked</span>
-                </option>
-              </select>
-            </div>
-          </div>
-          <button class="bsf">
-            <i
-              class="fas fa-search"
-              style="margin-left: 8px; margin-right: 8px"
-            ></i>
-            <span class="ar">ابحث عن قاعتك المثالية</span>
-            <span class="en">Find Your Perfect Hall</span>
-          </button>
+    <!-- PLATE -->
+    <div class="plate">
+      <div class="plate-inner">
+        <!-- TOP TABS -->
+        <div class="top-tabs fade-up">
+          <a href="https://halls.amrtm.com.sa/halls_list" class="top-tab"
+            ><i class="fa fa-building" style="font-size: 11px"></i> القاعات</a
+          >
+          <a href="#" class="top-tab"
+            ><i class="fa fa-umbrella-beach" style="font-size: 11px"></i>
+            الشاليهات</a
+          >
+          <a href="#" class="top-tab"
+            ><i class="fa fa-tree" style="font-size: 11px"></i> الإستراحات</a
+          >
+          <a href="https://halls.amrtm.com.sa/services" class="top-tab active"
+            ><i class="fa fa-handshake" style="font-size: 11px"></i> خدمات
+            الشركاء</a
+          >
         </div>
 
-        <!-- HERO TEXT -->
-        <div class="ht">
-          <div class="ticker-wrap">
-            <span class="ticker-text">
-              <span class="ar"
-                >تُمكّن منصة المناسبات المستفيدين من الوصول بسرعة إلى
-                <span class="gw">القاعات المتاحة</span> وفق التاريخ المطلوب، مع
-                إمكانية <span class="gw">المقارنة والحجز</span> بكل سهولة.
-                &nbsp;&nbsp;&nbsp; كما تمنح القاعات فرصة عرض
-                <span class="gw">الأيام الشاغرة</span> وتسويقها وبيعها بكفاءة،
-                مما يسهم في رفع <span class="gw">معدلات الإشغال</span> وزيادة
-                الأرباح.</span
-              >
-              <span class="en"
-                >The platform enables users to quickly access
-                <span class="gw">available halls</span> by date, compare
-                options, and book with ease. &nbsp;&nbsp;&nbsp; Venues can list
-                <span class="gw">vacant days</span>, market them efficiently,
-                and increase <span class="gw">occupancy rates</span> and
-                revenue.</span
-              >
-            </span>
-          </div>
+        <!-- LAYOUT -->
+        <div class="layout">
+          <!-- SIDEBAR -->
+          <aside class="sidebar">
+            <div class="sb-card fade-up" style="animation-delay: 0.1s">
+              <div class="sb-head">
+                <i class="fa fa-layer-group"></i> تصنيفات الخدمات
+              </div>
+              <div class="cat-list" id="catList">
+                <button class="cat-btn active" data-cat="">
+                  <div class="cat-num">1</div>
+                  <span class="cat-name">الكل</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="التمور والقهوة">
+                  <div class="cat-num">0</div>
+                  <span class="cat-name">التمور والقهوة</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="الحلويات والشكولاتة">
+                  <div class="cat-num">0</div>
+                  <span class="cat-name">الحلويات والشكولاتة</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="الذهب والمجوهرات">
+                  <div class="cat-num">1</div>
+                  <span class="cat-name">الذهب والمجوهرات</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="بروتوكولات زفة العرسان">
+                  <div class="cat-num">0</div>
+                  <span class="cat-name">بروتوكولات زفة العرسان</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="بوفيه مفتوحة">
+                  <div class="cat-num">0</div>
+                  <span class="cat-name">بوفيه مفتوحة</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="تصوير وفتاح المناسبة">
+                  <div class="cat-num">0</div>
+                  <span class="cat-name">تصوير وفتاح المناسبة</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="تقديمات الضيافة">
+                  <div class="cat-num">0</div>
+                  <span class="cat-name">تقديمات الضيافة</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="جمعيات حفظ النعمة">
+                  <div class="cat-num">0</div>
+                  <span class="cat-name">جمعيات حفظ النعمة</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="حراسات وتنظيم مسارات">
+                  <div class="cat-num">0</div>
+                  <span class="cat-name">حراسات وتنظيم مسارات</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="خدمات صناديق الحوالات">
+                  <div class="cat-num">0</div>
+                  <span class="cat-name">خدمات صناديق الحوالات</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="فالية (valet)">
+                  <div class="cat-num">0</div>
+                  <span class="cat-name">فالية (valet)</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="فرق غنائية وأهازيج تراثية">
+                  <div class="cat-num">0</div>
+                  <span class="cat-name">فرق غنائية وأهازيج تراثية</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="مجحى العرضات">
+                  <div class="cat-num">0</div>
+                  <span class="cat-name">مجحى العرضات</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="مراكز التجميل (الكوفيرات)">
+                  <div class="cat-num">0</div>
+                  <span class="cat-name">مراكز التجميل (الكوفيرات)</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="مصممو جرافيكس">
+                  <div class="cat-num">0</div>
+                  <span class="cat-name">مصممو جرافيكس</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="مقدمو الاحتفالات">
+                  <div class="cat-num">0</div>
+                  <span class="cat-name">مقدمو الاحتفالات</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="منسقو الاستقبال">
+                  <div class="cat-num">0</div>
+                  <span class="cat-name">منسقو الاستقبال</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="منصة العروس (كوشة)">
+                  <div class="cat-num">0</div>
+                  <span class="cat-name">منصة العروس (كوشة)</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="وصيفة العروس">
+                  <div class="cat-num">0</div>
+                  <span class="cat-name">وصيفة العروس</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+                <button class="cat-btn" data-cat="مأذون شرعي">
+                  <div class="cat-num">1</div>
+                  <span class="cat-name">مأذون شرعي</span
+                  ><i class="fa fa-angle-left cat-arr"></i>
+                </button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- MAIN -->
+          <main class="main-col">
+            <div class="section-header fade-up">
+              <h1 class="section-title">خدمات الشركاء</h1>
+              <span class="total-badge" id="totalBadge">1 مقدم خدمة</span>
+            </div>
+
+            <div class="results-bar fade-up" style="animation-delay: 0.1s">
+              <p class="results-txt">
+                عرض <strong id="visCnt">1</strong> خدمة من أصل 1
+              </p>
+              <div class="view-btns">
+                <button class="vbtn active" id="gridBtn" title="عرض شبكي">
+                  <i class="fa fa-grip"></i>
+                </button>
+                <button class="vbtn" id="listBtn" title="عرض قائمة">
+                  <i class="fa fa-list"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- services -->
+            <div class="srv-grid" id="srvGrid">
+              <!-- Card 1 -->
+              <article class="srv-card" data-cat="إنتاج إعلامي">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="images/services/baseera-production.jpg"
+                    alt="Baseera Studios"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge">🏆 موصى به</span>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-company">Baseera Studios • 4.9 ★</h3>
+                  <div class="card-footer">
+                    <div class="card-price">🎥 +350 مشروع ناجح</div>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 2 -->
+              <article class="srv-card" data-cat="تنسيق حفلات">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="images/services/dream-decor.jpg"
+                    alt="Dream Decor Elite"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge">🔥 الأكثر طلباً</span>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-company">Dream Decor Elite • 4.8 ★</h3>
+                  <div class="card-footer">
+                    <div class="card-price">🎉 +150 فعالية فاخرة</div>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 3 -->
+              <article class="srv-card" data-cat="تصوير">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="images/services/moments-studio.jpg"
+                    alt="Moments Studio"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge">📸 محترف</span>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-company">Moments Studio • 4.9 ★</h3>
+                  <div class="card-footer">
+                    <div class="card-price">📷 +500 جلسة تصوير</div>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 4 -->
+              <article class="srv-card" data-cat="ضيافة">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="images/services/elite-hospitality.jpg"
+                    alt="Elite Hospitality"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge">👑 VIP</span>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-company">Elite Hospitality • 4.8 ★</h3>
+                  <div class="card-footer">
+                    <div class="card-price">🍽️ +120 مناسبة مميزة</div>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 5 -->
+              <article class="srv-card" data-cat="زهور">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="images/services/flowers.jpg"
+                    alt="Royal Flowers"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge">🌹 فاخر</span>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-company">Royal Flowers • 5.0 ★</h3>
+                  <div class="card-footer">
+                    <div class="card-price">💐 +10,000 تنسيق ورد</div>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 6 -->
+              <article class="srv-card" data-cat="تموين">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="images/services/pride-kitchen.jpg"
+                    alt="Pride Catering"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge">🍽️ الأفضل تقييماً</span>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-company">Pride Catering • 4.9 ★</h3>
+                  <div class="card-footer">
+                    <div class="card-price">🥘 +50,000 وجبة مقدمة</div>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 7 -->
+              <article class="srv-card" data-cat="فرق موسيقية">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="images/services/song-band.jpg"
+                    alt="Sapphire Live Band"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge">🎵 مميز</span>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-company">Sapphire Live Band • 4.9 ★</h3>
+                  <div class="card-footer">
+                    <div class="card-price">🎤 +300 عرض مباشر</div>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 8 -->
+              <article class="srv-card" data-cat="هدايا ومناسبات">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="images/services/cake.jpg"
+                    alt="Luxury Gifts Boutique"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge">🎁 حصري</span>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-company">Luxury Gifts Boutique • 5.0 ★</h3>
+                  <div class="card-footer">
+                    <div class="card-price">🎀 +25,000 هدية فاخرة</div>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="empty-state" id="noResults">
+              <i class="fa fa-box-open"></i>
+              <h3>لا يوجد مقدمو خدمات في هذا التصنيف</h3>
+              <p>
+                سيتم إضافة مزودي الخدمة قريباً؛ يمكنك تصفح جميع الخدمات الآن.
+              </p>
+            </div>
+          </main>
         </div>
-
-        <!-- CATEGORY CARDS -->
-        <div class="cg">
-          <a
-            href="#"
-            class="cc on"
-            onclick="
-              go(0);
-              return false;
-            "
-          >
-            <i class="fas fa-archway"></i>
-            <h6>
-              <span class="ar">قاعات المناسبات</span
-              ><span class="en">Wedding Halls</span>
-            </h6>
-            <p>
-              <span class="ar">أفخم القاعات الملكية</span
-              ><span class="en">Luxury royal halls</span>
-            </p>
-          </a>
-          <a
-            href="#"
-            class="cc"
-            onclick="
-              go(1);
-              return false;
-            "
-          >
-            <i class="fas fa-house-user"></i>
-            <h6>
-              <span class="ar">الاستراحات</span
-              ><span class="en">Rest Houses</span>
-            </h6>
-            <p>
-              <span class="ar">فلل فاخرة مع حدائق</span
-              ><span class="en">Luxury villas with gardens</span>
-            </p>
-          </a>
-          <a
-            href="#"
-            class="cc"
-            onclick="
-              go(2);
-              return false;
-            "
-          >
-            <i class="fas fa-swimming-pool"></i>
-            <h6>
-              <span class="ar">الشاليهات</span><span class="en">Chalets</span>
-            </h6>
-            <p>
-              <span class="ar">إطلالات رائعة وخصوصية</span
-              ><span class="en">Amazing views & privacy</span>
-            </p>
-          </a>
-          <a
-            href="#"
-            class="cc"
-            onclick="
-              go(3);
-              return false;
-            "
-          >
-            <i class="fas fa-briefcase"></i>
-            <h6>
-              <span class="ar">قاعات الاجتماعات</span
-              ><span class="en">Meeting Rooms</span>
-            </h6>
-            <p>
-              <span class="ar">بيئة أعمال احترافية</span
-              ><span class="en">Professional business setting</span>
-            </p>
-          </a>
-        </div>
-      </div>
-
-      <div class="dots">
-        <button class="dot on" onclick="go(0)"></button>
-        <button class="dot" onclick="go(1)"></button>
-        <button class="dot" onclick="go(2)"></button>
-        <button class="dot" onclick="go(3)"></button>
-      </div>
-    </section>
-
-    <!-- ═══ SERVICES ICON STRIP ═══ -->
-    <div class="svc-strip">
-      <div class="svc-inner">
-        <!-- Left arrow -->
-        <button
-          class="svc-arrow svc-arrow-left"
-          id="svcLeft"
-          aria-label="Scroll left"
-        >
-          <i class="fas fa-chevron-left"></i>
-        </button>
-
-        <div class="svc-track-wrap" id="svcWrap">
-          <div class="svc-track" id="svcTrack">
-            <!-- items injected by JS (single source array, rendered twice for seamless loop) -->
-          </div>
-        </div>
-
-        <!-- Right arrow -->
-        <button
-          class="svc-arrow svc-arrow-right"
-          id="svcRight"
-          aria-label="Scroll right"
-        >
-          <i class="fas fa-chevron-right"></i>
-        </button>
       </div>
     </div>
 
-    <!-- ═══ FOOTER ═══ -->
-    <footer>
-      <div class="f-bot">
-        <span class="f-copy">
-          <span class="ar">© 2025 منصة أمر — جميع الحقوق محفوظة</span>
-          <span class="en">© 2025 AMR Platform — All Rights Reserved</span>
-        </span>
-        <div class="f-legal">
-          <a href="#"
-            ><span class="ar">سياسة الخصوصية</span
-            ><span class="en">Privacy Policy</span></a
-          >
-          <a href="#"
-            ><span class="ar">الشروط</span><span class="en">Terms</span></a
-          >
-          <a href="#"
-            ><span class="ar">الإلغاء</span
-            ><span class="en">Cancellation</span></a
-          >
-        </div>
-        <div class="f-socs">
-          <a class="f-sb" href="#" aria-label="X"
-            ><i class="fab fa-x-twitter"></i
-          ></a>
-          <a class="f-sb" href="#" aria-label="Instagram"
-            ><i class="fab fa-instagram"></i
-          ></a>
-          <a class="f-sb" href="#" aria-label="Snapchat"
-            ><i class="fab fa-snapchat"></i
-          ></a>
-          <a
-            class="f-sb"
-            href="https://wa.me/966500000000"
-            aria-label="WhatsApp"
-            ><i class="fab fa-whatsapp"></i
-          ></a>
-        </div>
-      </div>
-    </footer>
-
-    <!-- <a href="https://wa.me/966500000000" class="wa"
-      ><i class="fab fa-whatsapp"></i
-    ></a> -->
-
     <script>
-      // ─── Lang toggle ───
-      function toggleLang() {
-        const html = document.documentElement;
-        const isAr = html.getAttribute("data-lang") === "ar";
-        html.setAttribute("data-lang", isAr ? "en" : "ar");
-        html.setAttribute("dir", isAr ? "ltr" : "rtl");
-        html.setAttribute("lang", isAr ? "en" : "ar");
-      }
-
-      // ─── Mobile menu ───
-      const nav = document.getElementById("nav");
-      document.querySelector(".ham").onclick = () =>
-        nav.classList.toggle("mob-open");
-
-      // ─── Slideshow ───
-      const sl = document.querySelectorAll(".bgs"),
-        dt = document.querySelectorAll(".dot"),
-        cc = document.querySelectorAll(".cc");
-      let cur = 0,
-        t;
-      const themes = [
-        [
-          "fa-archway",
-          "fa-ring",
-          "fa-heart",
-          "fa-gem",
-          "fa-music",
-          "fa-certificate",
-        ],
-        [
-          "fa-house-user",
-          "fa-leaf",
-          "fa-seedling",
-          "fa-mountain",
-          "fa-sun",
-          "fa-feather",
-        ],
-        [
-          "fa-swimming-pool",
-          "fa-umbrella-beach",
-          "fa-water",
-          "fa-moon",
-          "fa-star",
-          "fa-bed",
-        ],
-        [
-          "fa-briefcase",
-          "fa-laptop",
-          "fa-handshake",
-          "fa-chart-line",
-          "fa-users",
-          "fa-lightbulb",
-        ],
-      ];
-      function go(n) {
-        sl[cur].classList.remove("on");
-        dt[cur].classList.remove("on");
-        cc[cur].classList.remove("on");
-        cur = (n + sl.length) % sl.length;
-        sl[cur].classList.add("on");
-        dt[cur].classList.add("on");
-        cc[cur].classList.add("on");
-        const fi = document.querySelectorAll(".fi"),
-          tm = themes[cur];
-        fi.forEach((f, i) => (f.className = "fi fas " + tm[i % tm.length]));
-        clearInterval(t);
-        t = setInterval(() => go(cur + 1), 5500);
-      }
-      t = setInterval(() => go(cur + 1), 5500);
-
-      // ─── Services Strip ───
-      const SERVICES = [
-        {
-          icon: "fa-list-alt",
-          ar: "خدمات صناديق الحوالات",
-          en: "Gift Box Services",
-        },
-        { icon: "fa-car", ar: "إعاشة", en: "Catering" },
-        {
-          icon: "fa-music",
-          ar: "فرق غنائية وأهازيج تراثية",
-          en: "Music & Heritage",
-        },
-        { icon: "fa-users", ar: "محلى العرضات", en: "Dance Performers" },
-        {
-          icon: "fa-spa",
-          ar: "مراكز التجميل (الكوفيرات)",
-          en: "Beauty Centers",
-        },
-        { icon: "fa-pen-nib", ar: "مصممو جرافيكس", en: "Graphic Designers" },
-        { icon: "fa-microphone", ar: "مقدمو الاحتفالات", en: "Event MCs" },
-        { icon: "fa-video", ar: "مسقو (خوشة)", en: "Decoration" },
-        {
-          icon: "fa-concierge-bell",
-          ar: "مقدمو الاستقبال",
-          en: "Reception Hosts",
-        },
-        { icon: "fa-star", ar: "منصة العروس", en: "Bridal Stage" },
-        { icon: "fa-female", ar: "وصيفة العروس", en: "Bridesmaid" },
-        { icon: "fa-mug-hot", ar: "التمور والقهوة", en: "Dates & Coffee" },
-        {
-          icon: "fa-cookie-bite",
-          ar: "الحلويات والشوكولاتة",
-          en: "Sweets & Chocolate",
-        },
-        { icon: "fa-gem", ar: "الذهب والمجوهرات", en: "Gold & Jewelry" },
-        {
-          icon: "fa-walking",
-          ar: "بروتوكولات زفة العرسان",
-          en: "Wedding Parade",
-        },
-        { icon: "fa-drumstick-bite", ar: "بوفيه مفتوحة", en: "Open Buffet" },
-        { icon: "fa-camera", ar: "تصوير المناسبة", en: "Photography" },
-        { icon: "fa-utensils", ar: "تقديمات الضيافة", en: "Catering Services" },
-        {
-          icon: "fa-shield-alt",
-          ar: "جمعيات حفظ الضيافة",
-          en: "Hospitality Assoc.",
-        },
-        {
-          icon: "fa-road",
-          ar: "جراسات وتنظيم مسارات",
-          en: "Security & Ushers",
-        },
-      ];
-
-      function svcHTML(s) {
-        return (
-          '<a href="#" class="svc-item"><div class="si-icon"><i class="fas ' +
-          s.icon +
-          '"></i></div><span class="ar">' +
-          s.ar +
-          '</span><span class="en">' +
-          s.en +
-          "</span></a>"
+      (function () {
+        // Filter logic
+        const cards = Array.from(
+          document.querySelectorAll(".srv-card[data-cat]"),
         );
-      }
+        const visCnt = document.getElementById("visCnt");
+        const noRes = document.getElementById("noResults");
 
-      const track = document.getElementById("svcTrack");
-      const wrap = document.getElementById("svcWrap");
-      const btnL = document.getElementById("svcLeft");
-      const btnR = document.getElementById("svcRight");
-
-      // 3 copies = seamless loop no matter how wide the screen
-      track.innerHTML =
-        SERVICES.map(svcHTML).join("") +
-        SERVICES.map(svcHTML).join("") +
-        SERVICES.map(svcHTML).join("");
-      track.style.cssText =
-        "display:flex;align-items:center;width:max-content;will-change:transform;";
-      wrap.style.cssText = "overflow:hidden;flex:1;cursor:grab;";
-
-      let pos = 0,
-        speed = 0.6,
-        paused = false,
-        isDragging = false,
-        dragStartX = 0,
-        dragStartPos = 0;
-
-      function loopPos() {
-        const third = track.scrollWidth / 3;
-        if (pos >= third * 2) pos -= third;
-        if (pos < 0) pos += third;
-      }
-
-      (function tick() {
-        if (!paused && !isDragging) {
-          pos += speed;
-          loopPos();
+        function filterBy(cat) {
+          let n = 0;
+          cards.forEach((c) => {
+            const show = !cat || c.dataset.cat === cat;
+            c.style.display = show ? "" : "none";
+            if (show) n++;
+          });
+          visCnt.textContent = n;
+          noRes.classList.toggle("show", n === 0);
         }
-        track.style.transform = "translateX(" + -pos + "px)";
-        requestAnimationFrame(tick);
+        function setActive(cat) {
+          document
+            .querySelectorAll(".cat-btn")
+            .forEach((b) =>
+              b.classList.toggle("active", b.dataset.cat === cat),
+            );
+        }
+        document.querySelectorAll(".cat-btn").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            const c = btn.dataset.cat;
+            setActive(c);
+            filterBy(c);
+          }),
+        );
+
+        // View toggle
+        const grid = document.getElementById("srvGrid");
+        document
+          .getElementById("gridBtn")
+          .addEventListener("click", function () {
+            grid.classList.remove("list");
+            this.classList.add("active");
+            document.getElementById("listBtn").classList.remove("active");
+          });
+        document
+          .getElementById("listBtn")
+          .addEventListener("click", function () {
+            grid.classList.add("list");
+            this.classList.add("active");
+            document.getElementById("gridBtn").classList.remove("active");
+          });
+
+        // Nav scroll
+        const nav = document.querySelector(".nav");
+        window.addEventListener(
+          "scroll",
+          () => {
+            nav.style.background =
+              window.scrollY > 40 ? "rgba(8,2,26,0.93)" : "rgba(8,2,26,0.72)";
+          },
+          { passive: true },
+        );
       })();
-
-      wrap.addEventListener("mouseenter", () => {
-        paused = true;
-      });
-      wrap.addEventListener("mouseleave", () => {
-        if (!isDragging) paused = false;
-      });
-
-      wrap.addEventListener("mousedown", (e) => {
-        isDragging = true;
-        paused = true;
-        wrap.style.cursor = "grabbing";
-        dragStartX = e.clientX;
-        dragStartPos = pos;
-        e.preventDefault();
-      });
-      document.addEventListener("mousemove", (e) => {
-        if (!isDragging) return;
-        pos = dragStartPos - (e.clientX - dragStartX);
-        loopPos();
-      });
-      document.addEventListener("mouseup", () => {
-        if (!isDragging) return;
-        isDragging = false;
-        paused = false;
-        wrap.style.cursor = "grab";
-      });
-
-      wrap.addEventListener(
-        "touchstart",
-        (e) => {
-          isDragging = true;
-          paused = true;
-          dragStartX = e.touches[0].clientX;
-          dragStartPos = pos;
-        },
-        { passive: true },
-      );
-      wrap.addEventListener(
-        "touchmove",
-        (e) => {
-          if (!isDragging) return;
-          pos = dragStartPos - (e.touches[0].clientX - dragStartX);
-          loopPos();
-        },
-        { passive: true },
-      );
-      wrap.addEventListener("touchend", () => {
-        isDragging = false;
-        paused = false;
-      });
-
-      btnL.addEventListener("click", () => {
-        pos -= 300;
-        loopPos();
-      });
-      btnR.addEventListener("click", () => {
-        pos += 300;
-        loopPos();
-      });
     </script>
   </body>
 </html>
