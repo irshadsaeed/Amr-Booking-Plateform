@@ -1,5 +1,3 @@
-ml
-
 <!doctype html>
 <html lang="ar" dir="rtl">
   <head>
@@ -52,13 +50,13 @@ ml
         background: #0c0420;
       }
 
-      /* CLEARER, ANIMATED background — slow pan + zoom, lighter wash */
+      /* Animated background — fixed for the whole site, never re-themed per category */
       body::before {
         content: "";
         position: fixed;
         inset: -3%;
-        background: url("images/services/cake.jpg") center center / cover
-          no-repeat;
+        background: url("https://commons.wikimedia.org/wiki/Special:FilePath/Arabic%20coffee%20with%20dates.jpg")
+          center center / cover no-repeat;
         filter: saturate(1.15) contrast(1.05) brightness(1.05);
         z-index: -2;
         animation: bgPan 22s ease-in-out infinite alternate;
@@ -75,8 +73,6 @@ ml
         }
       }
 
-      /* Much lighter overlay — only enough for nav/text legibility,
-         transparent through the middle so the photo is clearly visible */
       body::after {
         content: "";
         position: fixed;
@@ -198,8 +194,7 @@ ml
         transform: translateY(-1px);
       }
 
-      /* Hero strip — gives the background image room to show & breathe
-         before the content plate begins */
+      /* Hero strip */
       .hero-strip {
         height: 120px;
         position: relative;
@@ -218,20 +213,18 @@ ml
         animation: fade-rise 0.7s ease both;
       }
 
-      /* PLATE — frosted glass card so background stays visible behind it
-         while the data on top stays crisp and high-contrast */
+      /* PLATE */
       .plate {
-        /* background: rgba(255, 255, 255, 0.95); */
         backdrop-filter: blur(20px) saturate(1.5);
         border-radius: 40px 40px 0 0;
         position: relative;
         z-index: 20;
         margin-top: 90px;
         padding: clamp(28px, 4vw, 56px) clamp(16px, 4vw, 48px) 100px;
-        box-shadow:
+        /* box-shadow:
           0 -14px 60px rgba(0, 0, 0, 0.3),
           0 -1px 0 rgba(255, 255, 255, 0.6),
-          inset 0 1px 0 rgba(255, 255, 255, 0.5);
+          inset 0 1px 0 rgba(255, 255, 255, 0.5); */
       }
       .plate-inner {
         max-width: 1440px;
@@ -329,12 +322,15 @@ ml
         display: flex;
         flex-direction: column;
         gap: 6px;
+        max-height: 520px;
+        overflow-y: auto;
       }
       @media (max-width: 1080px) {
         .cat-list {
           flex-direction: row;
           flex-wrap: nowrap;
           overflow-x: auto;
+          max-height: none;
           padding: 10px;
           gap: 8px;
           scrollbar-width: none;
@@ -436,7 +432,7 @@ ml
         color: #fff;
       }
       .results-txt strong {
-        color: var(--brand);
+        color: var(--brand-light);
         font-weight: 800;
       }
       .view-btns {
@@ -474,8 +470,7 @@ ml
         grid-template-columns: 1fr;
       }
 
-      /* SERVICE CARD — image shrunk to a clean header strip; the data block
-         (company, rating, stats) is now the dominant, high-contrast focus */
+      /* SERVICE CARD */
       .srv-card {
         background: #fff;
         border-radius: 28px;
@@ -493,6 +488,7 @@ ml
           border-color 0.22s;
         animation: card-appear 0.5s ease both;
         will-change: transform;
+        position: relative;
       }
       .srv-card:hover {
         transform: translateY(-8px) scale(1.01);
@@ -512,7 +508,7 @@ ml
         }
       }
       .card-banner {
-        height: 130px;
+        height: 170px;
         position: relative;
         overflow: hidden;
         flex-shrink: 0;
@@ -532,7 +528,6 @@ ml
       .srv-card:hover .card-img {
         transform: scale(1.06);
       }
-      /* Much lighter grade — image stays clear, badge stays readable */
       .card-img-grade {
         position: absolute;
         inset: 0;
@@ -558,7 +553,58 @@ ml
         border-radius: 99px;
         border: 1px solid rgba(255, 255, 255, 0.13);
       }
-      /* Data block now sits on its own clean panel, clearly above the image */
+      .fav-btn {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 5;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(6px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--brand);
+        font-size: 13px;
+        transition: all 0.2s;
+      }
+      .fav-btn:hover {
+        background: #fff;
+        transform: scale(1.08);
+      }
+      .fav-btn.active i {
+        font-weight: 900;
+        color: #e0245e;
+      }
+      .price-badge {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        z-index: 5;
+        background: var(--brand);
+        color: #fff;
+        padding: 8px 16px;
+        border-radius: 14px 0 0 0;
+        text-align: center;
+        line-height: 1.1;
+        box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.18);
+      }
+      .price-num {
+        display: block;
+        font-size: 16px;
+        font-weight: 800;
+      }
+      .price-cur {
+        display: block;
+        font-size: 9.5px;
+        font-weight: 700;
+        opacity: 0.85;
+      }
+
       .card-body {
         padding: 18px 20px 20px;
         flex: 1;
@@ -568,12 +614,68 @@ ml
         position: relative;
         z-index: 2;
       }
+      .card-title-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+      }
       .card-company {
-        font-size: 17px;
+        font-size: 16.5px;
         font-weight: 800;
         color: var(--brand-dark);
-        margin-bottom: 12px;
-        line-height: 1.3;
+        line-height: 1.32;
+      }
+      .card-rating {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--text-main);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .card-rating i {
+        color: var(--gold);
+        font-size: 12px;
+      }
+      .card-rating span {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--text-sub);
+      }
+      .card-loc {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px;
+        color: var(--text-sub);
+        margin: 8px 0 13px;
+      }
+      .card-loc i {
+        color: var(--brand-mid);
+        font-size: 11px;
+      }
+      .card-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+      .tag {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 5px 11px;
+        border-radius: 99px;
+        background: var(--brand-soft);
+        border: 1px solid var(--brand-border);
+        color: var(--brand);
+      }
+      .tag.more {
+        background: #f1f0f4;
+        border-color: #e3e1ea;
+        color: #8a8a9c;
       }
       .card-footer {
         padding-top: 14px;
@@ -585,9 +687,12 @@ ml
         margin-top: auto;
       }
       .card-price {
-        font-size: 17px;
-        font-weight: 900;
+        font-size: 15px;
+        font-weight: 800;
         color: var(--brand);
+        display: flex;
+        align-items: center;
+        gap: 6px;
       }
       .card-cta {
         display: flex;
@@ -685,6 +790,10 @@ ml
       </div>
     </nav>
 
+    <div class="hero-strip">
+      <div class="hero-tag">اكتشف أفضل مزودي خدمات المناسبات</div>
+    </div>
+
     <!-- PLATE -->
     <div class="plate">
       <div class="plate-inner">
@@ -716,12 +825,12 @@ ml
               </div>
               <div class="cat-list" id="catList">
                 <button class="cat-btn active" data-cat="">
-                  <div class="cat-num">1</div>
+                  <div class="cat-num">4</div>
                   <span class="cat-name">الكل</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="التمور والقهوة">
-                  <div class="cat-num">0</div>
+                  <div class="cat-num">4</div>
                   <span class="cat-name">التمور والقهوة</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
@@ -731,7 +840,7 @@ ml
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="الذهب والمجوهرات">
-                  <div class="cat-num">1</div>
+                  <div class="cat-num">0</div>
                   <span class="cat-name">الذهب والمجوهرات</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
@@ -816,7 +925,7 @@ ml
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="مأذون شرعي">
-                  <div class="cat-num">1</div>
+                  <div class="cat-num">0</div>
                   <span class="cat-name">مأذون شرعي</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
@@ -828,12 +937,12 @@ ml
           <main class="main-col">
             <div class="section-header fade-up">
               <h1 class="section-title">خدمات الشركاء</h1>
-              <span class="total-badge" id="totalBadge">1 مقدم خدمة</span>
+              <span class="total-badge" id="totalBadge">4 مقدمي خدمة</span>
             </div>
 
             <div class="results-bar fade-up" style="animation-delay: 0.1s">
               <p class="results-txt">
-                عرض <strong id="visCnt">1</strong> خدمة من أصل 1
+                عرض <strong id="visCnt">4</strong> خدمة من أصل 4
               </p>
               <div class="view-btns">
                 <button class="vbtn active" id="gridBtn" title="عرض شبكي">
@@ -848,20 +957,38 @@ ml
             <!-- services -->
             <div class="srv-grid" id="srvGrid">
               <!-- Card 1 -->
-              <article class="srv-card" data-cat="إنتاج إعلامي">
+              <article class="srv-card" data-cat="التمور والقهوة">
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="images/services/baseera-production.jpg"
-                    alt="Baseera Studios"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Arabic%20coffee%20being%20served%20during%20a%20wedding%20in%20Qatar.png"
+                    alt="بيت الدلة للقهوة العربية"
                   />
                   <div class="card-img-grade"></div>
-                  <span class="card-cat-badge">🏆 موصى به</span>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-users" style="font-size: 10px"></i> +500
+                    ضيف</span
+                  >
+                  <button class="fav-btn"><i class="fa-regular fa-heart"></i></button>
+                  <div class="price-badge">
+                    <span class="price-num">650</span>
+                    <span class="price-cur">ريال</span>
+                  </div>
                 </div>
                 <div class="card-body">
-                  <h3 class="card-company">Baseera Studios • 4.9 ★</h3>
-                  <div class="card-footer">
-                    <div class="card-price">🎥 +350 مشروع ناجح</div>
+                  <div class="card-title-row">
+                    <h3 class="card-company">بيت الدلة للقهوة العربية</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.9 <span>(412)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الملقا، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">تقديم حي</span>
+                    <span class="tag">دلال نحاسية</span>
+                    <span class="tag more">+3</span>
                   </div>
                   <div class="card-cta">
                     <button class="btn-pri">
@@ -872,20 +999,38 @@ ml
               </article>
 
               <!-- Card 2 -->
-              <article class="srv-card" data-cat="تنسيق حفلات">
+              <article class="srv-card" data-cat="التمور والقهوة">
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="images/services/dream-decor.jpg"
-                    alt="Dream Decor Elite"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Bowl%20of%20Dates.jpg"
+                    alt="تمور الفخامة للهدايا"
                   />
                   <div class="card-img-grade"></div>
-                  <span class="card-cat-badge">🔥 الأكثر طلباً</span>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-gift" style="font-size: 10px"></i> علبة
+                    فاخرة</span
+                  >
+                  <button class="fav-btn"><i class="fa-regular fa-heart"></i></button>
+                  <div class="price-badge">
+                    <span class="price-num">85</span>
+                    <span class="price-cur">ريال</span>
+                  </div>
                 </div>
                 <div class="card-body">
-                  <h3 class="card-company">Dream Decor Elite • 4.8 ★</h3>
-                  <div class="card-footer">
-                    <div class="card-price">🎉 +150 فعالية فاخرة</div>
+                  <div class="card-title-row">
+                    <h3 class="card-company">تمور الفخامة للهدايا</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 5.0 <span>(266)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي العليا، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">تمور صفري</span>
+                    <span class="tag">تغليف فاخر</span>
+                    <span class="tag more">+2</span>
                   </div>
                   <div class="card-cta">
                     <button class="btn-pri">
@@ -896,20 +1041,38 @@ ml
               </article>
 
               <!-- Card 3 -->
-              <article class="srv-card" data-cat="تصوير">
+              <article class="srv-card" data-cat="التمور والقهوة">
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="images/services/moments-studio.jpg"
-                    alt="Moments Studio"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Arabian%20Coffee.jpg"
+                    alt="ركن الضيافة الملكية"
                   />
                   <div class="card-img-grade"></div>
-                  <span class="card-cat-badge">📸 محترف</span>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-mug-hot" style="font-size: 10px"></i>
+                    خدمة متنقلة</span
+                  >
+                  <button class="fav-btn"><i class="fa-regular fa-heart"></i></button>
+                  <div class="price-badge">
+                    <span class="price-num">920</span>
+                    <span class="price-cur">ريال</span>
+                  </div>
                 </div>
                 <div class="card-body">
-                  <h3 class="card-company">Moments Studio • 4.9 ★</h3>
-                  <div class="card-footer">
-                    <div class="card-price">📷 +500 جلسة تصوير</div>
+                  <div class="card-title-row">
+                    <h3 class="card-company">ركن الضيافة الملكية</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.8 <span>(530)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الروضة، جدة
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">فناجين فاخرة</span>
+                    <span class="tag">ضيافة ملكية</span>
+                    <span class="tag more">+4</span>
                   </div>
                   <div class="card-cta">
                     <button class="btn-pri">
@@ -920,116 +1083,38 @@ ml
               </article>
 
               <!-- Card 4 -->
-              <article class="srv-card" data-cat="ضيافة">
+              <article class="srv-card" data-cat="التمور والقهوة">
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="images/services/elite-hospitality.jpg"
-                    alt="Elite Hospitality"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Arabic%20coffee%20with%20dates.jpg"
+                    alt="سلة الضيافة السعودية"
                   />
                   <div class="card-img-grade"></div>
-                  <span class="card-cat-badge">👑 VIP</span>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-box" style="font-size: 10px"></i> سلال
+                    هدايا</span
+                  >
+                  <button class="fav-btn"><i class="fa-regular fa-heart"></i></button>
+                  <div class="price-badge">
+                    <span class="price-num">410</span>
+                    <span class="price-cur">ريال</span>
+                  </div>
                 </div>
                 <div class="card-body">
-                  <h3 class="card-company">Elite Hospitality • 4.8 ★</h3>
-                  <div class="card-footer">
-                    <div class="card-price">🍽️ +120 مناسبة مميزة</div>
+                  <div class="card-title-row">
+                    <h3 class="card-company">سلة الضيافة السعودية</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.9 <span>(188)</span>
+                    </div>
                   </div>
-                  <div class="card-cta">
-                    <button class="btn-pri">
-                      <i class="fa fa-eye"></i> عرض الملف
-                    </button>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي السلامة، جدة
                   </div>
-                </div>
-              </article>
-
-              <!-- Card 5 -->
-              <article class="srv-card" data-cat="زهور">
-                <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="images/services/flowers.jpg"
-                    alt="Royal Flowers"
-                  />
-                  <div class="card-img-grade"></div>
-                  <span class="card-cat-badge">🌹 فاخر</span>
-                </div>
-                <div class="card-body">
-                  <h3 class="card-company">Royal Flowers • 5.0 ★</h3>
-                  <div class="card-footer">
-                    <div class="card-price">💐 +10,000 تنسيق ورد</div>
-                  </div>
-                  <div class="card-cta">
-                    <button class="btn-pri">
-                      <i class="fa fa-eye"></i> عرض الملف
-                    </button>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Card 6 -->
-              <article class="srv-card" data-cat="تموين">
-                <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="images/services/pride-kitchen.jpg"
-                    alt="Pride Catering"
-                  />
-                  <div class="card-img-grade"></div>
-                  <span class="card-cat-badge">🍽️ الأفضل تقييماً</span>
-                </div>
-                <div class="card-body">
-                  <h3 class="card-company">Pride Catering • 4.9 ★</h3>
-                  <div class="card-footer">
-                    <div class="card-price">🥘 +50,000 وجبة مقدمة</div>
-                  </div>
-                  <div class="card-cta">
-                    <button class="btn-pri">
-                      <i class="fa fa-eye"></i> عرض الملف
-                    </button>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Card 7 -->
-              <article class="srv-card" data-cat="فرق موسيقية">
-                <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="images/services/song-band.jpg"
-                    alt="Sapphire Live Band"
-                  />
-                  <div class="card-img-grade"></div>
-                  <span class="card-cat-badge">🎵 مميز</span>
-                </div>
-                <div class="card-body">
-                  <h3 class="card-company">Sapphire Live Band • 4.9 ★</h3>
-                  <div class="card-footer">
-                    <div class="card-price">🎤 +300 عرض مباشر</div>
-                  </div>
-                  <div class="card-cta">
-                    <button class="btn-pri">
-                      <i class="fa fa-eye"></i> عرض الملف
-                    </button>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Card 8 -->
-              <article class="srv-card" data-cat="هدايا ومناسبات">
-                <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="images/services/cake.jpg"
-                    alt="Luxury Gifts Boutique"
-                  />
-                  <div class="card-img-grade"></div>
-                  <span class="card-cat-badge">🎁 حصري</span>
-                </div>
-                <div class="card-body">
-                  <h3 class="card-company">Luxury Gifts Boutique • 5.0 ★</h3>
-                  <div class="card-footer">
-                    <div class="card-price">🎀 +25,000 هدية فاخرة</div>
+                  <div class="card-tags">
+                    <span class="tag">تمور وقهوة</span>
+                    <span class="tag">توصيل فوري</span>
+                    <span class="tag more">+1</span>
                   </div>
                   <div class="card-cta">
                     <button class="btn-pri">
@@ -1054,11 +1139,12 @@ ml
 
     <script>
       (function () {
-        // Filter logic
+        // Filter logic — background never changes, only the visible cards do
         const cards = Array.from(
           document.querySelectorAll(".srv-card[data-cat]"),
         );
         const visCnt = document.getElementById("visCnt");
+        const totalBadge = document.getElementById("totalBadge");
         const noRes = document.getElementById("noResults");
 
         function filterBy(cat) {
@@ -1069,6 +1155,7 @@ ml
             if (show) n++;
           });
           visCnt.textContent = n;
+          totalBadge.textContent = n + " مقدمي خدمة";
           noRes.classList.toggle("show", n === 0);
         }
         function setActive(cat) {
@@ -1085,6 +1172,17 @@ ml
             filterBy(c);
           }),
         );
+
+        // Favorite (heart) toggle
+        document.querySelectorAll(".fav-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            btn.classList.toggle("active");
+            const icon = btn.querySelector("i");
+            icon.classList.toggle("fa-regular");
+            icon.classList.toggle("fa-solid");
+          });
+        });
 
         // View toggle
         const grid = document.getElementById("srvGrid");
