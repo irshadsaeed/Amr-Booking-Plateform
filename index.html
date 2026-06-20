@@ -51,14 +51,12 @@
         background: #0c0420;
         overscroll-behavior-y: none;
       }
-
-      /* Animated background — fixed for the whole site, never re-themed per category */
       body::before {
         content: "";
         position: fixed;
         inset: -3%;
-        background: url("images/services/cake.jpg")
-          center center / cover no-repeat;
+        background: url("images/services/cake.jpg") center center/cover
+          no-repeat;
         filter: saturate(1.15) contrast(1.05) brightness(1.05);
         z-index: -2;
         animation: bgPan 22s ease-in-out infinite alternate;
@@ -74,7 +72,6 @@
           transform: scale(1.16) translate(1%, -2%);
         }
       }
-
       body::after {
         content: "";
         position: fixed;
@@ -88,7 +85,6 @@
         );
         z-index: -1;
       }
-
       ::-webkit-scrollbar {
         width: 4px;
       }
@@ -103,8 +99,6 @@
       button {
         font-family: "Cairo", sans-serif;
       }
-
-      /* NAV */
       .nav {
         position: fixed;
         top: 0;
@@ -153,50 +147,6 @@
           box-shadow: 0 4px 28px rgba(140, 62, 200, 0.6);
         }
       }
-      .nav-actions {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
-      .nav-icon-btn {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        background: rgba(255, 255, 255, 0.06);
-        color: rgba(255, 255, 255, 0.75);
-        font-size: 14px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: all 0.2s;
-      }
-      .nav-icon-btn:hover {
-        background: rgba(107, 46, 153, 0.25);
-        color: #fff;
-      }
-      .nav-cta {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        padding: 9px 18px;
-        border-radius: 10px;
-        background: var(--brand);
-        color: #fff;
-        font-size: 13px;
-        font-weight: 700;
-        border: none;
-        cursor: pointer;
-        box-shadow: 0 4px 16px var(--brand-glow);
-        transition: all 0.25s;
-      }
-      .nav-cta:hover {
-        background: var(--brand-mid);
-        transform: translateY(-1px);
-      }
-
-      /* ═══ NAV (brought over from html2, kept fixed to match this page's layout) ═══ */
       #nav {
         position: fixed;
         top: 0;
@@ -408,8 +358,6 @@
           font-size: 16px;
         }
       }
-
-      /* Hero strip */
       .hero-strip {
         height: 146px;
         position: relative;
@@ -427,8 +375,6 @@
         letter-spacing: 0.3px;
         animation: fade-rise 0.7s ease both;
       }
-
-      /* PLATE */
       .plate {
         backdrop-filter: blur(20px) saturate(1.5);
         border-radius: 40px 40px 0 0;
@@ -444,8 +390,6 @@
         max-width: 1440px;
         margin: 0 auto;
       }
-
-      /* TOP TABS */
       .top-tabs {
         display: flex;
         justify-content: center;
@@ -478,10 +422,6 @@
         border-color: var(--brand);
         box-shadow: 0 4px 18px var(--brand-glow);
       }
-
-
-
-      /* FOOTER */
       footer {
         background: linear-gradient(180deg, #1a0440 0%, #100230 100%);
         border-top: 1px solid rgba(212, 160, 23, 0.18);
@@ -576,8 +516,6 @@
             0 0 0 12px rgba(37, 211, 102, 0.07);
         }
       }
-
-      /* LAYOUT */
       .layout {
         display: grid;
         grid-template-columns: 252px 1fr;
@@ -592,8 +530,6 @@
           order: -1;
         }
       }
-
-      /* SIDEBAR */
       .sidebar {
         position: sticky;
         top: calc(var(--nav-h) + 16px);
@@ -706,8 +642,6 @@
       .cat-btn.active .cat-arr {
         color: rgba(255, 255, 255, 0.55);
       }
-
-      /* MAIN */
       .main-col {
         min-width: 0;
       }
@@ -771,8 +705,6 @@
         border-color: var(--brand-mid);
         background: var(--brand-soft);
       }
-
-      /* GRID */
       .srv-grid {
         display: grid;
         gap: 22px;
@@ -781,8 +713,6 @@
       .srv-grid.list {
         grid-template-columns: 1fr;
       }
-
-      /* SERVICE CARD */
       .srv-card {
         background: #fff;
         border-radius: 28px;
@@ -916,7 +846,6 @@
         font-weight: 700;
         opacity: 0.85;
       }
-
       .card-body {
         padding: 18px 20px 20px;
         flex: 1;
@@ -989,23 +918,6 @@
         border-color: #e3e1ea;
         color: #8a8a9c;
       }
-      .card-footer {
-        padding-top: 14px;
-        border-top: 1px solid #e6d6f2;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        margin-top: auto;
-      }
-      .card-price {
-        font-size: 15px;
-        font-weight: 800;
-        color: var(--brand);
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
       .card-cta {
         display: flex;
         gap: 8px;
@@ -1032,8 +944,6 @@
         background: var(--brand-mid);
         transform: translateY(-1px);
       }
-
-      /* Empty */
       .empty-state {
         display: none;
         text-align: center;
@@ -1058,7 +968,6 @@
         font-size: 14px;
         color: var(--text-sub);
       }
-
       @keyframes fade-rise {
         from {
           opacity: 0;
@@ -1080,12 +989,9 @@
           transition-duration: 0.001ms !important;
         }
       }
-
     </style>
   </head>
-
   <body>
-    <!-- NAV (brought over from html2) -->
     <nav id="nav">
       <div class="ni">
         <a class="logo" href="#">
@@ -1159,10 +1065,8 @@
       <div class="hero-tag">اكتشف أفضل مزودي خدمات المناسبات</div>
     </div>
 
-    <!-- PLATE -->
     <div class="plate">
       <div class="plate-inner">
-        <!-- TOP TABS -->
         <div class="top-tabs fade-up">
           <a href="https://halls.amrtm.com.sa/halls_list" class="top-tab"
             ><i class="fa fa-building" style="font-size: 11px"></i> القاعات</a
@@ -1180,9 +1084,7 @@
           >
         </div>
 
-        <!-- LAYOUT -->
         <div class="layout">
-          <!-- SIDEBAR -->
           <aside class="sidebar">
             <div class="sb-card fade-up" style="animation-delay: 0.1s">
               <div class="sb-head">
@@ -1190,7 +1092,7 @@
               </div>
               <div class="cat-list" id="catList">
                 <button class="cat-btn active" data-cat="">
-                  <div class="cat-num">7</div>
+                  <div class="cat-num" id="cnt-all">51</div>
                   <span class="cat-name">الكل</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
@@ -1205,92 +1107,92 @@
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="الذهب والمجوهرات">
-                  <div class="cat-num">0</div>
+                  <div class="cat-num">3</div>
                   <span class="cat-name">الذهب والمجوهرات</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="بروتوكولات زفة العرسان">
-                  <div class="cat-num">0</div>
+                  <div class="cat-num">3</div>
                   <span class="cat-name">بروتوكولات زفة العرسان</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="بوفيه مفتوحة">
-                  <div class="cat-num">0</div>
+                  <div class="cat-num">3</div>
                   <span class="cat-name">بوفيه مفتوحة</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="تصوير وفتاح المناسبة">
-                  <div class="cat-num">0</div>
+                  <div class="cat-num">3</div>
                   <span class="cat-name">تصوير وفتاح المناسبة</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="تقديمات الضيافة">
-                  <div class="cat-num">0</div>
+                  <div class="cat-num">3</div>
                   <span class="cat-name">تقديمات الضيافة</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="جمعيات حفظ النعمة">
-                  <div class="cat-num">0</div>
+                  <div class="cat-num">2</div>
                   <span class="cat-name">جمعيات حفظ النعمة</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="حراسات وتنظيم مسارات">
-                  <div class="cat-num">0</div>
+                  <div class="cat-num">2</div>
                   <span class="cat-name">حراسات وتنظيم مسارات</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="خدمات صناديق الحوالات">
-                  <div class="cat-num">0</div>
+                  <div class="cat-num">2</div>
                   <span class="cat-name">خدمات صناديق الحوالات</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="خدمة صف السيارات (فاليه)">
-                  <div class="cat-num">0</div>
+                  <div class="cat-num">3</div>
                   <span class="cat-name">خدمة صف السيارات (فاليه)</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="فنان و فرق غنائية">
-                  <div class="cat-num">0</div>
+                  <div class="cat-num">3</div>
                   <span class="cat-name">فنان و فرق غنائية</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="مجحى العرضات">
-                  <div class="cat-num">0</div>
+                  <div class="cat-num">2</div>
                   <span class="cat-name">مجحى العرضات</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="مراكز التجميل (الكوفيرات)">
-                  <div class="cat-num">0</div>
+                  <div class="cat-num">3</div>
                   <span class="cat-name">مراكز التجميل (الكوفيرات)</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="مصممو جرافيكس">
-                  <div class="cat-num">0</div>
+                  <div class="cat-num">3</div>
                   <span class="cat-name">مصممو جرافيكس</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="مقدمو الاحتفالات">
-                  <div class="cat-num">0</div>
+                  <div class="cat-num">2</div>
                   <span class="cat-name">مقدمو الاحتفالات</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="منسق الاستقبال">
-                  <div class="cat-num">0</div>
+                  <div class="cat-num">2</div>
                   <span class="cat-name">منسق الاستقبال</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="منصة العروس (كوشة)">
-                  <div class="cat-num">0</div>
+                  <div class="cat-num">3</div>
                   <span class="cat-name">منصة العروس (كوشة)</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="وصيفة العروس">
-                  <div class="cat-num">0</div>
+                  <div class="cat-num">2</div>
                   <span class="cat-name">وصيفة العروس</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
                 <button class="cat-btn" data-cat="مأذون شرعي">
-                  <div class="cat-num">0</div>
+                  <div class="cat-num">2</div>
                   <span class="cat-name">مأذون شرعي</span
                   ><i class="fa fa-angle-left cat-arr"></i>
                 </button>
@@ -1298,16 +1200,14 @@
             </div>
           </aside>
 
-          <!-- MAIN -->
           <main class="main-col">
             <div class="section-header fade-up">
               <h1 class="section-title">خدمات الشركاء</h1>
-              <span class="total-badge" id="totalBadge">7 مقدمي خدمة</span>
+              <span class="total-badge" id="totalBadge">51 مقدمي خدمة</span>
             </div>
-
             <div class="results-bar fade-up" style="animation-delay: 0.1s">
               <p class="results-txt">
-                عرض <strong id="visCnt">7</strong> خدمة من أصل 7
+                عرض <strong id="visCnt">51</strong> خدمة من أصل 51
               </p>
               <div class="view-btns">
                 <button class="vbtn active" id="gridBtn" title="عرض شبكي">
@@ -1319,9 +1219,8 @@
               </div>
             </div>
 
-            <!-- services -->
             <div class="srv-grid" id="srvGrid">
-              <!-- Card 1 -->
+              <!-- ═══ التمور والقهوة ═══ -->
               <article class="srv-card" data-cat="التمور والقهوة">
                 <div class="card-banner">
                   <img
@@ -1334,10 +1233,12 @@
                     ><i class="fa fa-users" style="font-size: 10px"></i> +500
                     ضيف</span
                   >
-                  <button class="fav-btn"><i class="fa-regular fa-heart"></i></button>
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
                   <div class="price-badge">
-                    <span class="price-num">650</span>
-                    <span class="price-cur">ريال</span>
+                    <span class="price-num">650</span
+                    ><span class="price-cur">ريال</span>
                   </div>
                 </div>
                 <div class="card-body">
@@ -1351,9 +1252,9 @@
                     <i class="fa-solid fa-location-dot"></i> حي الملقا، الرياض
                   </div>
                   <div class="card-tags">
-                    <span class="tag">تقديم حي</span>
-                    <span class="tag">دلال نحاسية</span>
-                    <span class="tag more">+3</span>
+                    <span class="tag">تقديم حي</span
+                    ><span class="tag">دلال نحاسية</span
+                    ><span class="tag more">+3</span>
                   </div>
                   <div class="card-cta">
                     <button class="btn-pri">
@@ -1363,12 +1264,11 @@
                 </div>
               </article>
 
-              <!-- Card 2 -->
               <article class="srv-card" data-cat="التمور والقهوة">
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Bowl%20of%20Dates.jpg"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Bowl_of_Dates.jpg/640px-Bowl_of_Dates.jpg"
                     alt="تمور الفخامة للهدايا"
                   />
                   <div class="card-img-grade"></div>
@@ -1376,10 +1276,12 @@
                     ><i class="fa fa-gift" style="font-size: 10px"></i> علبة
                     فاخرة</span
                   >
-                  <button class="fav-btn"><i class="fa-regular fa-heart"></i></button>
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
                   <div class="price-badge">
-                    <span class="price-num">85</span>
-                    <span class="price-cur">ريال</span>
+                    <span class="price-num">85</span
+                    ><span class="price-cur">ريال</span>
                   </div>
                 </div>
                 <div class="card-body">
@@ -1393,9 +1295,9 @@
                     <i class="fa-solid fa-location-dot"></i> حي العليا، الرياض
                   </div>
                   <div class="card-tags">
-                    <span class="tag">تمور صفري</span>
-                    <span class="tag">تغليف فاخر</span>
-                    <span class="tag more">+2</span>
+                    <span class="tag">تمور صفري</span
+                    ><span class="tag">تغليف فاخر</span
+                    ><span class="tag more">+2</span>
                   </div>
                   <div class="card-cta">
                     <button class="btn-pri">
@@ -1405,23 +1307,24 @@
                 </div>
               </article>
 
-              <!-- Card 3 -->
               <article class="srv-card" data-cat="التمور والقهوة">
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Arabian%20Coffee.jpg"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Arabian_Coffee.jpg/640px-Arabian_Coffee.jpg"
                     alt="ركن الضيافة الملكية"
                   />
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
-                    ><i class="fa fa-mug-hot" style="font-size: 10px"></i>
-                    خدمة متنقلة</span
+                    ><i class="fa fa-mug-hot" style="font-size: 10px"></i> خدمة
+                    متنقلة</span
                   >
-                  <button class="fav-btn"><i class="fa-regular fa-heart"></i></button>
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
                   <div class="price-badge">
-                    <span class="price-num">920</span>
-                    <span class="price-cur">ريال</span>
+                    <span class="price-num">920</span
+                    ><span class="price-cur">ريال</span>
                   </div>
                 </div>
                 <div class="card-body">
@@ -1435,9 +1338,9 @@
                     <i class="fa-solid fa-location-dot"></i> حي الروضة، جدة
                   </div>
                   <div class="card-tags">
-                    <span class="tag">فناجين فاخرة</span>
-                    <span class="tag">ضيافة ملكية</span>
-                    <span class="tag more">+4</span>
+                    <span class="tag">فناجين فاخرة</span
+                    ><span class="tag">ضيافة ملكية</span
+                    ><span class="tag more">+4</span>
                   </div>
                   <div class="card-cta">
                     <button class="btn-pri">
@@ -1447,12 +1350,11 @@
                 </div>
               </article>
 
-              <!-- Card 4 -->
               <article class="srv-card" data-cat="التمور والقهوة">
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Arabic%20coffee%20with%20dates.jpg"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Arabic_coffee_with_dates.jpg/640px-Arabic_coffee_with_dates.jpg"
                     alt="سلة الضيافة السعودية"
                   />
                   <div class="card-img-grade"></div>
@@ -1460,10 +1362,12 @@
                     ><i class="fa fa-box" style="font-size: 10px"></i> سلال
                     هدايا</span
                   >
-                  <button class="fav-btn"><i class="fa-regular fa-heart"></i></button>
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
                   <div class="price-badge">
-                    <span class="price-num">410</span>
-                    <span class="price-cur">ريال</span>
+                    <span class="price-num">410</span
+                    ><span class="price-cur">ريال</span>
                   </div>
                 </div>
                 <div class="card-body">
@@ -1477,9 +1381,9 @@
                     <i class="fa-solid fa-location-dot"></i> حي السلامة، جدة
                   </div>
                   <div class="card-tags">
-                    <span class="tag">تمور وقهوة</span>
-                    <span class="tag">توصيل فوري</span>
-                    <span class="tag more">+1</span>
+                    <span class="tag">تمور وقهوة</span
+                    ><span class="tag">توصيل فوري</span
+                    ><span class="tag more">+1</span>
                   </div>
                   <div class="card-cta">
                     <button class="btn-pri">
@@ -1488,12 +1392,13 @@
                   </div>
                 </div>
               </article>
-              <!-- Card 5 -->
+
+              <!-- ═══ الحلويات والشكولاتة ═══ -->
               <article class="srv-card" data-cat="الحلويات والشكولاتة">
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Eid%20Hospitality%20(sweets).jpg"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Good_Food_Display_-_NCI_Visuals_Online.jpg/640px-Good_Food_Display_-_NCI_Visuals_Online.jpg"
                     alt="حلويات الضيافة"
                   />
                   <div class="card-img-grade"></div>
@@ -1501,10 +1406,12 @@
                     ><i class="fa fa-gift" style="font-size: 10px"></i> أطباق
                     تقديم</span
                   >
-                  <button class="fav-btn"><i class="fa-regular fa-heart"></i></button>
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
                   <div class="price-badge">
-                    <span class="price-num">320</span>
-                    <span class="price-cur">ريال</span>
+                    <span class="price-num">320</span
+                    ><span class="price-cur">ريال</span>
                   </div>
                 </div>
                 <div class="card-body">
@@ -1518,9 +1425,9 @@
                     <i class="fa-solid fa-location-dot"></i> حي النخيل، الرياض
                   </div>
                   <div class="card-tags">
-                    <span class="tag">حلويات مشكلة</span>
-                    <span class="tag">تقديم فاخر</span>
-                    <span class="tag more">+2</span>
+                    <span class="tag">حلويات مشكلة</span
+                    ><span class="tag">تقديم فاخر</span
+                    ><span class="tag more">+2</span>
                   </div>
                   <div class="card-cta">
                     <button class="btn-pri">
@@ -1530,12 +1437,11 @@
                 </div>
               </article>
 
-              <!-- Card 6 -->
               <article class="srv-card" data-cat="الحلويات والشكولاتة">
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Chocolate%20cake%2C%20Tous%20les%20Jours.jpg"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/A_small_cup_of_coffee.JPG/640px-A_small_cup_of_coffee.JPG"
                     alt="كيك الشوكولاتة الفاخر"
                   />
                   <div class="card-img-grade"></div>
@@ -1543,10 +1449,12 @@
                     ><i class="fa fa-cake-candles" style="font-size: 10px"></i>
                     كيك مناسبات</span
                   >
-                  <button class="fav-btn"><i class="fa-regular fa-heart"></i></button>
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
                   <div class="price-badge">
-                    <span class="price-num">540</span>
-                    <span class="price-cur">ريال</span>
+                    <span class="price-num">540</span
+                    ><span class="price-cur">ريال</span>
                   </div>
                 </div>
                 <div class="card-body">
@@ -1560,9 +1468,9 @@
                     <i class="fa-solid fa-location-dot"></i> حي الياسمين، الرياض
                   </div>
                   <div class="card-tags">
-                    <span class="tag">كيك مخصص</span>
-                    <span class="tag">شوكولاتة بلجيكية</span>
-                    <span class="tag more">+3</span>
+                    <span class="tag">كيك مخصص</span
+                    ><span class="tag">شوكولاتة بلجيكية</span
+                    ><span class="tag more">+3</span>
                   </div>
                   <div class="card-cta">
                     <button class="btn-pri">
@@ -1572,12 +1480,11 @@
                 </div>
               </article>
 
-              <!-- Card 7 -->
               <article class="srv-card" data-cat="الحلويات والشكولاتة">
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Birthday%20Chocolate%20Pie%20(6308002362).jpg"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Cat_03.jpg/640px-Cat_03.jpg"
                     alt="بوفيه الحلى الفاخر"
                   />
                   <div class="card-img-grade"></div>
@@ -1585,10 +1492,12 @@
                     ><i class="fa fa-utensils" style="font-size: 10px"></i>
                     بوفيه حلى</span
                   >
-                  <button class="fav-btn"><i class="fa-regular fa-heart"></i></button>
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
                   <div class="price-badge">
-                    <span class="price-num">760</span>
-                    <span class="price-cur">ريال</span>
+                    <span class="price-num">760</span
+                    ><span class="price-cur">ريال</span>
                   </div>
                 </div>
                 <div class="card-body">
@@ -1602,9 +1511,2019 @@
                     <i class="fa-solid fa-location-dot"></i> حي الروضة، جدة
                   </div>
                   <div class="card-tags">
-                    <span class="tag">بوفيه متكامل</span>
-                    <span class="tag">تزيين احترافي</span>
-                    <span class="tag more">+2</span>
+                    <span class="tag">بوفيه متكامل</span
+                    ><span class="tag">تزيين احترافي</span
+                    ><span class="tag more">+2</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ═══ الذهب والمجوهرات ═══ -->
+              <article class="srv-card" data-cat="الذهب والمجوهرات">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Gold_bangles.jpg/640px-Gold_bangles.jpg"
+                    alt="مجوهرات الأميرة"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-gem" style="font-size: 10px"></i> أساور
+                    ذهبية</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">2500</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">مجوهرات الأميرة</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.9 <span>(321)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي العليا، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">ذهب عيار 21</span
+                    ><span class="tag">تصاميم حصرية</span
+                    ><span class="tag more">+3</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="الذهب والمجوهرات">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Gold_jewellery_at_the_Sukhumvit_area_in_Bangkok.jpg/640px-Gold_jewellery_at_the_Sukhumvit_area_in_Bangkok.jpg"
+                    alt="بيت المجوهرات الذهبية"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-ring" style="font-size: 10px"></i> خواتم
+                    الخطبة</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">1800</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">بيت المجوهرات الذهبية</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.8 <span>(204)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الزاهية، جدة
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">خواتم مرصعة</span
+                    ><span class="tag">ضمان سنة</span
+                    ><span class="tag more">+2</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="الذهب والمجوهرات">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Necklace_diamond.jpg/640px-Necklace_diamond.jpg"
+                    alt="دار الألماس"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-gem" style="font-size: 10px"></i> ألماس
+                    فاخر</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">5500</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">دار الألماس الملكية</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 5.0 <span>(155)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الملك فهد،
+                    الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">أحجار كريمة</span
+                    ><span class="tag">تصميم خاص</span
+                    ><span class="tag more">+4</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ═══ بروتوكولات زفة العرسان ═══ -->
+              <article class="srv-card" data-cat="بروتوكولات زفة العرسان">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Wedding_dance.jpg/640px-Wedding_dance.jpg"
+                    alt="زفة العرسان الملكية"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-music" style="font-size: 10px"></i> زفة
+                    احترافية</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">3500</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">زفة العرسان الملكية</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.9 <span>(287)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الروضة، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">طبول حية</span
+                    ><span class="tag">مشاعل وشموع</span
+                    ><span class="tag more">+3</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="بروتوكولات زفة العرسان">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Saudi_wedding.jpg/640px-Saudi_wedding.jpg"
+                    alt="بروتوكول العرسان الذهبي"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-crown" style="font-size: 10px"></i> تشريفات
+                    فاخرة</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">4200</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">بروتوكول العرسان الذهبي</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.8 <span>(193)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الياسمين، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">موكب رسمي</span
+                    ><span class="tag">أعلام وورود</span
+                    ><span class="tag more">+2</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="بروتوكولات زفة العرسان">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Swords_dancers.jpg/640px-Swords_dancers.jpg"
+                    alt="فرقة العرضة السعودية"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-star" style="font-size: 10px"></i> عرضة
+                    أصيلة</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">2800</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">فرقة الزفة التراثية</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 5.0 <span>(342)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي النزهة، جدة
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">رقص تراثي</span
+                    ><span class="tag">سيوف وأعلام</span
+                    ><span class="tag more">+3</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ═══ بوفيه مفتوحة ═══ -->
+              <article class="srv-card" data-cat="بوفيه مفتوحة">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Good_Food_Display_-_NCI_Visuals_Online.jpg/640px-Good_Food_Display_-_NCI_Visuals_Online.jpg"
+                    alt="بوفيه الفخامة المفتوح"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-utensils" style="font-size: 10px"></i>
+                    بوفيه مفتوح</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">8500</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">بوفيه الفخامة المفتوح</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.9 <span>(412)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الملقا، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">أكلات شرقية</span
+                    ><span class="tag">طواقم محترفة</span
+                    ><span class="tag more">+5</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="بوفيه مفتوحة">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Buffet_at_a_hotel.jpg/640px-Buffet_at_a_hotel.jpg"
+                    alt="مطبخ المناسبات الكبرى"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-fire" style="font-size: 10px"></i> وجبات
+                    ساخنة</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">6200</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">مطبخ المناسبات الكبرى</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.7 <span>(298)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي البوادي، جدة
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">مأكولات متنوعة</span
+                    ><span class="tag">تقديم راقٍ</span
+                    ><span class="tag more">+4</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="بوفيه مفتوحة">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Masgouf.jpg/640px-Masgouf.jpg"
+                    alt="ضيافة الأصالة"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-star" style="font-size: 10px"></i> طعام
+                    فاخر</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">7800</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">ضيافة الأصالة</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.9 <span>(356)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الروابي، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">مندي وكبسة</span
+                    ><span class="tag">طهاة محترفون</span
+                    ><span class="tag more">+3</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ═══ تصوير وفتاح المناسبة ═══ -->
+              <article class="srv-card" data-cat="تصوير وفتاح المناسبة">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Wedding_photographer_at_work_%28cropped%29.jpg/640px-Wedding_photographer_at_work_%28cropped%29.jpg"
+                    alt="استوديو اللحظة"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-camera" style="font-size: 10px"></i> تصوير
+                    احترافي</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">3200</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">استوديو اللحظة الذهبية</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 5.0 <span>(487)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الملز، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">كاميرات 4K</span
+                    ><span class="tag">تغطية كاملة</span
+                    ><span class="tag more">+3</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="تصوير وفتاح المناسبة">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Groom_in_a_White_Wedding.jpg/640px-Groom_in_a_White_Wedding.jpg"
+                    alt="فريق التصوير الاحترافي"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-video" style="font-size: 10px"></i> فيديو
+                    وصور</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">2600</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">رؤية للتصوير</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.8 <span>(322)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الشاطئ، جدة
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">مونتاج سريع</span
+                    ><span class="tag">طائرة درون</span
+                    ><span class="tag more">+2</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="تصوير وفتاح المناسبة">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/A_Wedding_Photographer_at_Work.jpg/640px-A_Wedding_Photographer_at_Work.jpg"
+                    alt="فريق التصوير الملكي"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-photo-film" style="font-size: 10px"></i>
+                    باقة شاملة</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">4500</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">ذكريات للتصوير الفني</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.9 <span>(261)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الورود، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">ألبوم فاخر</span
+                    ><span class="tag">فريق متكامل</span
+                    ><span class="tag more">+4</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ═══ تقديمات الضيافة ═══ -->
+              <article class="srv-card" data-cat="تقديمات الضيافة">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Tea_Ceremony.jpg/640px-Tea_Ceremony.jpg"
+                    alt="ضيافة الكرم"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-mug-hot" style="font-size: 10px"></i> تقديم
+                    متميز</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">1200</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">ضيافة الكرم السعودي</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.8 <span>(318)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي السليمانية،
+                    الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">قهوة وتمر</span
+                    ><span class="tag">عصائر طازجة</span
+                    ><span class="tag more">+3</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="تقديمات الضيافة">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Arabic_Meze.jpg/640px-Arabic_Meze.jpg"
+                    alt="خوان الضيافة"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-bowl-food" style="font-size: 10px"></i>
+                    مازة عربية</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">950</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">خوان الضيافة العربية</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.9 <span>(274)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الحمراء، جدة
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">أطباق متنوعة</span
+                    ><span class="tag">تقديم راقٍ</span
+                    ><span class="tag more">+2</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="تقديمات الضيافة">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Arabic_coffee_with_dates.jpg/640px-Arabic_coffee_with_dates.jpg"
+                    alt="تقديمات لؤلؤة الخليج"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-star" style="font-size: 10px"></i> تقديم
+                    VIP</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">1600</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">لؤلؤة الخليج للضيافة</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 5.0 <span>(199)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي النزهة، الدمام
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">طاقم منظم</span
+                    ><span class="tag">أدوات فضية</span
+                    ><span class="tag more">+3</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ═══ جمعيات حفظ النعمة ═══ -->
+              <article class="srv-card" data-cat="جمعيات حفظ النعمة">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Food_donation.jpg/640px-Food_donation.jpg"
+                    alt="جمعية حفظ النعمة الرياض"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i
+                      class="fa fa-hand-holding-heart"
+                      style="font-size: 10px"
+                    ></i>
+                    توزيع خيري</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">مجاني</span
+                    ><span class="price-cur">خدمة</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">جمعية حفظ النعمة - الرياض</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 5.0 <span>(504)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الملك عبدالله،
+                    الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">توزيع الفائض</span
+                    ><span class="tag">تنسيق سريع</span
+                    ><span class="tag more">+2</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="جمعيات حفظ النعمة">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Charitable_aid.jpg/640px-Charitable_aid.jpg"
+                    alt="جمعية حفظ النعمة جدة"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-recycle" style="font-size: 10px"></i> إعادة
+                    توزيع</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">مجاني</span
+                    ><span class="price-cur">خدمة</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">جمعية حفظ النعمة - جدة</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 5.0 <span>(389)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الرحمانية، جدة
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">استلام فوري</span
+                    ><span class="tag">شهادة تبرع</span
+                    ><span class="tag more">+1</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ═══ حراسات وتنظيم مسارات ═══ -->
+              <article class="srv-card" data-cat="حراسات وتنظيم مسارات">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Security_guard.jpg/640px-Security_guard.jpg"
+                    alt="شركة الأمن والحراسة"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-shield" style="font-size: 10px"></i> حراسة
+                    VIP</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">2200</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">درع الأمن للمناسبات</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.8 <span>(211)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الوزارات، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">حراس مدربون</span
+                    ><span class="tag">أجهزة اتصال</span
+                    ><span class="tag more">+2</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="حراسات وتنظيم مسارات">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Event_security.jpg/640px-Event_security.jpg"
+                    alt="تنظيم المسارات"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-route" style="font-size: 10px"></i> تنظيم
+                    مسارات</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">1800</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">فريق التنظيم والإدارة</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.7 <span>(175)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي العزيزية، جدة
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">إدارة حشود</span
+                    ><span class="tag">لافتات إرشادية</span
+                    ><span class="tag more">+3</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ═══ خدمات صناديق الحوالات ═══ -->
+              <article class="srv-card" data-cat="خدمات صناديق الحوالات">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Gift_box.jpg/640px-Gift_box.jpg"
+                    alt="صناديق الهدايا النقدية"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-box-open" style="font-size: 10px"></i>
+                    صندوق فاخر</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">350</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">صناديق الهدايا الذهبية</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.9 <span>(267)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الربوة، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">تصميم خاص</span
+                    ><span class="tag">قفل آمن</span
+                    ><span class="tag more">+2</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="خدمات صناديق الحوالات">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Gift_Ribbon.jpg/640px-Gift_Ribbon.jpg"
+                    alt="خدمة الحوالة الفاخرة"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-money-bill" style="font-size: 10px"></i>
+                    حوالة آمنة</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">280</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">خزائن المناسبات</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.8 <span>(198)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الفيصلية، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">صناديق مؤمنة</span
+                    ><span class="tag">توصيل للمنزل</span
+                    ><span class="tag more">+1</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ═══ خدمة صف السيارات (فاليه) ═══ -->
+              <article class="srv-card" data-cat="خدمة صف السيارات (فاليه)">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Valet_parking.jpg/640px-Valet_parking.jpg"
+                    alt="خدمة الفاليه الاحترافية"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-car" style="font-size: 10px"></i> فاليه
+                    VIP</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">1500</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">فاليه المناسبات الفاخرة</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.9 <span>(344)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الملقا، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">سائقون محترفون</span
+                    ><span class="tag">بادج موحد</span
+                    ><span class="tag more">+2</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="خدمة صف السيارات (فاليه)">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Parking_lot.jpg/640px-Parking_lot.jpg"
+                    alt="خدمة صف ذكية"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-parking" style="font-size: 10px"></i> مواقف
+                    منظمة</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">1100</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">نظام المواقف الذكي</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.7 <span>(221)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الأندلس، جدة
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">رقائق تتبع</span
+                    ><span class="tag">استلام سريع</span
+                    ><span class="tag more">+2</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="خدمة صف السيارات (فاليه)">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Luxury_Cars.jpg/640px-Luxury_Cars.jpg"
+                    alt="فاليه النخبة"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-star" style="font-size: 10px"></i> نخبة
+                    وفاخر</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">2000</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">فاليه النخبة الراقية</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 5.0 <span>(178)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي النرجس، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">سيارات فاخرة</span
+                    ><span class="tag">فريق متخصص</span
+                    ><span class="tag more">+3</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ═══ فنان و فرق غنائية ═══ -->
+              <article class="srv-card" data-cat="فنان و فرق غنائية">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/640px-PNG_transparency_demonstration_1.png"
+                    alt="فرقة الطرب الأصيل"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-music" style="font-size: 10px"></i> فرقة
+                    حية</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">5000</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">فرقة الطرب الأصيل</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.9 <span>(412)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الروضة، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">موسيقى عربية</span
+                    ><span class="tag">عود وقانون</span
+                    ><span class="tag more">+4</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="فنان و فرق غنائية">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Music_microphone.jpg/640px-Music_microphone.jpg"
+                    alt="فنان المناسبات"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-microphone" style="font-size: 10px"></i>
+                    فنان مميز</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">3500</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">نجوم الفن للمناسبات</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.8 <span>(285)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي السلامة، جدة
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">أغاني حجازية</span
+                    ><span class="tag">أداء مباشر</span
+                    ><span class="tag more">+2</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="فنان و فرق غنائية">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Drums.jpg/640px-Drums.jpg"
+                    alt="فرقة الإيقاع السعودي"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-drum" style="font-size: 10px"></i> إيقاع
+                    تراثي</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">2800</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">فرقة الإيقاع التراثي</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 5.0 <span>(198)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي النزهة، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">دفوف وطبول</span
+                    ><span class="tag">فرقة متكاملة</span
+                    ><span class="tag more">+3</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ═══ مجحى العرضات ═══ -->
+              <article class="srv-card" data-cat="مجحى العرضات">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Swords_dancers.jpg/640px-Swords_dancers.jpg"
+                    alt="مجحى العرضة النجدية"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-shield-halved" style="font-size: 10px"></i>
+                    عرضة نجدية</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">4500</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">مجحى العرضة النجدية</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 5.0 <span>(392)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الملك فيصل،
+                    الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">سيوف تراثية</span
+                    ><span class="tag">أزياء رسمية</span
+                    ><span class="tag more">+3</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="مجحى العرضات">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Saudi_traditional_dance.jpg/640px-Saudi_traditional_dance.jpg"
+                    alt="فرقة العرضة الحجازية"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-star" style="font-size: 10px"></i> عرضة
+                    حجازية</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">3800</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">فرقة العرضة الحجازية</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.9 <span>(271)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الصفا، جدة
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">دفوف وأشعار</span
+                    ><span class="tag">فريق 15 فرد</span
+                    ><span class="tag more">+2</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ═══ مراكز التجميل (الكوفيرات) ═══ -->
+              <article class="srv-card" data-cat="مراكز التجميل (الكوفيرات)">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Makeup_artist_at_work.jpg/640px-Makeup_artist_at_work.jpg"
+                    alt="صالون العروس الفاخر"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-spa" style="font-size: 10px"></i> ميك أب
+                    عروس</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">1800</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">كوفير لمسة الجمال</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 5.0 <span>(528)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الياسمين، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">ميك أب فاخر</span
+                    ><span class="tag">تسريحة العروس</span
+                    ><span class="tag more">+4</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="مراكز التجميل (الكوفيرات)">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Manicure_pedicure.jpg/640px-Manicure_pedicure.jpg"
+                    alt="صالون الأناقة"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-hand-sparkles" style="font-size: 10px"></i>
+                    عناية شاملة</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">950</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">صالون الأناقة النسائية</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.9 <span>(367)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الزهراء، جدة
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">باديكير ومانيكير</span
+                    ><span class="tag">عناية بالبشرة</span
+                    ><span class="tag more">+3</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="مراكز التجميل (الكوفيرات)">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Henna_art.jpg/640px-Henna_art.jpg"
+                    alt="كوفير الحناء والزينة"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-leaf" style="font-size: 10px"></i> حناء
+                    وزينة</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">650</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">بيت الحناء والزينة</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.8 <span>(289)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي العروبة، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">حناء هندية</span
+                    ><span class="tag">نقوش خليجية</span
+                    ><span class="tag more">+2</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ═══ مصممو جرافيكس ═══ -->
+              <article class="srv-card" data-cat="مصممو جرافيكس">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Graphic_design_studio.jpg/640px-Graphic_design_studio.jpg"
+                    alt="استوديو التصميم الإبداعي"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-palette" style="font-size: 10px"></i> تصميم
+                    احترافي</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">800</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">استوديو الإبداع الرقمي</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.9 <span>(344)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الملك فهد،
+                    الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">دعوات إلكترونية</span
+                    ><span class="tag">هوية بصرية</span
+                    ><span class="tag more">+3</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="مصممو جرافيكس">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Wedding_invitation_cards.jpg/640px-Wedding_invitation_cards.jpg"
+                    alt="بطاقات الدعوة الفاخرة"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-envelope-open" style="font-size: 10px"></i>
+                    بطاقات دعوة</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">550</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">تصاميم الدعوات الفاخرة</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.8 <span>(231)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الروضة، جدة
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">طباعة ذهبية</span
+                    ><span class="tag">تصميم مميز</span
+                    ><span class="tag more">+2</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="مصممو جرافيكس">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Presentation_screen.jpg/640px-Presentation_screen.jpg"
+                    alt="تصميم شاشات المناسبة"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-display" style="font-size: 10px"></i> شاشات
+                    رقمية</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">1200</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">موشن جرافيك المناسبات</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 5.0 <span>(187)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الورود، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">فيديو موشن</span
+                    ><span class="tag">شاشات LED</span
+                    ><span class="tag more">+4</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ═══ مقدمو الاحتفالات ═══ -->
+              <article class="srv-card" data-cat="مقدمو الاحتفالات">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Event_host_microphone.jpg/640px-Event_host_microphone.jpg"
+                    alt="مقدم الاحتفالات المحترف"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-microphone" style="font-size: 10px"></i>
+                    تقديم فاخر</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">2200</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">أبو المجد لتقديم الاحتفالات</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.9 <span>(418)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الملز، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">صوت مميز</span
+                    ><span class="tag">ثنائي لغوي</span
+                    ><span class="tag more">+2</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="مقدمو الاحتفالات">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Emcee_on_stage.jpg/640px-Emcee_on_stage.jpg"
+                    alt="مقدمة الحفلات النسائية"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-star" style="font-size: 10px"></i> تقديم
+                    نسائي</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">1800</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">نجمة المناسبات النسائية</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.8 <span>(297)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الواحة، جدة
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">تقديم عربي</span
+                    ><span class="tag">شخصية مرحة</span
+                    ><span class="tag more">+3</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ═══ منسق الاستقبال ═══ -->
+              <article class="srv-card" data-cat="منسق الاستقبال">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Hotel_concierge.jpg/640px-Hotel_concierge.jpg"
+                    alt="منسق الاستقبال الفاخر"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i
+                      class="fa fa-concierge-bell"
+                      style="font-size: 10px"
+                    ></i>
+                    استقبال راقٍ</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">1400</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">فريق الاستقبال الفاخر</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.9 <span>(312)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الياسمين، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">زي رسمي موحد</span
+                    ><span class="tag">لغتان</span
+                    ><span class="tag more">+2</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="منسق الاستقبال">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Guest_registration_desk.jpg/640px-Guest_registration_desk.jpg"
+                    alt="طاولة التسجيل والاستقبال"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i
+                      class="fa fa-clipboard-list"
+                      style="font-size: 10px"
+                    ></i>
+                    تسجيل ضيوف</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">1100</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">ترحيب بلس للاستقبال</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.8 <span>(244)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي العزيزية، جدة
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">قوائم إلكترونية</span
+                    ><span class="tag">طاولة أنيقة</span
+                    ><span class="tag more">+3</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ═══ منصة العروس (كوشة) ═══ -->
+              <article class="srv-card" data-cat="منصة العروس (كوشة)">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Wedding_stage_decorations.jpg/640px-Wedding_stage_decorations.jpg"
+                    alt="كوشة الأحلام"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-heart" style="font-size: 10px"></i> كوشة
+                    فاخرة</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">6500</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">كوشة الأحلام الفاخرة</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 5.0 <span>(478)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي العروبة، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">ورود طازجة</span
+                    ><span class="tag">إضاءة رومانسية</span
+                    ><span class="tag more">+5</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="منصة العروس (كوشة)">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/White_wedding_stage.jpg/640px-White_wedding_stage.jpg"
+                    alt="منصة الملكية البيضاء"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-star" style="font-size: 10px"></i> تصميم
+                    حصري</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">4800</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">منصة الملكية للعرسان</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.9 <span>(312)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الحمراء، جدة
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">ديكور أبيض</span
+                    ><span class="tag">ستائر شفافة</span
+                    ><span class="tag more">+3</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="منصة العروس (كوشة)">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Floral_wedding_arch.jpg/640px-Floral_wedding_arch.jpg"
+                    alt="قوس الورود الملكي"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-spa" style="font-size: 10px"></i> قوس
+                    ورود</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">3500</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">قوس الورود والأزاهير</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.8 <span>(267)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الملقا، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">زهور طبيعية</span
+                    ><span class="tag">تركيب سريع</span
+                    ><span class="tag more">+2</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ═══ وصيفة العروس ═══ -->
+              <article class="srv-card" data-cat="وصيفة العروس">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Bridesmaids_dresses.jpg/640px-Bridesmaids_dresses.jpg"
+                    alt="وصيفة العروس الفاخرة"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-user-tie" style="font-size: 10px"></i>
+                    وصيفة محترفة</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">1200</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">وصيفة العروس بالقلب</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.9 <span>(378)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي النرجس، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">متابعة دائمة</span
+                    ><span class="tag">زي متناسق</span
+                    ><span class="tag more">+2</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="وصيفة العروس">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Bridesmaid_bouquet.jpg/640px-Bridesmaid_bouquet.jpg"
+                    alt="فريق وصيفات العروس"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-users" style="font-size: 10px"></i> فريق
+                    متكامل</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">2000</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">فريق وصيفات الأحلام</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.8 <span>(243)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الزهراء، جدة
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">3 وصيفات</span
+                    ><span class="tag">باقات زهور</span
+                    ><span class="tag more">+3</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ═══ مأذون شرعي ═══ -->
+              <article class="srv-card" data-cat="مأذون شرعي">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Marriage_contract_signing.jpg/640px-Marriage_contract_signing.jpg"
+                    alt="مأذون شرعي معتمد"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-scroll" style="font-size: 10px"></i> عقد
+                    موثق</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">500</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">مأذون الشرع المعتمد</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 5.0 <span>(612)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الديرة، الرياض
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">توثيق رسمي</span
+                    ><span class="tag">حضور فوري</span
+                    ><span class="tag more">+1</span>
+                  </div>
+                  <div class="card-cta">
+                    <button class="btn-pri">
+                      <i class="fa fa-eye"></i> عرض الملف
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="srv-card" data-cat="مأذون شرعي">
+                <div class="card-banner">
+                  <img
+                    class="card-img"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Quran_and_wedding_rings.jpg/640px-Quran_and_wedding_rings.jpg"
+                    alt="مأذون الشرع المعتمد 2"
+                  />
+                  <div class="card-img-grade"></div>
+                  <span class="card-cat-badge"
+                    ><i class="fa fa-book-quran" style="font-size: 10px"></i>
+                    مأذون معتمد</span
+                  >
+                  <button class="fav-btn">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <div class="price-badge">
+                    <span class="price-num">450</span
+                    ><span class="price-cur">ريال</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-company">مأذون جدة الشرعي</h3>
+                    <div class="card-rating">
+                      <i class="fa-solid fa-star"></i> 4.9 <span>(391)</span>
+                    </div>
+                  </div>
+                  <div class="card-loc">
+                    <i class="fa-solid fa-location-dot"></i> حي الروضة، جدة
+                  </div>
+                  <div class="card-tags">
+                    <span class="tag">عقود رسمية</span
+                    ><span class="tag">خبرة 15 عام</span
+                    ><span class="tag more">+1</span>
                   </div>
                   <div class="card-cta">
                     <button class="btn-pri">
@@ -1614,6 +3533,9 @@
                 </div>
               </article>
             </div>
+
+           
+            <!-- /srv-grid -->
 
             <div class="empty-state" id="noResults">
               <i class="fa fa-box-open"></i>
@@ -1627,13 +3549,14 @@
       </div>
     </div>
 
-    <!-- ═══ FOOTER ═══ -->
     <footer>
       <div class="f-bot">
-        <span class="f-copy">
-          <span class="ar">© 2025 منصة أمر — جميع الحقوق محفوظة</span>
-          <span class="en">© 2025 AMR Platform — All Rights Reserved</span>
-        </span>
+        <span class="f-copy"
+          ><span class="ar">© 2025 منصة أمر — جميع الحقوق محفوظة</span
+          ><span class="en"
+            >© 2025 AMR Platform — All Rights Reserved</span
+          ></span
+        >
         <div class="f-legal">
           <a href="#"
             ><span class="ar">سياسة الخصوصية</span
@@ -1668,25 +3591,24 @@
     </footer>
 
     <script>
-      // ─── Header (brought over from html2): language toggle + mobile menu ───
       function toggleLang() {
-        const html = document.documentElement;
-        const isAr = html.getAttribute("data-lang") === "ar";
-        html.setAttribute("data-lang", isAr ? "en" : "ar");
-        html.setAttribute("dir", isAr ? "ltr" : "rtl");
-        html.setAttribute("lang", isAr ? "en" : "ar");
+        const h = document.documentElement,
+          isAr = h.getAttribute("data-lang") === "ar";
+        h.setAttribute("data-lang", isAr ? "en" : "ar");
+        h.setAttribute("dir", isAr ? "ltr" : "rtl");
+        h.setAttribute("lang", isAr ? "en" : "ar");
       }
       document.querySelector(".ham").onclick = () =>
         document.getElementById("nav").classList.toggle("mob-open");
 
       (function () {
-        // Filter logic — background never changes, only the visible cards do
         const cards = Array.from(
           document.querySelectorAll(".srv-card[data-cat]"),
         );
         const visCnt = document.getElementById("visCnt");
         const totalBadge = document.getElementById("totalBadge");
         const noRes = document.getElementById("noResults");
+        const total = cards.length;
 
         function filterBy(cat) {
           let n = 0;
@@ -1714,14 +3636,14 @@
           }),
         );
 
-        // Favorite (heart) toggle
+        // Favorite toggle
         document.querySelectorAll(".fav-btn").forEach((btn) => {
           btn.addEventListener("click", (e) => {
             e.stopPropagation();
             btn.classList.toggle("active");
-            const icon = btn.querySelector("i");
-            icon.classList.toggle("fa-regular");
-            icon.classList.toggle("fa-solid");
+            const i = btn.querySelector("i");
+            i.classList.toggle("fa-regular");
+            i.classList.toggle("fa-solid");
           });
         });
 
@@ -1748,7 +3670,9 @@
           "scroll",
           () => {
             nav.style.background =
-              window.scrollY > 40 ? "rgba(74,31,116,0.99)" : "rgba(74,31,116,0.97)";
+              window.scrollY > 40 ?
+                "rgba(74,31,116,0.99)"
+              : "rgba(74,31,116,0.97)";
           },
           { passive: true },
         );
