@@ -196,7 +196,7 @@
 
       /* Hero strip */
       .hero-strip {
-        height: 120px;
+        height: 146px;
         position: relative;
         z-index: 5;
       }
@@ -263,6 +263,104 @@
         color: #fff;
         border-color: var(--brand);
         box-shadow: 0 4px 18px var(--brand-glow);
+      }
+
+
+
+      /* FOOTER */
+      footer {
+        background: linear-gradient(180deg, #1a0440 0%, #100230 100%);
+        border-top: 1px solid rgba(212, 160, 23, 0.18);
+        flex-shrink: 0;
+      }
+      .f-bot {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 8px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .f-copy {
+        font-size: 11.5px;
+        color: rgba(255, 255, 255, 0.3);
+        font-family: "Cairo", sans-serif;
+      }
+      .f-legal {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .f-legal a {
+        color: rgba(255, 255, 255, 0.3);
+        text-decoration: none;
+        font-size: 11.5px;
+        font-family: "Cairo", sans-serif;
+        transition: color 0.2s;
+      }
+      .f-legal a:hover {
+        color: var(--gold);
+      }
+      .f-socs {
+        display: flex;
+        gap: 7px;
+      }
+      .f-sb {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.06);
+        color: rgba(255, 255, 255, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        transition: 0.25s;
+        flex-shrink: 0;
+      }
+      .f-sb:hover {
+        background: var(--gold);
+        color: var(--ink);
+        border-color: var(--gold);
+        transform: translateY(-2px);
+      }
+      .wa {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        width: 50px;
+        height: 50px;
+        background: #25d366;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 24px;
+        text-decoration: none;
+        z-index: 998;
+        box-shadow: 0 4px 18px rgba(37, 211, 102, 0.5);
+        animation: wap 2.5s infinite;
+      }
+      .wa:hover {
+        color: #fff;
+        transform: scale(1.1);
+        animation: none;
+      }
+      @keyframes wap {
+        0%,
+        100% {
+          box-shadow: 0 4px 18px rgba(37, 211, 102, 0.5);
+        }
+        50% {
+          box-shadow:
+            0 4px 40px rgba(37, 211, 102, 0.8),
+            0 0 0 12px rgba(37, 211, 102, 0.07);
+        }
       }
 
       /* LAYOUT */
@@ -768,16 +866,19 @@
           transition-duration: 0.001ms !important;
         }
       }
+
     </style>
   </head>
 
   <body>
     <!-- NAV -->
     <nav class="nav">
-      <a href="https://halls.amrtm.com.sa" class="nav-logo">
-        <div class="logo-gem">✦</div>
-        أمر تم
-      </a>
+      <a class="logo" href="#">
+          <div>
+            <div class="lt">أمر</div>
+            <div class="ls">AMR PLATFORM</div>
+          </div>
+        </a>
       <div class="nav-actions">
         <button class="nav-icon-btn"><i class="fa fa-bell"></i></button>
         <button class="nav-icon-btn">
@@ -1261,6 +1362,46 @@
         </div>
       </div>
     </div>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer>
+      <div class="f-bot">
+        <span class="f-copy">
+          <span class="ar">© 2025 منصة أمر — جميع الحقوق محفوظة</span>
+          <span class="en">© 2025 AMR Platform — All Rights Reserved</span>
+        </span>
+        <div class="f-legal">
+          <a href="#"
+            ><span class="ar">سياسة الخصوصية</span
+            ><span class="en">Privacy Policy</span></a
+          >
+          <a href="#"
+            ><span class="ar">الشروط</span><span class="en">Terms</span></a
+          >
+          <a href="#"
+            ><span class="ar">الإلغاء</span
+            ><span class="en">Cancellation</span></a
+          >
+        </div>
+        <div class="f-socs">
+          <a class="f-sb" href="#" aria-label="X"
+            ><i class="fab fa-x-twitter"></i
+          ></a>
+          <a class="f-sb" href="#" aria-label="Instagram"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a class="f-sb" href="#" aria-label="Snapchat"
+            ><i class="fab fa-snapchat"></i
+          ></a>
+          <a
+            class="f-sb"
+            href="https://wa.me/966500000000"
+            aria-label="WhatsApp"
+            ><i class="fab fa-whatsapp"></i
+          ></a>
+        </div>
+      </div>
+    </footer>
 
     <script>
       (function () {
