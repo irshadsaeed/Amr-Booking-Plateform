@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-lang="ar">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -40,6 +40,7 @@
       }
       html {
         scroll-behavior: smooth;
+        overscroll-behavior-y: none;
       }
       body {
         font-family: "Cairo", sans-serif;
@@ -48,6 +49,7 @@
         direction: rtl;
         position: relative;
         background: #0c0420;
+        overscroll-behavior-y: none;
       }
 
       /* Animated background — fixed for the whole site, never re-themed per category */
@@ -194,6 +196,219 @@
         transform: translateY(-1px);
       }
 
+      /* ═══ NAV (brought over from html2, kept fixed to match this page's layout) ═══ */
+      #nav {
+        position: fixed;
+        top: 0;
+        inset-inline: 0;
+        z-index: 900;
+        background: rgba(74, 31, 116, 0.97);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(212, 160, 23, 0.2);
+        transition: box-shadow 0.3s;
+        flex-shrink: 0;
+      }
+      .ni {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+        padding: 0 28px;
+        gap: 12px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        flex-shrink: 0;
+      }
+      .lt {
+        font-size: 24px;
+        font-weight: 900;
+        color: #fff;
+      }
+      .ls {
+        font-size: 9px;
+        color: var(--gold);
+        font-weight: 700;
+        letter-spacing: 2px;
+      }
+      .nlinks {
+        display: flex;
+        gap: 4px;
+        list-style: none;
+      }
+      .nlinks a {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 14px;
+        font-weight: 600;
+        padding: 7px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: 0.2s;
+        white-space: nowrap;
+      }
+      .nlinks a:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+      }
+      .nctas {
+        display: flex;
+        gap: 10px;
+        flex-shrink: 0;
+        align-items: center;
+      }
+      .btn-l {
+        border: 2px solid rgba(255, 255, 255, 0.6);
+        color: #fff;
+        background: transparent;
+        border-radius: 10px;
+        padding: 7px 22px;
+        font-weight: 700;
+        font-size: 13px;
+        font-family: "Cairo", sans-serif;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.2s;
+        white-space: nowrap;
+      }
+      .btn-l:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+      .btn-r {
+        background: var(--gold);
+        color: #1e1030;
+        border: none;
+        border-radius: 10px;
+        padding: 7px 22px;
+        font-weight: 900;
+        font-size: 13px;
+        font-family: "Cairo", sans-serif;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.2s;
+        white-space: nowrap;
+      }
+      .btn-r:hover {
+        background: #f0c040;
+      }
+      .lang-btn {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1.5px solid rgba(255, 255, 255, 0.35);
+        color: #fff;
+        border-radius: 8px;
+        padding: 5px 14px;
+        font-family: "Cairo", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+        flex-shrink: 0;
+        letter-spacing: 0.5px;
+      }
+      .lang-btn:hover {
+        background: var(--gold);
+        color: #1e1030;
+        border-color: var(--gold);
+      }
+      html[data-lang="ar"] .en {
+        display: none !important;
+      }
+      html[data-lang="en"] .ar {
+        display: none !important;
+      }
+      html[data-lang="en"] {
+        direction: ltr;
+      }
+      html[data-lang="ar"] {
+        direction: rtl;
+      }
+      .ham {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 6px;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .ham span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: #fff;
+        border-radius: 2px;
+        transition: 0.3s;
+      }
+      .mob-menu {
+        display: none;
+        flex-direction: column;
+        background: rgba(74, 31, 116, 0.99);
+        padding: 16px 20px 20px;
+        gap: 8px;
+        border-top: 1px solid rgba(212, 160, 23, 0.15);
+      }
+      .mob-menu a {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 14px;
+        font-weight: 600;
+        padding: 10px 14px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: 0.2s;
+      }
+      .mob-menu a:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .mob-menu .mob-ctas {
+        display: flex;
+        gap: 10px;
+        margin-top: 6px;
+      }
+      .mob-menu .mob-ctas .btn-l,
+      .mob-menu .mob-ctas .btn-r {
+        flex: 1;
+        text-align: center;
+      }
+      .mob-open .mob-menu {
+        display: flex;
+      }
+      @media (max-width: 1024px) {
+        .nlinks {
+          display: none;
+        }
+        .ham {
+          display: flex;
+        }
+      }
+      @media (max-width: 768px) {
+        .ni {
+          padding: 0 18px;
+        }
+        .nctas {
+          display: none;
+        }
+      }
+      @media (max-width: 480px) {
+        .ni {
+          height: 54px;
+          padding: 0 14px;
+        }
+        .lt {
+          font-size: 20px;
+        }
+      }
+      @media (max-width: 320px) {
+        .ni {
+          height: 50px;
+          padding: 0 12px;
+        }
+        .lt {
+          font-size: 16px;
+        }
+      }
+
       /* Hero strip */
       .hero-strip {
         height: 146px;
@@ -219,7 +434,6 @@
         border-radius: 40px 40px 0 0;
         position: relative;
         z-index: 20;
-        margin-top: 90px;
         padding: clamp(28px, 4vw, 56px) clamp(16px, 4vw, 48px) 100px;
         box-shadow:
           0 -14px 60px rgba(0, 0, 0, 0.3),
@@ -606,7 +820,7 @@
         }
       }
       .card-banner {
-        height: 170px;
+        height: 160px;
         position: relative;
         overflow: hidden;
         flex-shrink: 0;
@@ -871,22 +1085,72 @@
   </head>
 
   <body>
-    <!-- NAV -->
-    <nav class="nav">
-      <a class="logo" href="#">
+    <!-- NAV (brought over from html2) -->
+    <nav id="nav">
+      <div class="ni">
+        <a class="logo" href="#">
           <div>
             <div class="lt">أمر</div>
             <div class="ls">AMR PLATFORM</div>
           </div>
         </a>
-      <div class="nav-actions">
-        <button class="nav-icon-btn"><i class="fa fa-bell"></i></button>
-        <button class="nav-icon-btn">
-          <i class="fa fa-cart-shopping"></i>
+        <ul class="nlinks">
+          <li>
+            <a href="#"
+              ><span class="ar">الرئيسية</span><span class="en">Home</span></a
+            >
+          </li>
+          <li>
+            <a href="#"
+              ><span class="ar">الخدمات</span
+              ><span class="en">Services</span></a
+            >
+          </li>
+          <li>
+            <a href="#"
+              ><span class="ar">حجز القاعات</span
+              ><span class="en">Book a Hall</span></a
+            >
+          </li>
+        </ul>
+        <div class="nctas">
+          <a href="#" class="btn-l"
+            ><span class="ar">تسجيل الدخول</span
+            ><span class="en">Login</span></a
+          >
+          <a href="#" class="btn-r"
+            ><span class="ar">سجّل كشركة</span
+            ><span class="en">Register Company</span></a
+          >
+          <button class="lang-btn" onclick="toggleLang()">EN | عر</button>
+        </div>
+        <button class="ham" aria-label="Menu">
+          <span></span><span></span><span></span>
         </button>
-        <button class="nav-icon-btn"><i class="fa fa-user-circle"></i></button>
-        <button class="nav-cta">
-          <i class="fa fa-plus"></i><span>طلب جديد</span>
+      </div>
+      <div class="mob-menu">
+        <a href="#"
+          ><span class="ar">الرئيسية</span><span class="en">Home</span></a
+        >
+        <a href="#"
+          ><span class="ar">الخدمات</span><span class="en">Services</span></a
+        >
+        <a href="#"
+          ><span class="ar">حجز القاعات</span
+          ><span class="en">Book a Hall</span></a
+        >
+        <div class="mob-ctas">
+          <a href="#" class="btn-l"
+            ><span class="ar">تسجيل الدخول</span
+            ><span class="en">Login</span></a
+          >
+          <a href="#" class="btn-r"
+            ><span class="ar">سجّل كشركة</span
+            ><span class="en">Register</span></a
+          >
+        </div>
+        <button class="lang-btn" style="margin-top: 6px" onclick="toggleLang()">
+          EN | عر
         </button>
       </div>
     </nav>
@@ -1404,6 +1668,17 @@
     </footer>
 
     <script>
+      // ─── Header (brought over from html2): language toggle + mobile menu ───
+      function toggleLang() {
+        const html = document.documentElement;
+        const isAr = html.getAttribute("data-lang") === "ar";
+        html.setAttribute("data-lang", isAr ? "en" : "ar");
+        html.setAttribute("dir", isAr ? "ltr" : "rtl");
+        html.setAttribute("lang", isAr ? "en" : "ar");
+      }
+      document.querySelector(".ham").onclick = () =>
+        document.getElementById("nav").classList.toggle("mob-open");
+
       (function () {
         // Filter logic — background never changes, only the visible cards do
         const cards = Array.from(
@@ -1468,12 +1743,12 @@
           });
 
         // Nav scroll
-        const nav = document.querySelector(".nav");
+        const nav = document.querySelector("#nav");
         window.addEventListener(
           "scroll",
           () => {
             nav.style.background =
-              window.scrollY > 40 ? "rgba(8,2,26,0.93)" : "rgba(8,2,26,0.72)";
+              window.scrollY > 40 ? "rgba(74,31,116,0.99)" : "rgba(74,31,116,0.97)";
           },
           { passive: true },
         );
