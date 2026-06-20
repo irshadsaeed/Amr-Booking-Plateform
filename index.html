@@ -37,6 +37,7 @@
         --white: #fff;
         --bg-page: #f2ecfa;
         --nav-h: 68px;
+        --page-bg: url("images/services/cake.jpg");
       }
       html {
         scroll-behavior: smooth;
@@ -55,11 +56,16 @@
         content: "";
         position: fixed;
         inset: -3%;
-        background: url("images/services/cake.jpg") center center/cover
+        background: var(--page-bg) center center/cover
           no-repeat;
         filter: saturate(1.15) contrast(1.05) brightness(1.05);
         z-index: -2;
         animation: bgPan 22s ease-in-out infinite alternate;
+        opacity: 1;
+        transition: opacity 0.5s ease;
+      }
+      body.bg-fading::before {
+        opacity: 0;
       }
       @keyframes bgPan {
         0% {
@@ -1225,7 +1231,7 @@
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Arabic%20coffee%20being%20served%20during%20a%20wedding%20in%20Qatar.png"
+                    src="https://images.unsplash.com/photo-1621112904899-d14ce062bea8?w=600&auto=format&fit=crop&q=60" alt="Arabic Coffee"
                     alt="بيت الدلة للقهوة العربية"
                   />
                   <div class="card-img-grade"></div>
@@ -1268,7 +1274,7 @@
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Bowl%20of%20Dates.jpg"
+                    src="https://images.unsplash.com/photo-1663505305557-53be07c5b810?w=600&auto=format&fit=crop&q=60" alt="Dates Gift"
                     alt="تمور الفخامة للهدايا"
                   />
                   <div class="card-img-grade"></div>
@@ -1311,7 +1317,7 @@
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Arabian%20Coffee.jpg"
+                    src="https://images.unsplash.com/photo-1603298573248-3e98441a0d6d?w=600&auto=format&fit=crop&q=60" alt="Hospitality Service""
                     alt="ركن الضيافة الملكية"
                   />
                   <div class="card-img-grade"></div>
@@ -2088,11 +2094,9 @@ alt="ضيافة الكرم">
 
               <article class="srv-card" data-cat="تقديمات الضيافة">
                 <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Arabic_Meze.jpg/640px-Arabic_Meze.jpg"
-                    alt="خوان الضيافة"
-                  />
+                  <img class="card-img"
+src="https://images.unsplash.com/photo-1505935428862-770b6f24f629?w=600&auto=format&fit=crop&q=60"
+alt="خوان الضيافة العربية">
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
                     ><i class="fa fa-bowl-food" style="font-size: 10px"></i>
@@ -2131,11 +2135,9 @@ alt="ضيافة الكرم">
 
               <article class="srv-card" data-cat="تقديمات الضيافة">
                 <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Arabic_coffee_with_dates.jpg/640px-Arabic_coffee_with_dates.jpg"
-                    alt="تقديمات لؤلؤة الخليج"
-                  />
+                  <img class="card-img"
+src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&auto=format&fit=crop&q=60"
+alt="قهوة عربية وتمر">
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
                     ><i class="fa fa-star" style="font-size: 10px"></i> تقديم
@@ -2175,11 +2177,9 @@ alt="ضيافة الكرم">
               <!-- ═══ جمعيات حفظ النعمة ═══ -->
               <article class="srv-card" data-cat="جمعيات حفظ النعمة">
                 <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Food_donation.jpg/640px-Food_donation.jpg"
-                    alt="جمعية حفظ النعمة الرياض"
-                  />
+                  <img class="card-img"
+src="https://images.unsplash.com/photo-1663900108404-a05e8bf82cda?w=600&auto=format&fit=crop&q=60"
+alt="تبرعات الطعام">
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
                     ><i
@@ -2222,11 +2222,9 @@ alt="ضيافة الكرم">
 
               <article class="srv-card" data-cat="جمعيات حفظ النعمة">
                 <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Charitable_aid.jpg/640px-Charitable_aid.jpg"
-                    alt="جمعية حفظ النعمة جدة"
-                  />
+                  <img class="card-img"
+src="https://images.unsplash.com/photo-1658844244926-c2bb00fc0a89?w=600&auto=format&fit=crop&q=60" alt="Jeddah City"
+alt="توزيع المساعدات">
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
                     ><i class="fa fa-recycle" style="font-size: 10px"></i> إعادة
@@ -2266,11 +2264,8 @@ alt="ضيافة الكرم">
               <!-- ═══ حراسات وتنظيم مسارات ═══ -->
               <article class="srv-card" data-cat="حراسات وتنظيم مسارات">
                 <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Security_guard.jpg/640px-Security_guard.jpg"
-                    alt="شركة الأمن والحراسة"
-                  />
+                  <img class="card-img"
+src="https://images.unsplash.com/photo-1571283056653-e9802feac258?w=600&auto=format&fit=crop&q=60" alt="Security Guards">
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
                     ><i class="fa fa-shield" style="font-size: 10px"></i> حراسة
@@ -2309,11 +2304,8 @@ alt="ضيافة الكرم">
 
               <article class="srv-card" data-cat="حراسات وتنظيم مسارات">
                 <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Event_security.jpg/640px-Event_security.jpg"
-                    alt="تنظيم المسارات"
-                  />
+                  <img class="card-img"
+src="https://images.unsplash.com/photo-1569808488478-4cb8e0fadf7d?w=600&auto=format&fit=crop&q=60" alt="Event Management Team">
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
                     ><i class="fa fa-route" style="font-size: 10px"></i> تنظيم
@@ -2353,11 +2345,8 @@ alt="ضيافة الكرم">
               <!-- ═══ خدمات صناديق الحوالات ═══ -->
               <article class="srv-card" data-cat="خدمات صناديق الحوالات">
                 <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Gift_box.jpg/640px-Gift_box.jpg"
-                    alt="صناديق الهدايا النقدية"
-                  />
+                  <img class="card-img"
+src="https://images.unsplash.com/photo-1764385827707-081defd5a4db?w=600&auto=format&fit=crop&q=60" alt="Gold Gift">
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
                     ><i class="fa fa-box-open" style="font-size: 10px"></i>
@@ -2396,11 +2385,8 @@ alt="ضيافة الكرم">
 
               <article class="srv-card" data-cat="خدمات صناديق الحوالات">
                 <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Gift_Ribbon.jpg/640px-Gift_Ribbon.jpg"
-                    alt="خدمة الحوالة الفاخرة"
-                  />
+                  <img class="card-img"
+src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=600&auto=format&fit=crop&q=60" alt="Event">
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
                     ><i class="fa fa-money-bill" style="font-size: 10px"></i>
@@ -2440,11 +2426,8 @@ alt="ضيافة الكرم">
               <!-- ═══ خدمة صف السيارات (فاليه) ═══ -->
               <article class="srv-card" data-cat="خدمة صف السيارات (فاليه)">
                 <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Valet_parking.jpg/640px-Valet_parking.jpg"
-                    alt="خدمة الفاليه الاحترافية"
-                  />
+                  <img class="card-img"
+src="https://images.unsplash.com/photo-1579254216547-a90bea451479?w=600&auto=format&fit=crop&q=60" alt="Luxury Event">
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
                     ><i class="fa fa-car" style="font-size: 10px"></i> فاليه
@@ -2483,11 +2466,9 @@ alt="ضيافة الكرم">
 
               <article class="srv-card" data-cat="خدمة صف السيارات (فاليه)">
                 <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Parking_lot.jpg/640px-Parking_lot.jpg"
-                    alt="خدمة صف ذكية"
-                  />
+                  <img class="card-img"
+src="https://images.unsplash.com/photo-1651346863911-d2d8050eea02?w=600&auto=format&fit=crop&q=60"
+alt="Parking attendant cars">
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
                     ><i class="fa fa-parking" style="font-size: 10px"></i> مواقف
@@ -2528,7 +2509,7 @@ alt="ضيافة الكرم">
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Luxury_Cars.jpg/640px-Luxury_Cars.jpg"
+                    src="https://images.unsplash.com/photo-1624804269473-828dcc30a210?w=600&auto=format&fit=crop&q=60"
                     alt="فاليه النخبة"
                   />
                   <div class="card-img-grade"></div>
@@ -2570,11 +2551,9 @@ alt="ضيافة الكرم">
               <!-- ═══ فنان و فرق غنائية ═══ -->
               <article class="srv-card" data-cat="فنان و فرق غنائية">
                 <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/640px-PNG_transparency_demonstration_1.png"
-                    alt="فرقة الطرب الأصيل"
-                  />
+                  <img class="card-img"
+src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=600&auto=format&fit=crop&q=60"
+alt="Live band performance">
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
                     ><i class="fa fa-music" style="font-size: 10px"></i> فرقة
@@ -2613,11 +2592,9 @@ alt="ضيافة الكرم">
 
               <article class="srv-card" data-cat="فنان و فرق غنائية">
                 <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Music_microphone.jpg/640px-Music_microphone.jpg"
-                    alt="فنان المناسبات"
-                  />
+                  <img class="card-img"
+src="https://images.unsplash.com/photo-1501612780327-45045538702b?w=600&auto=format&fit=crop&q=60"
+alt="Singer microphone stage">
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
                     ><i class="fa fa-microphone" style="font-size: 10px"></i>
@@ -2658,7 +2635,7 @@ alt="ضيافة الكرم">
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Drums.jpg/640px-Drums.jpg"
+                    src="https://images.unsplash.com/photo-1676911619652-cfdf32672954?w=600&auto=format&fit=crop&q=60"
                     alt="فرقة الإيقاع السعودي"
                   />
                   <div class="card-img-grade"></div>
@@ -2700,11 +2677,9 @@ alt="ضيافة الكرم">
               <!-- ═══ مجحى العرضات ═══ -->
               <article class="srv-card" data-cat="مجحى العرضات">
                 <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Swords_dancers.jpg/640px-Swords_dancers.jpg"
-                    alt="مجحى العرضة النجدية"
-                  />
+                  <img class="card-img"
+src="https://images.unsplash.com/photo-1526318472351-c75fcf070305?w=600&auto=format&fit=crop&q=60"
+alt="Traditional sword dance">
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
                     ><i class="fa fa-shield-halved" style="font-size: 10px"></i>
@@ -2788,11 +2763,9 @@ alt="ضيافة الكرم">
               <!-- ═══ مراكز التجميل (الكوفيرات) ═══ -->
               <article class="srv-card" data-cat="مراكز التجميل (الكوفيرات)">
                 <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Makeup_artist_at_work.jpg/640px-Makeup_artist_at_work.jpg"
-                    alt="صالون العروس الفاخر"
-                  />
+                  <img class="card-img"
+src="https://images.unsplash.com/photo-1523438097201-512ae7d59c8a?w=600&auto=format&fit=crop&q=60"
+alt="Wedding stage decoration">
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
                     ><i class="fa fa-spa" style="font-size: 10px"></i> ميك أب
@@ -2831,11 +2804,9 @@ alt="ضيافة الكرم">
 
               <article class="srv-card" data-cat="مراكز التجميل (الكوفيرات)">
                 <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Manicure_pedicure.jpg/640px-Manicure_pedicure.jpg"
-                    alt="صالون الأناقة"
-                  />
+                  <img class="card-img"
+src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&auto=format&fit=crop&q=60"
+alt="Wedding floral arch">
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
                     ><i class="fa fa-hand-sparkles" style="font-size: 10px"></i>
@@ -2918,11 +2889,9 @@ alt="ضيافة الكرم">
               <!-- ═══ مصممو جرافيكس ═══ -->
               <article class="srv-card" data-cat="مصممو جرافيكس">
                 <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Graphic_design_studio.jpg/640px-Graphic_design_studio.jpg"
-                    alt="استوديو التصميم الإبداعي"
-                  />
+                  <img class="card-img"
+src="https://images.unsplash.com/photo-1526498460520-4c246339dccb?w=600&auto=format&fit=crop&q=60"
+alt="Graphic design studio">
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
                     ><i class="fa fa-palette" style="font-size: 10px"></i> تصميم
@@ -3049,11 +3018,9 @@ alt="ضيافة الكرم">
               <!-- ═══ مقدمو الاحتفالات ═══ -->
               <article class="srv-card" data-cat="مقدمو الاحتفالات">
                 <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Event_host_microphone.jpg/640px-Event_host_microphone.jpg"
-                    alt="مقدم الاحتفالات المحترف"
-                  />
+                  <img class="card-img"
+src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&auto=format&fit=crop&q=60"
+alt="Event host microphone">
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
                     ><i class="fa fa-microphone" style="font-size: 10px"></i>
@@ -3136,11 +3103,9 @@ alt="ضيافة الكرم">
               <!-- ═══ منسق الاستقبال ═══ -->
               <article class="srv-card" data-cat="منسق الاستقبال">
                 <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Hotel_concierge.jpg/640px-Hotel_concierge.jpg"
-                    alt="منسق الاستقبال الفاخر"
-                  />
+                 <img class="card-img"
+src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&auto=format&fit=crop&q=60"
+alt="Hotel reception concierge">
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
                     ><i
@@ -3184,7 +3149,7 @@ alt="ضيافة الكرم">
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Guest_registration_desk.jpg/640px-Guest_registration_desk.jpg"
+                    src="https://images.unsplash.com/photo-1658282514357-9a14365a33a2?w=600&auto=format&fit=crop&q=60"
                     alt="طاولة التسجيل والاستقبال"
                   />
                   <div class="card-img-grade"></div>
@@ -3229,11 +3194,9 @@ alt="ضيافة الكرم">
               <!-- ═══ منصة العروس (كوشة) ═══ -->
               <article class="srv-card" data-cat="منصة العروس (كوشة)">
                 <div class="card-banner">
-                  <img
-                    class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Wedding_stage_decorations.jpg/640px-Wedding_stage_decorations.jpg"
-                    alt="كوشة الأحلام"
-                  />
+                  <img class="card-img"
+src="https://images.unsplash.com/photo-1529516222410-a269d812f320?w=600&auto=format&fit=crop&q=60"
+alt="Wedding stage luxury decor">
                   <div class="card-img-grade"></div>
                   <span class="card-cat-badge"
                     ><i class="fa fa-heart" style="font-size: 10px"></i> كوشة
@@ -3274,7 +3237,7 @@ alt="ضيافة الكرم">
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/White_wedding_stage.jpg/640px-White_wedding_stage.jpg"
+                    src="https://images.unsplash.com/photo-1560128411-79892dd93bf8?w=600&auto=format&fit=crop&q=60"
                     alt="منصة الملكية البيضاء"
                   />
                   <div class="card-img-grade"></div>
@@ -3317,7 +3280,7 @@ alt="ضيافة الكرم">
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Floral_wedding_arch.jpg/640px-Floral_wedding_arch.jpg"
+                    src="https://images.unsplash.com/photo-1742127648125-238eed2c07a9?w=600&auto=format&fit=crop&q=60"
                     alt="قوس الورود الملكي"
                   />
                   <div class="card-img-grade"></div>
@@ -3361,7 +3324,7 @@ alt="ضيافة الكرم">
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Bridesmaids_dresses.jpg/640px-Bridesmaids_dresses.jpg"
+                    src="https://images.unsplash.com/photo-1523522182800-c6efde7c67bd?w=600&auto=format&fit=crop&q=60" alt="Bridesmaid"
                     alt="وصيفة العروس الفاخرة"
                   />
                   <div class="card-img-grade"></div>
@@ -3404,7 +3367,7 @@ alt="ضيافة الكرم">
                 <div class="card-banner">
                   <img
                     class="card-img"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Bridesmaid_bouquet.jpg/640px-Bridesmaid_bouquet.jpg"
+                    src="https://images.unsplash.com/photo-1647404188414-3a25874a254d?w=600&auto=format&fit=crop&q=60" alt="Bridesmaid"
                     alt="فريق وصيفات العروس"
                   />
                   <div class="card-img-grade"></div>
@@ -3598,6 +3561,49 @@ alt="ضيافة الكرم">
       document.querySelector(".ham").onclick = () =>
         document.getElementById("nav").classList.toggle("mob-open");
 
+      // ═══ Category background-image map ═══
+      // Replace these filenames with your real images inside /images/services/
+      // Every key MUST match the category's data-cat value exactly (the "" key is the default / "all" tab).
+      // ✅ = matches a real file you already have in images/services/
+      // 🟡 = no matching image yet -> falls back to cake.jpg (replace anytime)
+      const CAT_BG_MAP = {
+        "": "cake.jpg", // ✅
+        "التمور والقهوة": "coffee-date-bg.png", // ✅
+        "الحلويات والشكولاتة": "cake.jpg", // 🟡
+        "الذهب والمجوهرات": "jewelry-bg.png", // ✅
+        "بروتوكولات زفة العرسان": "cake.jpg", // 🟡
+        "بوفيه مفتوحة": "pride-kitchen.jpg", // ✅
+        "تصوير وفتاح المناسبة": "photography-bg.png", // ✅ (was .jpg, fixed)
+        "تقديمات الضيافة": "elite-hospitality.jpg", // ✅
+        "جمعيات حفظ النعمة": "cake.jpg", // 🟡
+        "حراسات وتنظيم مسارات": "cake.jpg", // 🟡
+        "خدمات صناديق الحوالات": "cake.jpg", // 🟡
+        "خدمة صف السيارات (فاليه)": "cake.jpg", // 🟡
+        "فنان و فرق غنائية": "song-band.jpg", // ✅
+        "مجحى العرضات": "cake.jpg", // 🟡
+        "مراكز التجميل (الكوفيرات)": "cake.jpg", // 🟡
+        "مصممو جرافيكس": "cake.jpg", // 🟡
+        "مقدمو الاحتفالات": "cake.jpg", // 🟡
+        "منسق الاستقبال": "meeting-hal.png", // ✅
+        "منصة العروس (كوشة)": "dream-decor.jpg", // ✅
+        "وصيفة العروس": "flowers.jpg", // ✅
+        "مأذون شرعي": "cake.jpg", // 🟡
+      };
+      const BG_BASE_PATH = "images/services/";
+
+      function setPageBg(cat) {
+        const fileName = CAT_BG_MAP[cat] || CAT_BG_MAP[""];
+        const root = document.documentElement;
+        document.body.classList.add("bg-fading");
+        setTimeout(() => {
+          root.style.setProperty(
+            "--page-bg",
+            'url("' + BG_BASE_PATH + fileName + '")',
+          );
+          document.body.classList.remove("bg-fading");
+        }, 280);
+      }
+
       (function () {
         const cards = Array.from(
           document.querySelectorAll(".srv-card[data-cat]"),
@@ -3630,6 +3636,7 @@ alt="ضيافة الكرم">
             const c = btn.dataset.cat;
             setActive(c);
             filterBy(c);
+            setPageBg(c);
           }),
         );
 
