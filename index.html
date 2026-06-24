@@ -1,957 +1,2208 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl" id="html-root">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>نخيل إستيت — منصة العقارات الأولى في المملكة</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet"/>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
-  <style>
-    :root {
-      --teal:      #0D9488;
-      --teal-dark: #065F46;
-      --teal-deep: #064E3B;
-      --mint:      #34D399;
-      --mint-lt:   #CCFBF1;
-      --mint-pale: #F0FDFA;
-      --white:     #FFFFFF;
-      --gray:      #64748B;
-      --navy:      #0F3D35;
-      --success:   #22C55E;
-      --warning:   #F59E0B;
-      --error:     #EF4444;
-      --grad:      linear-gradient(135deg,#0D9488 0%,#065F46 100%);
-    }
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{font-family:'Tajawal',sans-serif;background:var(--white);color:var(--navy);overflow-x:hidden}
-    ::-webkit-scrollbar{width:5px}
-    ::-webkit-scrollbar-track{background:var(--teal-dark)}
-    ::-webkit-scrollbar-thumb{background:var(--mint);border-radius:3px}
+<!doctype html>
+<html lang="ar" dir="rtl" id="HR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>نخيل إستيت — منصة العقارات الأولى في المملكة</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <style>
+      /* ════════════════════════════════════════
+   TOKENS
+════════════════════════════════════════ */
+      :root {
+        --teal: #0d9488;
+        --teal-d: #065f46;
+        --teal-dp: #064e3b;
+        --mint: #34d399;
+        --mint-l: #ccfbf1;
+        --mint-p: #f0fdfa;
+        --white: #fff;
+        --navy: #0f3d35;
+        --gray: #64748b;
+        --success: #22c55e;
+        --warn: #f59e0b;
+        --err: #ef4444;
+        --grad: linear-gradient(135deg, #0d9488, #065f46);
+        --shadow: 0 24px 80px rgba(6, 78, 59, 0.18);
+        --nb-h: 68px;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        overflow-x: hidden;
+        background: var(--white);
+        color: var(--navy);
+      }
+      [lang="ar"],
+      [lang="ar"] * {
+        font-family: "Tajawal", sans-serif;
+      }
+      [lang="en"],
+      [lang="en"] * {
+        font-family: "Inter", sans-serif;
+      }
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--teal-d);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--mint);
+        border-radius: 3px;
+      }
 
-    /* ══ LOADER ══ */
-    #loader{
-      position:fixed;inset:0;z-index:99999;
-      background:var(--teal-dark);
-      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
-      transition:opacity .7s,visibility .7s;
-    }
-    #loader.hidden{opacity:0;visibility:hidden}
-    .ld-logo{font-size:2.5rem;font-weight:900;color:#fff;letter-spacing:-1px}
-    .ld-logo span{color:var(--mint)}
-    .ld-sub{color:rgba(255,255,255,.45);font-size:.82rem;letter-spacing:3px}
-    .ld-bar{width:180px;height:3px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
-    .ld-fill{height:100%;background:linear-gradient(90deg,var(--mint),var(--teal));border-radius:2px;animation:ldprog 1.3s ease-out forwards}
-    @keyframes ldprog{from{width:0}to{width:100%}}
+      /* ════════════════════════════════════════
+   LOADER
+════════════════════════════════════════ */
+      #loader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: var(--teal-dp);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        transition:
+          opacity 0.7s,
+          visibility 0.7s;
+      }
+      #loader.off {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .ld-brand {
+        font-size: 2.4rem;
+        font-weight: 900;
+        color: #fff;
+        letter-spacing: -1px;
+      }
+      .ld-brand span {
+        color: var(--mint);
+      }
+      .ld-txt {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.78rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      }
+      .ld-bar {
+        width: 180px;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 2px;
+        overflow: hidden;
+        margin-top: 4px;
+      }
+      .ld-fill {
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, var(--mint), var(--teal));
+        border-radius: 2px;
+        animation: ldp 1.4s ease-out forwards;
+      }
+      @keyframes ldp {
+        to {
+          width: 100%;
+        }
+      }
 
-    /* ══ NAVBAR ══ */
-    #navbar{
-      position:fixed;top:0;left:0;right:0;z-index:1000;
-      height:68px;
-      background:var(--teal);
-      border-bottom:1px solid rgba(255,255,255,.1);
-      transition:all .4s ease;
-    }
-    #navbar.scrolled{
-      background:rgba(6,79,59,.96);
-      backdrop-filter:blur(24px);
-      -webkit-backdrop-filter:blur(24px);
-      box-shadow:0 4px 32px rgba(6,78,59,.35);
-    }
-    .nb-inner{
-      height:68px;display:flex;align-items:center;
-      justify-content:space-between;gap:12px;
-    }
-    /* Logo */
-    .nb-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
-    .nb-logo-icon{
-      width:44px;height:44px;border-radius:13px;
-      background:rgba(255,255,255,.15);
-      border:1.5px solid rgba(255,255,255,.22);
-      display:flex;align-items:center;justify-content:center;
-      font-size:20px;color:#fff;transition:all .35s;
-    }
-    .nb-logo:hover .nb-logo-icon{background:rgba(255,255,255,.26);transform:rotate(-8deg) scale(1.06)}
-    .nb-logo-txt{font-size:1.22rem;font-weight:900;color:#fff}
-    .nb-logo-txt span{color:var(--mint)}
-    /* Links */
-    .nb-links{display:flex;align-items:center;gap:2px}
-    .nb-link{
-      color:rgba(255,255,255,.85);font-size:.9rem;font-weight:500;
-      padding:8px 13px;border-radius:9px;text-decoration:none;
-      transition:all .3s;position:relative;white-space:nowrap;
-    }
-    .nb-link::after{
-      content:'';position:absolute;bottom:5px;right:13px;left:13px;
-      height:2px;background:var(--mint);border-radius:2px;
-      transform:scaleX(0);transform-origin:center;transition:transform .3s;
-    }
-    .nb-link:hover{color:#fff;background:rgba(255,255,255,.1)}
-    .nb-link:hover::after,.nb-link.active::after{transform:scaleX(1)}
-    .nb-link.active{color:#fff}
-    /* Search pill */
-    .nb-search{
-      display:flex;align-items:center;gap:8px;
-      background:rgba(255,255,255,.12);
-      border:1.5px solid rgba(255,255,255,.2);
-      border-radius:100px;padding:7px 16px;
-      transition:all .3s;
-    }
-    .nb-search:focus-within{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.4)}
-    .nb-search input{
-      background:transparent;border:none;outline:none;
-      color:#fff;font-family:'Tajawal',sans-serif;font-size:.88rem;width:160px;
-    }
-    .nb-search input::placeholder{color:rgba(255,255,255,.5)}
-    .nb-search i{color:rgba(255,255,255,.65);font-size:13px}
-    /* Buttons */
-    .nb-actions{display:flex;align-items:center;gap:8px}
-    .btn-nb-lang{
-      display:flex;align-items:center;gap:6px;
-      background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.22);
-      border-radius:9px;padding:7px 14px;color:#fff;
-      font-family:'Tajawal',sans-serif;font-size:.86rem;font-weight:600;
-      cursor:pointer;transition:all .3s;
-    }
-    .btn-nb-lang:hover{background:rgba(255,255,255,.2)}
-    .btn-nb-login{
-      background:transparent;border:1.5px solid rgba(255,255,255,.3);
-      border-radius:9px;padding:8px 18px;color:#fff;
-      font-family:'Tajawal',sans-serif;font-size:.88rem;font-weight:600;
-      cursor:pointer;transition:all .3s;
-    }
-    .btn-nb-login:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55)}
-    .btn-nb-reg{
-      background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.32);
-      border-radius:9px;padding:8px 18px;color:#fff;
-      font-family:'Tajawal',sans-serif;font-size:.88rem;font-weight:700;
-      cursor:pointer;transition:all .3s;
-      box-shadow:0 3px 12px rgba(0,0,0,.1);
-    }
-    .btn-nb-reg:hover{background:rgba(255,255,255,.26);transform:translateY(-2px)}
-    .btn-nb-req{
-      background:var(--mint);border:none;
-      border-radius:9px;padding:8px 18px;
-      color:var(--teal-dark);
-      font-family:'Tajawal',sans-serif;font-size:.88rem;font-weight:800;
-      cursor:pointer;transition:all .3s;
-      box-shadow:0 4px 16px rgba(52,211,153,.35);
-    }
-    .btn-nb-req:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(52,211,153,.5)}
-    .btn-mobile-toggle{
-      background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.24);
-      border-radius:9px;padding:8px 12px;color:#fff;cursor:pointer;
-      font-size:16px;transition:all .3s;
-    }
-    .btn-mobile-toggle:hover{background:rgba(255,255,255,.22)}
-    #mobileMenu{
-      display:none;
-      background:var(--teal-dark);
-      border-top:1px solid rgba(255,255,255,.1);
-    }
-    #mobileMenu .nb-link{display:block;padding:13px 20px;border-radius:0}
-    #mobileMenu .nb-link:hover{background:rgba(255,255,255,.08);padding-right:28px}
-    .mob-btns{display:flex;gap:8px;padding:12px 16px 14px}
+      /* ════════════════════════════════════════
+   NAVBAR  — fully responsive
+════════════════════════════════════════ */
+      #navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        height: var(--nb-h);
+        background: var(--teal);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transition:
+          background 0.4s,
+          box-shadow 0.4s,
+          backdrop-filter 0.4s;
+      }
+      #navbar.scrolled {
+        background: rgba(6, 79, 59, 0.95);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        box-shadow: 0 4px 32px rgba(6, 78, 59, 0.35);
+      }
+      .nb-wrap {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+        height: var(--nb-h);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
 
-    /* ══ HERO ══ */
-    #hero{
-      min-height:96vh;position:relative;
-      display:flex;align-items:center;
-      background:var(--teal-deep);overflow:hidden;
-      padding-top:68px;
-      padding-bottom:120px;
-    }
-    .h-bg{
-      position:absolute;inset:0;
-      background-image:url('https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1800&q=85');
-      background-size:cover;background-position:center;
-      opacity:.2;
-    }
-    .h-overlay{
-      position:absolute;inset:0;
-      background:linear-gradient(135deg,
-        rgba(6,78,59,.97) 0%,
-        rgba(6,95,70,.82) 45%,
-        rgba(13,148,136,.45) 100%);
-    }
-    .h-dots{
-      position:absolute;inset:0;
-      background-image:radial-gradient(rgba(52,211,153,.07) 1px,transparent 1px);
-      background-size:30px 30px;
-    }
-    .h-lines{
-      position:absolute;inset:0;
-      background-image:
-        linear-gradient(rgba(52,211,153,.04) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(52,211,153,.04) 1px,transparent 1px);
-      background-size:60px 60px;
-    }
-    .h-orb1{
-      position:absolute;width:560px;height:560px;border-radius:50%;
-      background:radial-gradient(circle,rgba(13,148,136,.22) 0%,transparent 70%);
-      top:-100px;left:-80px;
-      animation:orb 8s ease-in-out infinite;
-    }
-    .h-orb2{
-      position:absolute;width:380px;height:380px;border-radius:50%;
-      background:radial-gradient(circle,rgba(52,211,153,.15) 0%,transparent 70%);
-      bottom:-80px;right:8%;
-      animation:orb 10s ease-in-out infinite reverse;
-    }
-    @keyframes orb{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.2);opacity:1}}
-    .h-content{position:relative;z-index:2}
-    /* Badge */
-    .h-badge{
-      display:inline-flex;align-items:center;gap:9px;
-      background:rgba(52,211,153,.1);
-      border:1px solid rgba(52,211,153,.28);
-      border-radius:100px;padding:9px 22px;
-      color:var(--mint);font-size:.83rem;font-weight:700;
-      letter-spacing:.5px;margin-bottom:26px;
-      backdrop-filter:blur(10px);
-    }
-    .h-badge-dot{
-      width:8px;height:8px;border-radius:50%;
-      background:var(--success);box-shadow:0 0 8px var(--success);
-      animation:blink 2s infinite;flex-shrink:0;
-    }
-    @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
-    /* Title */
-    .h-title{
-      font-size:clamp(2.3rem,4.8vw,4rem);
-      font-weight:900;color:#fff;
-      line-height:1.15;letter-spacing:-1px;
-      margin-bottom:22px;
-    }
-    .h-title .hl{
-      background:linear-gradient(135deg,var(--mint) 0%,#6EE7B7 100%);
-      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-    }
-    .h-sub{
-      font-size:1.08rem;color:rgba(255,255,255,.72);
-      line-height:1.8;max-width:540px;margin-bottom:36px;
-      font-weight:400;
-    }
-    /* CTA Buttons */
-    .h-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:52px}
-    .btn-hp{
-      display:inline-flex;align-items:center;gap:10px;
-      background:var(--mint);color:var(--teal-dark);
-      border:none;border-radius:14px;
-      padding:16px 34px;font-weight:800;font-size:1rem;
-      font-family:'Tajawal',sans-serif;
-      text-decoration:none;transition:all .3s;
-      box-shadow:0 8px 28px rgba(52,211,153,.4);
-      cursor:pointer;
-    }
-    .btn-hp:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(52,211,153,.58);color:var(--teal-dark)}
-    .btn-hs{
-      display:inline-flex;align-items:center;gap:10px;
-      background:rgba(255,255,255,.1);color:#fff;
-      border:1.5px solid rgba(255,255,255,.3);
-      border-radius:14px;padding:16px 34px;
-      font-weight:600;font-size:1rem;
-      font-family:'Tajawal',sans-serif;
-      text-decoration:none;transition:all .3s;
-      backdrop-filter:blur(8px);cursor:pointer;
-    }
-    .btn-hs:hover{background:rgba(255,255,255,.18);transform:translateY(-3px);color:#fff}
-    /* Stats */
-    .h-stats{display:flex;flex-wrap:wrap;gap:0}
-    .h-stat{padding:0 0 0 28px;border-left:1px solid rgba(255,255,255,.15);margin-left:28px}
-    .h-stat:first-child{border:none;margin:0;padding:0}
-    .h-stat-num{font-size:2rem;font-weight:900;color:#fff;line-height:1}
-    .h-stat-lbl{font-size:.78rem;color:rgba(255,255,255,.55);margin-top:3px;font-weight:500}
-    /* Visual card */
-    .h-visual{position:relative;z-index:2}
-    .hv-card{
-      background:rgba(255,255,255,.08);
-      backdrop-filter:blur(20px);
-      border:1px solid rgba(255,255,255,.14);
-      border-radius:24px;overflow:hidden;
-      box-shadow:0 32px 80px rgba(0,0,0,.35);
-      transition:transform .4s;
-    }
-    .hv-card:hover{transform:translateY(-6px)}
-    .hv-img{width:100%;height:230px;object-fit:cover}
-    .hv-body{padding:22px}
-    .hv-price{font-size:1.55rem;font-weight:900;color:#fff}
-    .hv-price small{font-size:.82rem;font-weight:500;color:var(--mint)}
-    .hv-name{color:rgba(255,255,255,.7);font-size:.9rem;margin-top:5px}
-    .hv-meta{display:flex;gap:18px;margin-top:14px}
-    .hv-mi{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.55);font-size:.83rem}
-    .hv-mi i{color:var(--mint);font-size:13px}
-    .hv-badge{
-      position:absolute;top:-14px;left:20px;
-      background:var(--success);color:#fff;
-      border-radius:100px;padding:5px 16px;
-      font-size:.78rem;font-weight:800;
-      box-shadow:0 4px 16px rgba(34,197,94,.4);
-    }
-    .hv-loc{
-      margin-top:14px;
-      background:rgba(255,255,255,.08);
-      backdrop-filter:blur(16px);
-      border:1px solid rgba(255,255,255,.12);
-      border-radius:16px;padding:14px 18px;
-      display:flex;align-items:center;gap:12px;
-    }
-    .hv-loc-icon{
-      width:40px;height:40px;border-radius:12px;
-      background:var(--mint);color:var(--teal-dark);
-      display:flex;align-items:center;justify-content:center;
-      font-size:16px;flex-shrink:0;
-    }
-    .hv-loc-txt{color:rgba(255,255,255,.8);font-size:.88rem}
-    .hv-loc-txt strong{color:#fff;font-weight:700;display:block}
-    /* Quick action cards */
-    .h-quick-row{display:flex;gap:12px;margin-top:14px}
-    .h-qcard{
-      flex:1;
-      background:rgba(255,255,255,.08);
-      backdrop-filter:blur(14px);
-      border:1px solid rgba(255,255,255,.12);
-      border-radius:14px;padding:14px 16px;
-      display:flex;align-items:center;gap:10px;
-      text-decoration:none;transition:all .3s;cursor:pointer;
-    }
-    .h-qcard:hover{background:rgba(255,255,255,.15);transform:translateY(-3px)}
-    .h-qcard-icon{
-      width:34px;height:34px;border-radius:10px;
-      background:rgba(52,211,153,.2);
-      display:flex;align-items:center;justify-content:center;
-      color:var(--mint);font-size:14px;flex-shrink:0;
-    }
-    .h-qcard-txt{color:rgba(255,255,255,.75);font-size:.8rem;font-weight:600}
-    /* Scroll hint */
-    .h-scroll{
-      position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
-      z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;
-      color:rgba(255,255,255,.38);font-size:.75rem;
-      animation:scrollb 2.5s ease-in-out infinite;
-    }
-    @keyframes scrollb{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
-    /* Floating tag */
-    .h-float-tag{
-      position:absolute;top:20px;right:-10px;
-      background:rgba(6,78,59,.85);
-      backdrop-filter:blur(12px);
-      border:1px solid rgba(52,211,153,.2);
-      border-radius:12px;padding:10px 14px;
-      display:flex;align-items:center;gap:8px;
-      box-shadow:0 8px 24px rgba(0,0,0,.2);
-      animation:floatTag 4s ease-in-out infinite;
-    }
-    @keyframes floatTag{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-    .h-float-icon{color:var(--warning);font-size:16px}
-    .h-float-txt{color:#fff;font-size:.78rem;font-weight:700}
-    .h-float-sub{color:rgba(255,255,255,.5);font-size:.7rem;margin-top:1px}
+      /* — Logo — */
+      .nb-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        flex-shrink: 0;
+      }
+      .nb-logo-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        flex-shrink: 0;
+        background: rgba(255, 255, 255, 0.15);
+        border: 1.5px solid rgba(255, 255, 255, 0.22);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+        color: #fff;
+        transition: all 0.35s;
+      }
+      .nb-logo:hover .nb-logo-icon {
+        background: rgba(255, 255, 255, 0.26);
+        transform: rotate(-8deg) scale(1.07);
+      }
+      .nb-logo-txt {
+        font-size: 1.18rem;
+        font-weight: 900;
+        color: #fff;
+        white-space: nowrap;
+      }
+      .nb-logo-txt span {
+        color: var(--mint);
+      }
 
-    /* ══ SEARCH ══ */
-    #search-section{position:relative;z-index:10;margin-top:20px;padding-bottom:40px}
-    .s-card{
-      background:#fff;border-radius:22px;
-      box-shadow:0 24px 80px rgba(6,78,59,.18);
-      padding:28px 30px;
-      border:1.5px solid var(--mint-lt);
-    }
-    .s-tabs{display:flex;gap:4px;margin-bottom:20px}
-    .s-tab{
-      padding:8px 22px;border-radius:100px;font-weight:600;font-size:.88rem;
-      cursor:pointer;transition:all .3s;
-      border:1.5px solid #E2E8F0;background:transparent;color:#64748B;
-      font-family:'Tajawal',sans-serif;
-    }
-    .s-tab.active{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 4px 14px rgba(13,148,136,.3)}
-    .s-lbl{font-size:.76rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px}
-    .s-inp{
-      border:1.5px solid #E2E8F0;border-radius:11px;
-      padding:12px 14px;font-size:.9rem;width:100%;
-      outline:none;transition:all .3s;
-      background:var(--mint-pale);color:var(--navy);
-      font-family:'Tajawal',sans-serif;
-      appearance:none;
-    }
-    .s-inp:focus{border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(13,148,136,.1)}
-    .btn-search{
-      background:var(--grad);color:#fff;border:none;
-      border-radius:11px;padding:13px;font-weight:700;
-      font-size:.95rem;width:100%;transition:all .3s;
-      box-shadow:0 6px 22px rgba(13,148,136,.3);
-      display:flex;align-items:center;justify-content:center;gap:8px;
-      font-family:'Tajawal',sans-serif;cursor:pointer;
-    }
-    .btn-search:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(13,148,136,.45)}
+      /* — Desktop Links — */
+      .nb-links {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        flex: 1;
+        justify-content: center;
+      }
+      .nb-link {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 0.88rem;
+        font-weight: 500;
+        padding: 7px 11px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.28s;
+        position: relative;
+        white-space: nowrap;
+      }
+      .nb-link::after {
+        content: "";
+        position: absolute;
+        bottom: 4px;
+        left: 11px;
+        right: 11px;
+        height: 2px;
+        background: var(--mint);
+        border-radius: 2px;
+        transform: scaleX(0);
+        transition: transform 0.28s;
+      }
+      [dir="rtl"] .nb-link::after {
+        left: 11px;
+        right: 11px;
+      }
+      .nb-link:hover,
+      .nb-link.active {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .nb-link:hover::after,
+      .nb-link.active::after {
+        transform: scaleX(1);
+      }
 
-    /* ══ CATEGORY CARDS (raad2 row) ══ */
-    .cat-row-wrap{
-      position:relative;z-index:5;
-      padding:0 0 0 0;
-      margin-top:-2px;
-    }
-    .cat-grid{
-      display:grid;
-      grid-template-columns:repeat(4,1fr);
-      gap:14px;
-    }
-    .cat-card{
-      position:relative;
-      background:rgba(13,148,136,.55);
-      backdrop-filter:blur(18px);
-      -webkit-backdrop-filter:blur(18px);
-      border:1.5px solid rgba(255,255,255,.18);
-      border-radius:18px;
-      padding:26px 20px 22px;
-      text-align:center;
-      text-decoration:none;
-      cursor:pointer;
-      transition:transform .35s cubic-bezier(.34,1.56,.64,1),
-                 box-shadow .35s ease,
-                 border-color .35s ease,
-                 background .35s ease;
-      overflow:hidden;
-    }
-    .cat-card::before{
-      content:'';
-      position:absolute;inset:0;
-      background:linear-gradient(135deg,
-        rgba(52,211,153,.18) 0%,
-        rgba(13,148,136,.0) 60%);
-      opacity:0;transition:opacity .35s;
-    }
-    .cat-card:hover::before{opacity:1}
-    .cat-card:hover{
-      transform:translateY(-10px) scale(1.03);
-      box-shadow:0 24px 56px rgba(0,0,0,.3),
-                 0 0 0 1.5px rgba(52,211,153,.45) inset;
-      border-color:rgba(52,211,153,.5);
-      background:rgba(13,148,136,.72);
-    }
-    /* Shimmer sweep */
-    .cat-card::after{
-      content:'';
-      position:absolute;top:0;left:-80%;width:60%;height:100%;
-      background:linear-gradient(120deg,transparent 0%,rgba(255,255,255,.12) 50%,transparent 100%);
-      transition:left .6s ease;
-      pointer-events:none;
-    }
-    .cat-card:hover::after{left:130%}
-    /* Icon wrapper */
-    .cat-icon-wrap{
-      width:72px;height:72px;
-      border-radius:20px;
-      background:rgba(255,255,255,.14);
-      border:1.5px solid rgba(255,255,255,.2);
-      display:flex;align-items:center;justify-content:center;
-      margin:0 auto 16px;
-      transition:all .35s;
-      position:relative;z-index:1;
-    }
-    .cat-card:hover .cat-icon-wrap{
-      background:rgba(52,211,153,.25);
-      border-color:rgba(52,211,153,.5);
-      transform:scale(1.12) rotate(-4deg);
-      box-shadow:0 8px 24px rgba(52,211,153,.3);
-    }
-    .cat-icon-wrap img{
-      width:46px;height:46px;object-fit:contain;
-      filter:brightness(0) invert(1);
-      transition:filter .35s;
-    }
-    .cat-card:hover .cat-icon-wrap img{
-      filter:brightness(0) invert(1) drop-shadow(0 0 6px rgba(52,211,153,.8));
-    }
-    .cat-icon-wrap i{
-      font-size:32px;color:#fff;transition:all .35s;
-    }
-    .cat-card:hover .cat-icon-wrap i{
-      color:var(--mint);
-      text-shadow:0 0 16px rgba(52,211,153,.7);
-    }
-    .cat-title{
-      font-size:.92rem;font-weight:700;
-      color:#fff;line-height:1.45;
-      position:relative;z-index:1;
-      transition:color .3s;
-    }
-    .cat-card:hover .cat-title{color:var(--mint)}
-    /* Arrow indicator */
-    .cat-arrow{
-      display:inline-flex;align-items:center;justify-content:center;
-      width:26px;height:26px;border-radius:50%;
-      background:rgba(255,255,255,.1);
-      color:rgba(255,255,255,.6);font-size:11px;
-      margin-top:10px;
-      transition:all .35s;
-      position:relative;z-index:1;
-    }
-    .cat-card:hover .cat-arrow{
-      background:var(--mint);color:var(--teal-dark);
-      transform:translateX(-4px);
-    }
-    /* Special FAL image (no white-filter) */
-    .cat-icon-wrap.img-fal img{
-      filter:none;
-      border-radius:10px;
-      width:80px;height:56px;
-    }
-    /* Special trainer image */
-    .cat-icon-wrap.img-trainer img{
-      filter:none;
-      border-radius:10px;
-      background:white;padding:4px;
-      width:72px;height:52px;
-    }
-    /* Divider line top */
-    .cat-divider{
-      height:3px;
-      background:linear-gradient(90deg,
-        transparent 0%,
-        rgba(52,211,153,.5) 30%,
-        rgba(52,211,153,.8) 50%,
-        rgba(52,211,153,.5) 70%,
-        transparent 100%);
-      border-radius:2px;margin:0 20px 0;
-      opacity:0;transform:scaleX(.4);
-      transition:opacity .35s,transform .35s;
-      position:absolute;bottom:0;left:0;right:0;
-    }
-    .cat-card:hover .cat-divider{opacity:1;transform:scaleX(1)}
+      /* — Search pill — */
+      .nb-search {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1.5px solid rgba(255, 255, 255, 0.2);
+        border-radius: 100px;
+        padding: 7px 15px;
+        transition: all 0.3s;
+        flex-shrink: 0;
+      }
+      .nb-search:focus-within {
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 0.4);
+      }
+      .nb-search input {
+        background: none;
+        border: none;
+        outline: none;
+        color: #fff;
+        font-size: 0.86rem;
+        width: 140px;
+        min-width: 0;
+      }
+      .nb-search input::placeholder {
+        color: rgba(255, 255, 255, 0.48);
+      }
+      .nb-search i {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 13px;
+        flex-shrink: 0;
+      }
 
-    /* ══ RESPONSIVE ══ */
-    @media(max-width:991px){
-      .cat-grid{grid-template-columns:repeat(2,1fr)}
-    }
-    @media(max-width:575px){
-      .cat-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-      .cat-card{padding:18px 12px 16px}
-      .cat-icon-wrap{width:58px;height:58px}
-      .cat-icon-wrap i{font-size:26px}
-      .cat-title{font-size:.82rem}
-    }
-    @media(max-width:1199px){.nb-links{display:none!important}}
-    @media(max-width:991px){.h-visual{margin-top:36px}}
-    @media(max-width:767px){
-      .h-title{font-size:2rem}
-      .h-quick-row{display:none}
-      .h-stats{gap:14px}
-      .s-card{padding:20px 16px}
-      .h-float-tag{display:none}
-    }
-  </style>
-</head>
-<body>
+      /* — Actions group — */
+      .nb-actions {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-shrink: 0;
+      }
 
-<!-- LOADER -->
-<div id="loader">
-  <div class="ld-logo">نخيل<span>إستيت</span></div>
-  <div class="ld-sub">منصة العقارات الأولى</div>
-  <div class="ld-bar"><div class="ld-fill"></div></div>
-</div>
+      /* Language dropdown */
+      .lang-drop {
+        position: relative;
+      }
+      .btn-lang {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1.5px solid rgba(255, 255, 255, 0.22);
+        border-radius: 9px;
+        padding: 7px 13px;
+        color: #fff;
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        white-space: nowrap;
+      }
+      .btn-lang:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      .btn-lang[aria-expanded="true"] {
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(52, 211, 153, 0.4);
+        box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.15);
+      }
+      .btn-lang .chevron {
+        width: 0;
+        height: 0;
+        border-left: 4px solid transparent;
+        border-right: 4px solid transparent;
+        border-top: 5px solid rgba(255, 255, 255, 0.7);
+        transition: transform 0.3s;
+        flex-shrink: 0;
+      }
+      .btn-lang[aria-expanded="true"] .chevron {
+        transform: rotate(180deg);
+      }
+      .lang-menu {
+        min-width: 156px;
+        padding: 6px !important;
+        background: rgba(6, 79, 59, 0.97) !important;
+        backdrop-filter: blur(24px) !important;
+        -webkit-backdrop-filter: blur(24px) !important;
+        border: 1.5px solid rgba(52, 211, 153, 0.25) !important;
+        border-radius: 14px !important;
+        box-shadow:
+          0 16px 48px rgba(0, 0, 0, 0.28),
+          0 4px 16px rgba(13, 148, 136, 0.18) !important;
+        margin-top: 6px !important;
+        animation: ddIn 0.2s ease-out;
+      }
+      @keyframes ddIn {
+        from {
+          opacity: 0;
+          transform: translateY(-6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .lang-item {
+        display: flex !important;
+        align-items: center !important;
+        gap: 9px !important;
+        padding: 9px 13px !important;
+        border-radius: 9px !important;
+        color: rgba(255, 255, 255, 0.82) !important;
+        font-size: 0.88rem !important;
+        font-weight: 600 !important;
+        transition: all 0.22s !important;
+        cursor: pointer;
+      }
+      .lang-item:hover {
+        background: rgba(52, 211, 153, 0.15) !important;
+        color: #fff !important;
+      }
+      .lang-item.active {
+        background: rgba(52, 211, 153, 0.12) !important;
+        color: var(--mint) !important;
+      }
+      .lang-flag {
+        font-size: 1.05rem;
+        line-height: 1;
+        flex-shrink: 0;
+      }
+      .lang-name {
+        flex: 1;
+      }
+      .lang-check {
+        color: var(--mint);
+        font-size: 0.78rem;
+        flex-shrink: 0;
+      }
 
-<!-- NAVBAR -->
-<nav id="navbar">
-  <div class="container">
-    <div class="nb-inner">
-      <!-- Logo -->
-      <a href="#" class="nb-logo">
-        <div class="nb-logo-icon"><i class="fa-solid fa-building-columns"></i></div>
-        <span class="nb-logo-txt">نخيل<span>إستيت</span></span>
-      </a>
-      <!-- Links desktop -->
-      <div class="nb-links d-none d-xl-flex">
-        <a href="#hero"       class="nb-link active">الرئيسية</a>
-        <a href="#properties" class="nb-link">العقارات</a>
-        <a href="#warehouses" class="nb-link">المستودعات</a>
-        <a href="#lands"      class="nb-link">الأراضي الصناعية</a>
-        <a href="#services"   class="nb-link">الخدمات</a>
-        <a href="#about"      class="nb-link">من نحن</a>
-        <a href="#contact"    class="nb-link">تواصل معنا</a>
-      </div>
-      <!-- Actions -->
-      <div class="nb-actions">
-        <div class="nb-search d-none d-lg-flex">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input placeholder="ابحث عن عقارك..."/>
-        </div>
-        <button class="btn-nb-lang" onclick="switchLang()">
-          <i class="fa-solid fa-globe"></i> English
-        </button>
-        <button class="btn-nb-login d-none d-md-inline-block">تسجيل الدخول</button>
-        <button class="btn-nb-reg d-none d-md-inline-block">إنشاء حساب</button>
-        <button class="btn-nb-req">طلب عقار</button>
-        <button class="btn-mobile-toggle d-xl-none" id="mobToggle">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-      </div>
+      /* Auth buttons */
+      .btn-login {
+        background: transparent;
+        border: 1.5px solid rgba(255, 255, 255, 0.3);
+        border-radius: 9px;
+        padding: 7px 16px;
+        color: #fff;
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        white-space: nowrap;
+      }
+      .btn-login:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.55);
+      }
+      .btn-register {
+        background: rgba(255, 255, 255, 0.15);
+        border: 1.5px solid rgba(255, 255, 255, 0.3);
+        border-radius: 9px;
+        padding: 7px 16px;
+        color: #fff;
+        font-size: 0.86rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+        white-space: nowrap;
+      }
+      .btn-register:hover {
+        background: rgba(255, 255, 255, 0.25);
+        transform: translateY(-2px);
+      }
+      .btn-request {
+        background: var(--mint);
+        border: none;
+        border-radius: 9px;
+        padding: 8px 16px;
+        color: var(--teal-dp);
+        font-size: 0.86rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.3s;
+        white-space: nowrap;
+        box-shadow: 0 4px 14px rgba(52, 211, 153, 0.35);
+      }
+      .btn-request:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(52, 211, 153, 0.5);
+      }
+
+      /* — Hamburger — */
+      .btn-ham {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1.5px solid rgba(255, 255, 255, 0.22);
+        border-radius: 9px;
+        padding: 8px 11px;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: none;
+        flex-shrink: 0;
+      }
+      .btn-ham:hover {
+        background: rgba(255, 255, 255, 0.22);
+      }
+      .btn-ham .bar {
+        display: block;
+        width: 20px;
+        height: 2px;
+        background: #fff;
+        border-radius: 2px;
+        transition: all 0.3s;
+        margin: 4px 0;
+      }
+      .btn-ham.open .bar:nth-child(1) {
+        transform: translateY(6px) rotate(45deg);
+      }
+      .btn-ham.open .bar:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+      .btn-ham.open .bar:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      /* — Mobile drawer — */
+      #mobMenu {
+        display: none;
+        background: var(--teal-dp);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        animation: slideDown 0.3s ease-out;
+        overflow: hidden;
+      }
+      @keyframes slideDown {
+        from {
+          max-height: 0;
+          opacity: 0;
+        }
+        to {
+          max-height: 600px;
+          opacity: 1;
+        }
+      }
+      .mob-nav {
+        padding: 8px 0;
+      }
+      .mob-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 0.95rem;
+        font-weight: 500;
+        padding: 13px 22px;
+        text-decoration: none;
+        transition: all 0.25s;
+        border-right: 3px solid transparent;
+      }
+      [dir="ltr"] .mob-link {
+        border-right: none;
+        border-left: 3px solid transparent;
+      }
+      .mob-link:hover,
+      .mob-link.mob-active {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.07);
+        border-right-color: var(--mint);
+      }
+      [dir="ltr"] .mob-link:hover,
+      [dir="ltr"] .mob-link.mob-active {
+        border-right-color: transparent;
+        border-left-color: var(--mint);
+      }
+      .mob-link i {
+        color: var(--mint);
+        font-size: 14px;
+        width: 18px;
+        text-align: center;
+      }
+      .mob-search {
+        margin: 0 16px 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1.5px solid rgba(255, 255, 255, 0.18);
+        border-radius: 12px;
+        padding: 10px 14px;
+      }
+      .mob-search input {
+        flex: 1;
+        background: none;
+        border: none;
+        outline: none;
+        color: #fff;
+        font-size: 0.9rem;
+      }
+      .mob-search input::placeholder {
+        color: rgba(255, 255, 255, 0.45);
+      }
+      .mob-search i {
+        color: rgba(255, 255, 255, 0.55);
+      }
+      .mob-actions {
+        display: flex;
+        gap: 8px;
+        padding: 10px 16px 16px;
+        flex-wrap: wrap;
+      }
+      .mob-actions button,
+      .mob-actions a {
+        flex: 1;
+        min-width: 120px;
+        text-align: center;
+        justify-content: center;
+      }
+      .mob-lang {
+        display: flex;
+        gap: 6px;
+        padding: 0 16px 8px;
+      }
+      .mob-lang a {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        font-size: 0.87rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.25s;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1.5px solid rgba(255, 255, 255, 0.15);
+        color: rgba(255, 255, 255, 0.75);
+      }
+      .mob-lang a.active,
+      .mob-lang a:hover {
+        background: rgba(52, 211, 153, 0.15);
+        border-color: rgba(52, 211, 153, 0.35);
+        color: #fff;
+      }
+
+      /* ════════════════════════════════════════
+   HERO
+════════════════════════════════════════ */
+      #hero {
+        min-height: 100vh;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background: var(--teal-dp);
+        overflow: hidden;
+        padding-top: var(--nb-h);
+      }
+      .h-bg {
+        position: absolute;
+        inset: 0;
+        background: url("https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1800&q=80")
+          center/cover;
+        opacity: 0.18;
+      }
+      .h-ov {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(6, 78, 59, 0.97) 0%,
+          rgba(6, 95, 70, 0.82) 45%,
+          rgba(13, 148, 136, 0.42) 100%
+        );
+      }
+      .h-dots {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          rgba(52, 211, 153, 0.07) 1px,
+          transparent 1px
+        );
+        background-size: 28px 28px;
+      }
+      .h-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(52, 211, 153, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(52, 211, 153, 0.04) 1px, transparent 1px);
+        background-size: 58px 58px;
+      }
+      .h-orb1 {
+        position: absolute;
+        width: 520px;
+        height: 520px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(13, 148, 136, 0.22) 0%,
+          transparent 70%
+        );
+        top: -100px;
+        left: -80px;
+        animation: orb 8s ease-in-out infinite;
+      }
+      .h-orb2 {
+        position: absolute;
+        width: 360px;
+        height: 360px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(52, 211, 153, 0.15) 0%,
+          transparent 70%
+        );
+        bottom: -80px;
+        right: 6%;
+        animation: orb 10s ease-in-out infinite reverse;
+      }
+      @keyframes orb {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.7;
+        }
+        50% {
+          transform: scale(1.2);
+          opacity: 1;
+        }
+      }
+
+      /* Hero main content */
+      .h-body {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        padding: 48px 0 20px;
+      }
+      .h-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(52, 211, 153, 0.1);
+        border: 1px solid rgba(52, 211, 153, 0.28);
+        border-radius: 100px;
+        padding: 8px 20px;
+        color: var(--mint);
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin-bottom: 24px;
+        backdrop-filter: blur(10px);
+      }
+      .h-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--success);
+        box-shadow: 0 0 8px var(--success);
+        animation: blink 2s infinite;
+        flex-shrink: 0;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.2;
+        }
+      }
+      .h-title {
+        font-size: clamp(2rem, 4.5vw, 3.8rem);
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.15;
+        letter-spacing: -0.5px;
+        margin-bottom: 20px;
+      }
+      .h-title .hl {
+        background: linear-gradient(135deg, var(--mint), #6ee7b7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .h-sub {
+        font-size: 1.05rem;
+        color: rgba(255, 255, 255, 0.72);
+        line-height: 1.8;
+        max-width: 520px;
+        margin-bottom: 34px;
+      }
+      .h-cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 40px;
+      }
+      .btn-hp {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        background: var(--mint);
+        color: var(--teal-dp);
+        border: none;
+        border-radius: 13px;
+        padding: 14px 30px;
+        font-size: 0.97rem;
+        font-weight: 800;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s;
+        box-shadow: 0 8px 26px rgba(52, 211, 153, 0.4);
+      }
+      .btn-hp:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 34px rgba(52, 211, 153, 0.56);
+        color: var(--teal-dp);
+      }
+      .btn-hs {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        border: 1.5px solid rgba(255, 255, 255, 0.3);
+        border-radius: 13px;
+        padding: 14px 30px;
+        font-size: 0.97rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s;
+        backdrop-filter: blur(8px);
+      }
+      .btn-hs:hover {
+        background: rgba(255, 255, 255, 0.18);
+        transform: translateY(-3px);
+        color: #fff;
+      }
+      .h-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0;
+      }
+      .h-stat {
+        padding: 0 0 0 24px;
+        border-left: 1px solid rgba(255, 255, 255, 0.14);
+        margin-left: 24px;
+      }
+      [dir="ltr"] .h-stat {
+        padding: 0 24px 0 0;
+        border-left: none;
+        border-right: 1px solid rgba(255, 255, 255, 0.14);
+        margin-left: 0;
+        margin-right: 24px;
+      }
+      .h-stat:first-child {
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .h-stat-n {
+        font-size: 1.9rem;
+        font-weight: 900;
+        color: #fff;
+        line-height: 1;
+      }
+      .h-stat-l {
+        font-size: 0.76rem;
+        color: rgba(255, 255, 255, 0.52);
+        margin-top: 3px;
+        font-weight: 500;
+      }
+      /* Right visual */
+      .h-vis {
+        position: relative;
+        z-index: 2;
+      }
+      .hvc {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.32);
+        transition: transform 0.4s;
+      }
+      .hvc:hover {
+        transform: translateY(-6px);
+      }
+      .hvc-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        display: block;
+      }
+      .hvc-body {
+        padding: 20px;
+      }
+      .hvc-price {
+        font-size: 1.5rem;
+        font-weight: 900;
+        color: #fff;
+      }
+      .hvc-price small {
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--mint);
+      }
+      .hvc-name {
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 0.88rem;
+        margin-top: 4px;
+      }
+      .hvc-meta {
+        display: flex;
+        gap: 16px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      .hvc-mi {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: rgba(255, 255, 255, 0.52);
+        font-size: 0.81rem;
+      }
+      .hvc-mi i {
+        color: var(--mint);
+        font-size: 12px;
+      }
+      .hvc-badge {
+        position: absolute;
+        top: -13px;
+        right: 18px;
+        background: var(--success);
+        color: #fff;
+        border-radius: 100px;
+        padding: 5px 15px;
+        font-size: 0.76rem;
+        font-weight: 800;
+        box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
+      }
+      [dir="ltr"] .hvc-badge {
+        right: auto;
+        left: 18px;
+      }
+      .hvc-loc {
+        margin-top: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+        padding: 13px 16px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+      .hvc-loc-ico {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        flex-shrink: 0;
+        background: var(--mint);
+        color: var(--teal-dp);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+      }
+      .hvc-loc-txt {
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 0.86rem;
+      }
+      .hvc-loc-txt strong {
+        color: #fff;
+        font-weight: 700;
+        display: block;
+      }
+      /* Float tag */
+      .h-ftag {
+        position: absolute;
+        top: 16px;
+        left: -12px;
+        background: rgba(6, 78, 59, 0.88);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(52, 211, 153, 0.2);
+        border-radius: 12px;
+        padding: 9px 13px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        animation: ftag 4s ease-in-out infinite;
+      }
+      [dir="ltr"] .h-ftag {
+        left: auto;
+        right: -12px;
+      }
+      @keyframes ftag {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-7px);
+        }
+      }
+      .h-ftag-ico {
+        color: var(--warn);
+        font-size: 15px;
+      }
+      .h-ftag-t {
+        color: #fff;
+        font-size: 0.76rem;
+        font-weight: 700;
+      }
+      .h-ftag-s {
+        color: rgba(255, 255, 255, 0.48);
+        font-size: 0.68rem;
+        margin-top: 1px;
+      }
+
+      /* ── Category cards strip ── */
+      .h-cats {
+        position: relative;
+        z-index: 3;
+        padding: 0 0 0;
+        margin-top: auto;
+      }
+      .h-cats-label {
+        text-align: center;
+        margin-bottom: 14px;
+      }
+      .h-cats-label span {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(52, 211, 153, 0.1);
+        border: 1px solid rgba(52, 211, 153, 0.22);
+        border-radius: 100px;
+        padding: 6px 18px;
+        color: var(--mint);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        backdrop-filter: blur(8px);
+      }
+      .cat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        padding-bottom: 20px;
+      }
+      .cat-card {
+        position: relative;
+        overflow: hidden;
+        background: rgba(13, 148, 136, 0.52);
+        backdrop-filter: blur(18px);
+        border: 1.5px solid rgba(255, 255, 255, 0.17);
+        border-radius: 16px;
+        padding: 24px 16px 20px;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+          box-shadow 0.35s,
+          border-color 0.35s,
+          background 0.35s;
+      }
+      .cat-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(52, 211, 153, 0.16) 0%,
+          transparent 65%
+        );
+        opacity: 0;
+        transition: opacity 0.35s;
+      }
+      .cat-card:hover::before {
+        opacity: 1;
+      }
+      .cat-card:hover {
+        transform: translateY(-9px) scale(1.03);
+        box-shadow:
+          0 22px 52px rgba(0, 0, 0, 0.28),
+          0 0 0 1.5px rgba(52, 211, 153, 0.4) inset;
+        border-color: rgba(52, 211, 153, 0.48);
+        background: rgba(13, 148, 136, 0.7);
+      }
+      /* shimmer */
+      .cat-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -90%;
+        width: 55%;
+        height: 100%;
+        background: linear-gradient(
+          110deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        transition: left 0.55s;
+        pointer-events: none;
+      }
+      .cat-card:hover::after {
+        left: 130%;
+      }
+      .cat-ico {
+        width: 66px;
+        height: 66px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1.5px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 14px;
+        transition: all 0.35s;
+        position: relative;
+        z-index: 1;
+      }
+      .cat-card:hover .cat-ico {
+        background: rgba(52, 211, 153, 0.22);
+        border-color: rgba(52, 211, 153, 0.48);
+        transform: scale(1.1) rotate(-4deg);
+        box-shadow: 0 8px 22px rgba(52, 211, 153, 0.28);
+      }
+      .cat-ico i {
+        font-size: 28px;
+        color: #fff;
+        transition: all 0.35s;
+      }
+      .cat-card:hover .cat-ico i {
+        color: var(--mint);
+        text-shadow: 0 0 14px rgba(52, 211, 153, 0.65);
+      }
+      .cat-ico img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+        filter: brightness(0) invert(1);
+        transition: filter 0.35s;
+      }
+      .cat-card:hover .cat-ico img {
+        filter: brightness(0) invert(1)
+          drop-shadow(0 0 5px rgba(52, 211, 153, 0.8));
+      }
+      .cat-ico.fal-ico img {
+        filter: none;
+        width: 62px;
+        height: 44px;
+        border-radius: 8px;
+      }
+      .cat-ico.trainer-ico img {
+        filter: none;
+        width: 58px;
+        height: 42px;
+        border-radius: 8px;
+        background: #fff;
+        padding: 3px;
+      }
+      .cat-ttl {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.45;
+        position: relative;
+        z-index: 1;
+        transition: color 0.3s;
+      }
+      .cat-card:hover .cat-ttl {
+        color: var(--mint);
+      }
+      .cat-arr {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 10px;
+        margin-top: 9px;
+        transition: all 0.35s;
+        position: relative;
+        z-index: 1;
+      }
+      .cat-card:hover .cat-arr {
+        background: var(--mint);
+        color: var(--teal-dp);
+        transform: translateX(-3px);
+      }
+      [dir="ltr"] .cat-card:hover .cat-arr {
+        transform: translateX(3px);
+      }
+      .cat-line {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(52, 211, 153, 0.7),
+          transparent
+        );
+        opacity: 0;
+        transform: scaleX(0.3);
+        transition:
+          opacity 0.35s,
+          transform 0.35s;
+      }
+      .cat-card:hover .cat-line {
+        opacity: 1;
+        transform: scaleX(1);
+      }
+
+      /* scroll hint */
+      .h-scroll {
+        position: absolute;
+        bottom: 260px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 4;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        color: rgba(255, 255, 255, 0.35);
+        font-size: 0.72rem;
+        animation: scb 2.5s ease-in-out infinite;
+      }
+      @keyframes scb {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(7px);
+        }
+      }
+
+      /* ════════════════════════════════════════
+   SEARCH SECTION
+════════════════════════════════════════ */
+      #search-section {
+        position: relative;
+        z-index: 10;
+        padding: 24px 0 48px;
+      }
+      .s-card {
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        padding: 26px 28px;
+        border: 1.5px solid var(--mint-l);
+      }
+      .s-tabs {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+      }
+      .s-tab {
+        padding: 7px 20px;
+        border-radius: 100px;
+        font-weight: 600;
+        font-size: 0.86rem;
+        cursor: pointer;
+        transition: all 0.28s;
+        border: 1.5px solid #e2e8f0;
+        background: transparent;
+        color: #64748b;
+      }
+      .s-tab.active {
+        background: var(--teal);
+        color: #fff;
+        border-color: var(--teal);
+        box-shadow: 0 4px 13px rgba(13, 148, 136, 0.28);
+      }
+      .s-lbl {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--teal);
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        margin-bottom: 6px;
+      }
+      .s-inp {
+        border: 1.5px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 11px 13px;
+        font-size: 0.88rem;
+        width: 100%;
+        outline: none;
+        transition: all 0.3s;
+        background: var(--mint-p);
+        color: var(--navy);
+        appearance: none;
+      }
+      .s-inp:focus {
+        border-color: var(--teal);
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+      }
+      .btn-search {
+        background: var(--grad);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 12px;
+        font-weight: 700;
+        font-size: 0.92rem;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 6px 20px rgba(13, 148, 136, 0.28);
+      }
+      .btn-search:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 28px rgba(13, 148, 136, 0.42);
+      }
+
+      /* ════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+════════════════════════════════════════ */
+      /* 1280px — hide desktop links, show hamburger */
+      @media (max-width: 1279px) {
+        .nb-links {
+          display: none !important;
+        }
+        .nb-search {
+          display: none !important;
+        }
+        .btn-login,
+        .btn-register {
+          display: none !important;
+        }
+        .btn-ham {
+          display: flex !important;
+          flex-direction: column;
+        }
+      }
+      /* 900px — hero stacks */
+      @media (max-width: 899px) {
+        .h-vis {
+          margin-top: 32px;
+        }
+        .h-ftag {
+          display: none;
+        }
+        .cat-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      /* 640px */
+      @media (max-width: 639px) {
+        .nb-wrap {
+          padding: 0 14px;
+        }
+        .nb-logo-txt {
+          font-size: 1.05rem;
+        }
+        .btn-request {
+          padding: 8px 12px;
+          font-size: 0.82rem;
+        }
+        .h-title {
+          font-size: 1.85rem;
+          letter-spacing: 0;
+        }
+        .h-stats {
+          gap: 12px;
+        }
+        .h-stat {
+          padding: 0 0 0 16px;
+          margin-left: 16px;
+        }
+        [dir="ltr"] .h-stat {
+          padding: 0 16px 0 0;
+          margin-right: 16px;
+        }
+        .h-stat-n {
+          font-size: 1.55rem;
+        }
+        .s-card {
+          padding: 18px 14px;
+        }
+        .cat-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 9px;
+        }
+        .cat-card {
+          padding: 18px 12px 16px;
+        }
+        .cat-ico {
+          width: 56px;
+          height: 56px;
+        }
+        .cat-ico i {
+          font-size: 24px;
+        }
+        .cat-ttl {
+          font-size: 0.8rem;
+        }
+      }
+      /* 400px */
+      @media (max-width: 399px) {
+        .h-cta .btn-hp,
+        .h-cta .btn-hs {
+          width: 100%;
+          justify-content: center;
+        }
+        .s-tabs .s-tab {
+          padding: 6px 14px;
+          font-size: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ════ LOADER ════ -->
+    <div id="loader">
+      <div class="ld-brand" id="ld-txt1">نخيل<span>إستيت</span></div>
+      <div class="ld-txt" id="ld-txt2">منصة العقارات الأولى</div>
+      <div class="ld-bar"><div class="ld-fill"></div></div>
     </div>
-    <!-- Mobile menu -->
-    <div id="mobileMenu">
-      <a href="#hero"       class="nb-link">الرئيسية</a>
-      <a href="#properties" class="nb-link">العقارات</a>
-      <a href="#warehouses" class="nb-link">المستودعات</a>
-      <a href="#lands"      class="nb-link">الأراضي الصناعية</a>
-      <a href="#services"   class="nb-link">الخدمات</a>
-      <a href="#about"      class="nb-link">من نحن</a>
-      <a href="#contact"    class="nb-link">تواصل معنا</a>
-      <div class="mob-btns">
-        <button class="btn-nb-login" style="flex:1">تسجيل الدخول</button>
-        <button class="btn-nb-reg"   style="flex:1">إنشاء حساب</button>
-      </div>
-    </div>
-  </div>
-</nav>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="h-bg"></div>
-  <div class="h-overlay"></div>
-  <div class="h-dots"></div>
-  <div class="h-lines"></div>
-  <div class="h-orb1"></div>
-  <div class="h-orb2"></div>
-
-  <div class="container" style="padding:60px 0 90px">
-    <div class="row align-items-center g-5">
-
-      <!-- LEFT -->
-      <div class="col-lg-6 h-content" data-aos="fade-right" data-aos-duration="950">
-        <div class="h-badge">
-          <div class="h-badge-dot"></div>
-          منصة العقارات الموثوقة في المملكة العربية السعودية
-        </div>
-        <h1 class="h-title">
-          اكتشف <span class="hl">عقارك المثالي،</span><br>
-          المستودع والاستثمار المناسب
-        </h1>
-        <p class="h-sub">
-          استعرض آلاف العقارات السكنية والتجارية والصناعية الموثقة في أسرع المدن نمواً بالمملكة العربية السعودية. عقارك المثالي على بُعد بحث واحد.
-        </p>
-        <div class="h-cta">
-          <a href="#properties" class="btn-hp">
-            <i class="fa-solid fa-compass"></i> استعرض العقارات
-          </a>
-          <a href="#contact" class="btn-hs">
-            <i class="fa-solid fa-phone"></i> تواصل معنا
-          </a>
-        </div>
-        <div class="h-stats">
-          <div class="h-stat">
-            <div class="h-stat-num" data-count="3200">0</div>
-            <div class="h-stat-lbl">عقار مدرج</div>
+    <!-- ════ NAVBAR ════ -->
+    <nav id="navbar">
+      <div class="nb-wrap">
+        <!-- Logo -->
+        <a href="#" class="nb-logo">
+          <div class="nb-logo-icon">
+            <i class="fa-solid fa-building-columns"></i>
           </div>
-          <div class="h-stat">
-            <div class="h-stat-num" data-count="840">0</div>
-            <div class="h-stat-lbl">مستودع متاح</div>
-          </div>
-          <div class="h-stat">
-            <div class="h-stat-num" data-count="12600">0</div>
-            <div class="h-stat-lbl">عميل راضٍ</div>
-          </div>
-          <div class="h-stat">
-            <div class="h-stat-num" data-count="28">0</div>
-            <div class="h-stat-lbl">مدينة مغطاة</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- RIGHT -->
-      <div class="col-lg-6 h-visual" data-aos="fade-left" data-aos-duration="950" data-aos-delay="200">
-        <div class="hv-card position-relative">
-          <span class="hv-badge"><i class="fa-solid fa-fire me-1"></i>مميز</span>
-          <!-- floating tag -->
-          <div class="h-float-tag">
-            <div class="h-float-icon"><i class="fa-solid fa-star"></i></div>
-            <div>
-              <div class="h-float-txt">الأكثر مشاهدة</div>
-              <div class="h-float-sub">هذا الأسبوع</div>
-            </div>
-          </div>
-          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"
-               alt="عقار مميز" class="hv-img"/>
-          <div class="hv-body">
-            <div class="hv-price">4,200,000 ريال <small>/ للبيع</small></div>
-            <div class="hv-name">فيلا رويال — حي النخيل، الرياض</div>
-            <div class="hv-meta">
-              <div class="hv-mi"><i class="fa-solid fa-bed"></i> 5 غرف</div>
-              <div class="hv-mi"><i class="fa-solid fa-bath"></i> 4 حمامات</div>
-              <div class="hv-mi"><i class="fa-solid fa-vector-square"></i> 620 م²</div>
-            </div>
-          </div>
-        </div>
-        <div class="hv-loc">
-          <div class="hv-loc-icon"><i class="fa-solid fa-location-dot"></i></div>
-          <div class="hv-loc-txt">
-            <strong>حي النخيل، الرياض</strong>
-            بجوار حديقة الملك سلمان · 5 دقائق من الطريق السريع
-          </div>
-        </div>
-        <div class="h-quick-row">
-          <a href="#" class="h-qcard">
-            <div class="h-qcard-icon"><i class="fa-solid fa-industry"></i></div>
-            <div class="h-qcard-txt">مصانع ومستودعات</div>
-          </a>
-          <a href="#" class="h-qcard">
-            <div class="h-qcard-icon"><i class="fa-solid fa-certificate"></i></div>
-            <div class="h-qcard-txt">تراخيص فال</div>
-          </a>
-          <a href="#" class="h-qcard">
-            <div class="h-qcard-icon"><i class="fa-solid fa-chart-line"></i></div>
-            <div class="h-qcard-txt">استشارات استثمار</div>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ══ 4 CATEGORY CARDS — bottom of hero ══ -->
-  <div style="position:absolute;bottom:0;left:0;right:0;z-index:5;padding:0 0 0;">
-    <div class="container" style="padding-bottom:0">
-
-      <!-- section label -->
-      <div style="text-align:center;margin-bottom:16px" data-aos="fade-up" data-aos-duration="600">
-        <span style="
-          display:inline-flex;align-items:center;gap:8px;
-          background:rgba(52,211,153,.12);
-          border:1px solid rgba(52,211,153,.25);
-          border-radius:100px;padding:7px 20px;
-          color:var(--mint);font-size:.8rem;font-weight:700;
-          letter-spacing:.6px;backdrop-filter:blur(8px);
-        ">
-          <i class="fa-solid fa-grip"></i>
-          ابدأ بتصفح فئاتنا المتخصصة
-        </span>
-      </div>
-
-      <div class="cat-grid" data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">
-
-        <!-- Card 1: Factories & Warehouses -->
-        <a href="https://wahjwatan.sa/properties/subcards" class="cat-card">
-          <div class="cat-divider"></div>
-          <div class="cat-icon-wrap">
-            <img src="https://wahjwatan.sa/images/10200.png"
-                 alt="مصانع ومستودعات"
-                 onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fa-solid fa-industry\'></i>'"/>
-          </div>
-          <div class="cat-title">شراء وبيع واستثمار المصانع والمستودعات التجارية</div>
-          <div class="cat-arrow"><i class="fa-solid fa-arrow-left"></i></div>
+          <span class="nb-logo-txt" id="brand-txt">نخيل<span>إستيت</span></span>
         </a>
 
-        <!-- Card 2: Real Estate Companies -->
-        <a href="https://wahjwatan.sa/companies" class="cat-card">
-          <div class="cat-divider"></div>
-          <div class="cat-icon-wrap">
-            <i class="fa-solid fa-city"></i>
+        <!-- Desktop links -->
+        <div class="nb-links" id="desk-links">
+          <a href="#hero" class="nb-link active" id="nl-home">الرئيسية</a>
+          <a href="#properties" class="nb-link" id="nl-prop">العقارات</a>
+          <a href="#warehouses" class="nb-link" id="nl-ware">المستودعات</a>
+          <a href="#lands" class="nb-link" id="nl-land">الأراضي الصناعية</a>
+          <a href="#services" class="nb-link" id="nl-svc">الخدمات</a>
+          <a href="#about" class="nb-link" id="nl-about">من نحن</a>
+          <a href="#contact" class="nb-link" id="nl-contact">تواصل معنا</a>
+        </div>
+
+        <!-- Actions -->
+        <div class="nb-actions">
+          <!-- Search pill (desktop) -->
+          <div class="nb-search" id="desk-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="desk-search-inp" placeholder="ابحث عن عقارك..." />
           </div>
-          <div class="cat-title">شركات ومؤسسات عقارية</div>
-          <div class="cat-arrow"><i class="fa-solid fa-arrow-left"></i></div>
-        </a>
 
-        <!-- Card 3: FAL Licenses -->
-        <a href="https://wahjwatan.sa/individuals" class="cat-card">
-          <div class="cat-divider"></div>
-          <div class="cat-icon-wrap img-fal">
-            <img src="https://wahjwatan.sa/images/448.jpg"
-                 alt="تراخيص فال"
-                 onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fa-solid fa-certificate\'></i>'; this.parentElement.classList.remove('img-fal')"/>
+          <!-- Language dropdown -->
+          <div class="lang-drop dropdown">
+            <button
+              class="btn-lang dropdown-toggle"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              id="langBtn"
+            >
+              <i class="fa-solid fa-globe"></i>
+              <span id="langTxt">English</span>
+              <div class="chevron"></div>
+            </button>
+            <ul class="dropdown-menu lang-menu">
+              <li>
+                <a
+                  class="lang-item dropdown-item"
+                  href="#"
+                  id="opt-ar"
+                  onclick="
+                    setLang('ar');
+                    return false;
+                  "
+                >
+                  <span class="lang-flag">🇸🇦</span>
+                  <span class="lang-name">العربية</span>
+                  <i
+                    class="fa-solid fa-check lang-check"
+                    id="chk-ar"
+                    style="display: none"
+                  ></i>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="lang-item dropdown-item active"
+                  href="#"
+                  id="opt-en"
+                  onclick="
+                    setLang('en');
+                    return false;
+                  "
+                >
+                  <span class="lang-flag">🇺🇸</span>
+                  <span class="lang-name">English</span>
+                  <i class="fa-solid fa-check lang-check" id="chk-en"></i>
+                </a>
+              </li>
+            </ul>
           </div>
-          <div class="cat-title">تراخيص فال للأفراد</div>
-          <div class="cat-arrow"><i class="fa-solid fa-arrow-left"></i></div>
-        </a>
 
-        <!-- Card 4: Trainers & Evaluators -->
-        <a href="https://wahjwatan.sa/trainers/check" class="cat-card">
-          <div class="cat-divider"></div>
-          <div class="cat-icon-wrap img-trainer">
-            <img src="https://wahjwatan.sa/images/1233.png"
-                 alt="مدربون ومثمنون"
-                 onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fa-solid fa-chalkboard-user\'></i>'; this.parentElement.classList.remove('img-trainer')"/>
-          </div>
-          <div class="cat-title">المدربون والمثمنون العقاريون</div>
-          <div class="cat-arrow"><i class="fa-solid fa-arrow-left"></i></div>
-        </a>
+          <!-- Auth (desktop) -->
+          <button class="btn-login" id="nb-login">تسجيل الدخول</button>
+          <button class="btn-register" id="nb-reg">إنشاء حساب</button>
+          <button class="btn-request" id="nb-req">طلب عقار</button>
 
-      </div>
-      <!-- bottom breathing room -->
-      <div style="height:28px"></div>
-    </div>
-  </div>
-
-  <div class="h-scroll" style="bottom:170px">
-    <span>مرر للأسفل</span>
-    <i class="fa-solid fa-chevron-down"></i>
-  </div>
-</section>
-
-<!-- SEARCH -->
-<section id="search-section">
-  <div class="container">
-    <div class="s-card" data-aos="fade-up" data-aos-duration="700">
-      <div class="s-tabs">
-        <button class="s-tab active" onclick="setTab(this)">للبيع</button>
-        <button class="s-tab" onclick="setTab(this)">للإيجار</button>
-        <button class="s-tab" onclick="setTab(this)">استثمار</button>
-      </div>
-      <div class="row g-3 align-items-end">
-        <div class="col-6 col-md-2">
-          <div class="s-lbl">نوع العقار</div>
-          <select class="s-inp">
-            <option>جميع الأنواع</option>
-            <option>فيلا</option>
-            <option>شقة</option>
-            <option>مستودع</option>
-            <option>أرض صناعية</option>
-            <option>تجاري</option>
-          </select>
-        </div>
-        <div class="col-6 col-md-2">
-          <div class="s-lbl">المدينة</div>
-          <select class="s-inp">
-            <option>جميع المدن</option>
-            <option>الرياض</option>
-            <option>جدة</option>
-            <option>الدمام</option>
-            <option>مكة المكرمة</option>
-            <option>المدينة المنورة</option>
-          </select>
-        </div>
-        <div class="col-6 col-md-2">
-          <div class="s-lbl">الحي</div>
-          <select class="s-inp">
-            <option>أي حي</option>
-            <option>الملقا</option>
-            <option>العليا</option>
-            <option>النخيل</option>
-            <option>حطين</option>
-          </select>
-        </div>
-        <div class="col-6 col-md-2">
-          <div class="s-lbl">نطاق السعر</div>
-          <select class="s-inp">
-            <option>أي سعر</option>
-            <option>أقل من 500 ألف</option>
-            <option>500 ألف – مليون</option>
-            <option>مليون – 5 ملايين</option>
-            <option>أكثر من 5 ملايين</option>
-          </select>
-        </div>
-        <div class="col-6 col-md-2">
-          <div class="s-lbl">غرف النوم</div>
-          <select class="s-inp">
-            <option>أي عدد</option>
-            <option>غرفة+</option>
-            <option>غرفتان+</option>
-            <option>3 غرف+</option>
-            <option>4 غرف+</option>
-            <option>5 غرف+</option>
-          </select>
-        </div>
-        <div class="col-6 col-md-2">
-          <div class="s-lbl">&nbsp;</div>
-          <button class="btn-search">
-            <i class="fa-solid fa-magnifying-glass"></i> بحث
+          <!-- Hamburger -->
+          <button class="btn-ham" id="hamBtn" aria-label="القائمة">
+            <span class="bar"></span><span class="bar"></span
+            ><span class="bar"></span>
           </button>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- SCRIPTS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-<script>
-  AOS.init({once:true,offset:70,duration:750,easing:'ease-out-quad'});
+      <!-- Mobile drawer -->
+      <div id="mobMenu">
+        <!-- Mobile search -->
+        <div class="mob-search" style="margin-top: 10px">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="mob-search-inp" placeholder="ابحث عن عقارك..." />
+        </div>
+        <!-- Nav links -->
+        <nav class="mob-nav">
+          <a href="#hero" class="mob-link mob-active" id="ml-home"
+            ><i class="fa-solid fa-house"></i
+            ><span id="ml-home-t">الرئيسية</span></a
+          >
+          <a href="#properties" class="mob-link" id="ml-prop"
+            ><i class="fa-solid fa-building"></i
+            ><span id="ml-prop-t">العقارات</span></a
+          >
+          <a href="#warehouses" class="mob-link" id="ml-ware"
+            ><i class="fa-solid fa-warehouse"></i
+            ><span id="ml-ware-t">المستودعات</span></a
+          >
+          <a href="#lands" class="mob-link" id="ml-land"
+            ><i class="fa-solid fa-map"></i
+            ><span id="ml-land-t">الأراضي الصناعية</span></a
+          >
+          <a href="#services" class="mob-link" id="ml-svc"
+            ><i class="fa-solid fa-briefcase"></i
+            ><span id="ml-svc-t">الخدمات</span></a
+          >
+          <a href="#about" class="mob-link" id="ml-about"
+            ><i class="fa-solid fa-users"></i
+            ><span id="ml-about-t">من نحن</span></a
+          >
+          <a href="#contact" class="mob-link" id="ml-contact"
+            ><i class="fa-solid fa-phone"></i
+            ><span id="ml-contact-t">تواصل معنا</span></a
+          >
+        </nav>
+        <!-- Language switch -->
+        <div class="mob-lang">
+          <a
+            href="#"
+            id="mob-ar"
+            class="active"
+            onclick="
+              setLang('ar');
+              return false;
+            "
+            >🇸🇦 العربية</a
+          >
+          <a
+            href="#"
+            id="mob-en"
+            onclick="
+              setLang('en');
+              return false;
+            "
+            >🇺🇸 English</a
+          >
+        </div>
+        <!-- Mobile action buttons -->
+        <div class="mob-actions">
+          <button class="btn-login" id="mob-login">تسجيل الدخول</button>
+          <button class="btn-register" id="mob-reg">إنشاء حساب</button>
+          <button class="btn-request" id="mob-req">طلب عقار</button>
+        </div>
+      </div>
+    </nav>
 
-  /* LOADER */
-  window.addEventListener('load',()=>{
-    setTimeout(()=>document.getElementById('loader').classList.add('hidden'),950);
-  });
+    <!-- ════ HERO ════ -->
+    <section id="hero">
+      <div class="h-bg"></div>
+      <div class="h-ov"></div>
+      <div class="h-dots"></div>
+      <div class="h-grid"></div>
+      <div class="h-orb1"></div>
+      <div class="h-orb2"></div>
 
-  /* NAVBAR SCROLL */
-  const nb = document.getElementById('navbar');
-  window.addEventListener('scroll',()=>{
-    nb.classList.toggle('scrolled', window.scrollY > 60);
-    // active link highlight
-    const ids=['hero','properties','warehouses','lands','services','about','contact'];
-    let cur='';
-    ids.forEach(id=>{
-      const el=document.getElementById(id);
-      if(el && window.scrollY >= el.offsetTop-100) cur=id;
-    });
-    document.querySelectorAll('.nb-link').forEach(a=>{
-      a.classList.toggle('active', a.getAttribute('href')==='#'+cur);
-    });
-  });
+      <!-- Main two-column content -->
+      <div class="h-body">
+        <div class="container">
+          <div class="row align-items-center g-5">
+            <!-- Left text column -->
+            <div class="col-lg-6" data-aos="fade-right" data-aos-duration="900">
+              <div class="h-badge">
+                <div class="h-dot"></div>
+                <span id="hero-badge-txt"
+                  >منصة العقارات الموثوقة في المملكة العربية السعودية</span
+                >
+              </div>
+              <h1 class="h-title" id="hero-title">
+                اكتشف <span class="hl">عقارك المثالي،</span><br />
+                المستودع والاستثمار المناسب
+              </h1>
+              <p class="h-sub" id="hero-sub">
+                استعرض آلاف العقارات السكنية والتجارية والصناعية الموثقة في أسرع
+                المدن نمواً بالمملكة العربية السعودية. عقارك المثالي على بُعد
+                بحث واحد.
+              </p>
+              <div class="h-cta">
+                <a href="#properties" class="btn-hp" id="cta-main"
+                  ><i class="fa-solid fa-compass"></i
+                  ><span id="cta-main-t">استعرض العقارات</span></a
+                >
+                <a href="#contact" class="btn-hs" id="cta-sec"
+                  ><i class="fa-solid fa-phone"></i
+                  ><span id="cta-sec-t">تواصل معنا</span></a
+                >
+              </div>
+              <div class="h-stats">
+                <div class="h-stat">
+                  <div class="h-stat-n" data-count="3200">0</div>
+                  <div class="h-stat-l" id="st1">عقار مدرج</div>
+                </div>
+                <div class="h-stat">
+                  <div class="h-stat-n" data-count="840">0</div>
+                  <div class="h-stat-l" id="st2">مستودع متاح</div>
+                </div>
+                <div class="h-stat">
+                  <div class="h-stat-n" data-count="12600">0</div>
+                  <div class="h-stat-l" id="st3">عميل راضٍ</div>
+                </div>
+                <div class="h-stat">
+                  <div class="h-stat-n" data-count="28">0</div>
+                  <div class="h-stat-l" id="st4">مدينة مغطاة</div>
+                </div>
+              </div>
+            </div>
 
-  /* MOBILE MENU */
-  document.getElementById('mobToggle').addEventListener('click',()=>{
-    const m=document.getElementById('mobileMenu');
-    m.style.display = m.style.display==='block' ? 'none' : 'block';
-  });
-  document.querySelectorAll('#mobileMenu a').forEach(a=>
-    a.addEventListener('click',()=>{ document.getElementById('mobileMenu').style.display='none'; })
-  );
+            <!-- Right visual column -->
+            <div
+              class="col-lg-6 h-vis"
+              data-aos="fade-left"
+              data-aos-duration="900"
+              data-aos-delay="180"
+            >
+              <div class="hvc position-relative">
+                <span class="hvc-badge" id="feat-badge"
+                  ><i class="fa-solid fa-fire me-1"></i
+                  ><span id="feat-badge-t">مميز</span></span
+                >
+                <div class="h-ftag">
+                  <div class="h-ftag-ico"><i class="fa-solid fa-star"></i></div>
+                  <div>
+                    <div class="h-ftag-t" id="ftag-t">الأكثر مشاهدة</div>
+                    <div class="h-ftag-s" id="ftag-s">هذا الأسبوع</div>
+                  </div>
+                </div>
+                <img
+                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"
+                  alt=""
+                  class="hvc-img"
+                />
+                <div class="hvc-body">
+                  <div class="hvc-price" id="card-price">
+                    4,200,000 ريال <small id="card-price-s">/ للبيع</small>
+                  </div>
+                  <div class="hvc-name" id="card-name">
+                    فيلا رويال — حي النخيل، الرياض
+                  </div>
+                  <div class="hvc-meta">
+                    <div class="hvc-mi">
+                      <i class="fa-solid fa-bed"></i
+                      ><span id="cm-beds">5 غرف</span>
+                    </div>
+                    <div class="hvc-mi">
+                      <i class="fa-solid fa-bath"></i
+                      ><span id="cm-baths">4 حمامات</span>
+                    </div>
+                    <div class="hvc-mi">
+                      <i class="fa-solid fa-vector-square"></i> 620 م²
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="hvc-loc">
+                <div class="hvc-loc-ico">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="hvc-loc-txt">
+                  <strong id="loc-title">حي النخيل، الرياض</strong>
+                  <span id="loc-sub"
+                    >بجوار حديقة الملك سلمان · 5 دقائق من الطريق السريع</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-  /* SEARCH TABS */
-  function setTab(el){
-    document.querySelectorAll('.s-tab').forEach(t=>t.classList.remove('active'));
-    el.classList.add('active');
-  }
+      <!-- ── 4 Category Cards ── -->
+      <div class="h-cats">
+        <div class="container">
+          <div class="h-cats-label">
+            <span
+              ><i class="fa-solid fa-grip"></i>
+              <span id="cats-label">ابدأ بتصفح فئاتنا المتخصصة</span></span
+            >
+          </div>
+          <div class="cat-grid" data-aos="fade-up" data-aos-duration="700">
+            <!-- Card 1 -->
+            <a href="https://wahjwatan.sa/properties/subcards" class="cat-card">
+              <div class="cat-line"></div>
+              <div class="cat-ico">
+                <img
+                  src="https://wahjwatan.sa/images/10200.png"
+                  alt=""
+                  onerror="
+                    this.style.display = 'none';
+                    this.parentNode.innerHTML =
+                      '<i class=\'fa-solid fa-industry\'></i>';
+                  "
+                />
+              </div>
+              <div class="cat-ttl" id="cc1">
+                شراء وبيع واستثمار المصانع والمستودعات التجارية
+              </div>
+              <div class="cat-arr">
+                <i class="fa-solid fa-arrow-left" id="cc1-arr"></i>
+              </div>
+            </a>
 
-  /* COUNTERS */
-  function animateCounters(els){
-    els.forEach(el=>{
-      const target=parseInt(el.dataset.count);
-      const steps=70; const dur=1800;
-      let s=0;
-      const t=setInterval(()=>{
-        s++;
-        const v=Math.min(Math.round(target/steps*s),target);
-        el.textContent = v>=10000 ? (v/1000).toFixed(1)+'K' : v.toLocaleString('ar-SA');
-        if(v>=target){
-          el.textContent = target>=10000 ? (target/1000).toFixed(1)+'K' : target.toLocaleString('ar-SA');
-          clearInterval(t);
+            <!-- Card 2 -->
+            <a href="https://wahjwatan.sa/companies" class="cat-card">
+              <div class="cat-line"></div>
+              <div class="cat-ico"><i class="fa-solid fa-city"></i></div>
+              <div class="cat-ttl" id="cc2">شركات ومؤسسات عقارية</div>
+              <div class="cat-arr">
+                <i class="fa-solid fa-arrow-left" id="cc2-arr"></i>
+              </div>
+            </a>
+
+            <!-- Card 3 -->
+            <a href="https://wahjwatan.sa/individuals" class="cat-card">
+              <div class="cat-line"></div>
+              <div class="cat-ico fal-ico">
+                <img
+                  src="https://wahjwatan.sa/images/448.jpg"
+                  alt=""
+                  onerror="
+                    this.style.display = 'none';
+                    this.parentNode.innerHTML =
+                      '<i class=\'fa-solid fa-certificate\'></i>';
+                    this.parentNode.className = 'cat-ico';
+                  "
+                />
+              </div>
+              <div class="cat-ttl" id="cc3">تراخيص فال للأفراد</div>
+              <div class="cat-arr">
+                <i class="fa-solid fa-arrow-left" id="cc3-arr"></i>
+              </div>
+            </a>
+
+            <!-- Card 4 -->
+            <a href="https://wahjwatan.sa/trainers/check" class="cat-card">
+              <div class="cat-line"></div>
+              <div class="cat-ico trainer-ico">
+                <img
+                  src="https://wahjwatan.sa/images/1233.png"
+                  alt=""
+                  onerror="
+                    this.style.display = 'none';
+                    this.parentNode.innerHTML =
+                      '<i class=\'fa-solid fa-chalkboard-user\'></i>';
+                    this.parentNode.className = 'cat-ico';
+                  "
+                />
+              </div>
+              <div class="cat-ttl" id="cc4">المدربون والمثمنون العقاريون</div>
+              <div class="cat-arr">
+                <i class="fa-solid fa-arrow-left" id="cc4-arr"></i>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="h-scroll">
+        <span id="scroll-txt">مرر للأسفل</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+    </section>
+
+    <!-- ════ SEARCH ════ -->
+    <section id="search-section">
+      <div class="container">
+        <div class="s-card" data-aos="fade-up" data-aos-duration="700">
+          <div class="s-tabs">
+            <button class="s-tab active" id="tab1" onclick="setTab(this)">
+              للبيع
+            </button>
+            <button class="s-tab" id="tab2" onclick="setTab(this)">
+              للإيجار
+            </button>
+            <button class="s-tab" id="tab3" onclick="setTab(this)">
+              استثمار
+            </button>
+          </div>
+          <div class="row g-3 align-items-end">
+            <div class="col-6 col-sm-4 col-md-2">
+              <div class="s-lbl" id="sl1">نوع العقار</div>
+              <select class="s-inp" id="si1">
+                <option id="si1-o1">جميع الأنواع</option>
+                <option id="si1-o2">فيلا</option>
+                <option id="si1-o3">شقة</option>
+                <option id="si1-o4">مستودع</option>
+                <option id="si1-o5">أرض صناعية</option>
+                <option id="si1-o6">تجاري</option>
+              </select>
+            </div>
+            <div class="col-6 col-sm-4 col-md-2">
+              <div class="s-lbl" id="sl2">المدينة</div>
+              <select class="s-inp" id="si2">
+                <option id="si2-o1">جميع المدن</option>
+                <option id="si2-o2">الرياض</option>
+                <option id="si2-o3">جدة</option>
+                <option id="si2-o4">الدمام</option>
+                <option id="si2-o5">مكة المكرمة</option>
+                <option id="si2-o6">المدينة المنورة</option>
+              </select>
+            </div>
+            <div class="col-6 col-sm-4 col-md-2">
+              <div class="s-lbl" id="sl3">الحي</div>
+              <select class="s-inp" id="si3">
+                <option id="si3-o1">أي حي</option>
+                <option>الملقا</option>
+                <option>العليا</option>
+                <option>النخيل</option>
+                <option>حطين</option>
+              </select>
+            </div>
+            <div class="col-6 col-sm-4 col-md-2">
+              <div class="s-lbl" id="sl4">نطاق السعر</div>
+              <select class="s-inp" id="si4">
+                <option id="si4-o1">أي سعر</option>
+                <option id="si4-o2">أقل من 500 ألف</option>
+                <option id="si4-o3">500 ألف – مليون</option>
+                <option id="si4-o4">مليون – 5 ملايين</option>
+                <option id="si4-o5">أكثر من 5 ملايين</option>
+              </select>
+            </div>
+            <div class="col-6 col-sm-4 col-md-2">
+              <div class="s-lbl" id="sl5">غرف النوم</div>
+              <select class="s-inp" id="si5">
+                <option id="si5-o1">أي عدد</option>
+                <option>1+</option>
+                <option>2+</option>
+                <option>3+</option>
+                <option>4+</option>
+                <option>5+</option>
+              </select>
+            </div>
+            <div class="col-6 col-sm-4 col-md-2">
+              <div class="s-lbl">&nbsp;</div>
+              <button class="btn-search" id="srch-btn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span id="srch-btn-t">بحث</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ SCRIPTS ════ -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        once: true,
+        offset: 60,
+        duration: 720,
+        easing: "ease-out-quad",
+      });
+
+      /* ── Loader ── */
+      window.addEventListener("load", () => {
+        setTimeout(
+          () => document.getElementById("loader").classList.add("off"),
+          900,
+        );
+      });
+
+      /* ── Navbar scroll ── */
+      const nav = document.getElementById("navbar");
+      window.addEventListener(
+        "scroll",
+        () => {
+          nav.classList.toggle("scrolled", window.scrollY > 60);
+        },
+        { passive: true },
+      );
+
+      /* ── Hamburger ── */
+      const hamBtn = document.getElementById("hamBtn");
+      const mobMenu = document.getElementById("mobMenu");
+      hamBtn.addEventListener("click", () => {
+        hamBtn.classList.toggle("open");
+        if (mobMenu.style.display === "block") {
+          mobMenu.style.animation = "none";
+          mobMenu.style.display = "none";
+        } else {
+          mobMenu.style.display = "block";
+          mobMenu.style.animation = "slideDown .3s ease-out";
         }
-      }, dur/steps);
-    });
-  }
-  let counted=false;
-  new IntersectionObserver(entries=>{
-    if(entries[0].isIntersecting && !counted){
-      counted=true;
-      animateCounters(document.querySelectorAll('[data-count]'));
-    }
-  },{threshold:0.35}).observe(document.getElementById('hero'));
+      });
+      document.querySelectorAll(".mob-link").forEach((a) =>
+        a.addEventListener("click", () => {
+          mobMenu.style.display = "none";
+          hamBtn.classList.remove("open");
+        }),
+      );
 
-  /* SMOOTH SCROLL */
-  document.querySelectorAll('a[href^="#"]').forEach(a=>
-    a.addEventListener('click',e=>{
-      const t=document.querySelector(a.getAttribute('href'));
-      if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
-    })
-  );
+      /* ── Active link on scroll ── */
+      const secIds = [
+        "hero",
+        "properties",
+        "warehouses",
+        "lands",
+        "services",
+        "about",
+        "contact",
+      ];
+      window.addEventListener(
+        "scroll",
+        () => {
+          let cur = "hero";
+          secIds.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el && window.scrollY >= el.offsetTop - 120) cur = id;
+          });
+          document
+            .querySelectorAll(".nb-link")
+            .forEach((a) =>
+              a.classList.toggle(
+                "active",
+                a.getAttribute("href") === "#" + cur,
+              ),
+            );
+        },
+        { passive: true },
+      );
 
-  /* LANGUAGE SWITCH */
-  function switchLang(){
-    const btn = document.querySelector('.btn-nb-lang');
-    const isAr = document.getElementById('html-root').lang === 'ar';
-    if(isAr){
-      // switch to EN
-      document.getElementById('html-root').lang='en';
-      document.getElementById('html-root').dir='ltr';
-      document.body.style.fontFamily="'Inter',sans-serif";
-      btn.innerHTML='<i class="fa-solid fa-globe"></i> عربي';
-    } else {
-      document.getElementById('html-root').lang='ar';
-      document.getElementById('html-root').dir='rtl';
-      document.body.style.fontFamily="'Tajawal',sans-serif";
-      btn.innerHTML='<i class="fa-solid fa-globe"></i> English';
-    }
-  }
-</script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
-</body>
+      /* ── Search tabs ── */
+      function setTab(el) {
+        document
+          .querySelectorAll(".s-tab")
+          .forEach((t) => t.classList.remove("active"));
+        el.classList.add("active");
+      }
+
+      /* ── Counter animation ── */
+      let counted = false;
+      function animCounters() {
+        document.querySelectorAll("[data-count]").forEach((el) => {
+          const target = parseInt(el.dataset.count);
+          const steps = 65;
+          const dur = 1700;
+          let s = 0;
+          const t = setInterval(() => {
+            s++;
+            const v = Math.min(Math.round((target / steps) * s), target);
+            const lang = document.getElementById("HR").lang;
+            el.textContent =
+              v >= 10000 ?
+                (v / 1000).toFixed(1) + "K"
+              : v.toLocaleString(lang === "ar" ? "ar-SA" : "en-US");
+            if (v >= target) {
+              clearInterval(t);
+            }
+          }, dur / steps);
+        });
+      }
+      new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting && !counted) {
+            counted = true;
+            animCounters();
+          }
+        },
+        { threshold: 0.3 },
+      ).observe(document.getElementById("hero"));
+
+      /* ── Smooth scroll ── */
+      document.querySelectorAll('a[href^="#"]').forEach((a) =>
+        a.addEventListener("click", (e) => {
+          const t = document.querySelector(a.getAttribute("href"));
+          if (t) {
+            e.preventDefault();
+            t.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }),
+      );
+
+      /* ════════════════════════════════
+   BILINGUAL CONTENT
+════════════════════════════════ */
+      const T = {
+        ar: {
+          pageTitle: "نخيل إستيت — منصة العقارات الأولى في المملكة",
+          brand: 'نخيل<span style="color:var(--mint)">إستيت</span>',
+          loaderSub: "منصة العقارات الأولى",
+          searchPh: "ابحث عن عقارك...",
+          heroBadge: "منصة العقارات الموثوقة في المملكة العربية السعودية",
+          heroTitle:
+            'اكتشف <span class="hl">عقارك المثالي،</span><br>المستودع والاستثمار المناسب',
+          heroSub:
+            "استعرض آلاف العقارات السكنية والتجارية والصناعية الموثقة في أسرع المدن نمواً بالمملكة العربية السعودية. عقارك المثالي على بُعد بحث واحد.",
+          ctaMain: "استعرض العقارات",
+          ctaSec: "تواصل معنا",
+          st1: "عقار مدرج",
+          st2: "مستودع متاح",
+          st3: "عميل راضٍ",
+          st4: "مدينة مغطاة",
+          featBadge: "مميز",
+          ftagT: "الأكثر مشاهدة",
+          ftagS: "هذا الأسبوع",
+          cardPrice: "4,200,000 ريال",
+          cardPriceS: "/ للبيع",
+          cardName: "فيلا رويال — حي النخيل، الرياض",
+          cmBeds: "5 غرف",
+          cmBaths: "4 حمامات",
+          locTitle: "حي النخيل، الرياض",
+          locSub: "بجوار حديقة الملك سلمان · 5 دقائق من الطريق السريع",
+          catsLabel: "ابدأ بتصفح فئاتنا المتخصصة",
+          cc1: "شراء وبيع واستثمار المصانع والمستودعات التجارية",
+          cc2: "شركات ومؤسسات عقارية",
+          cc3: "تراخيص فال للأفراد",
+          cc4: "المدربون والمثمنون العقاريون",
+          tab1: "للبيع",
+          tab2: "للإيجار",
+          tab3: "استثمار",
+          sl1: "نوع العقار",
+          sl2: "المدينة",
+          sl3: "الحي",
+          sl4: "نطاق السعر",
+          sl5: "غرف النوم",
+          srchBtn: "بحث",
+          nbLogin: "تسجيل الدخول",
+          nbReg: "إنشاء حساب",
+          nbReq: "طلب عقار",
+          nl: {
+            home: "الرئيسية",
+            prop: "العقارات",
+            ware: "المستودعات",
+            land: "الأراضي الصناعية",
+            svc: "الخدمات",
+            about: "من نحن",
+            contact: "تواصل معنا",
+          },
+          scrollTxt: "مرر للأسفل",
+          arrIcon: "fa-arrow-left",
+        },
+        en: {
+          pageTitle:
+            "NakhilEstate — Saudi Arabia's Premier Real Estate Platform",
+          brand: 'Nakhil<span style="color:var(--mint)">Estate</span>',
+          loaderSub: "Premier Real Estate Platform",
+          searchPh: "Search for your property...",
+          heroBadge: "Saudi Arabia's Trusted Real Estate Platform",
+          heroTitle:
+            'Find Your <span class="hl">Perfect Property,</span><br>Warehouse & Investment',
+          heroSub:
+            "Explore thousands of verified residential, commercial and industrial opportunities across Saudi Arabia's fastest-growing cities. Your dream asset is one search away.",
+          ctaMain: "Explore Properties",
+          ctaSec: "Contact Us",
+          st1: "Properties Listed",
+          st2: "Warehouses",
+          st3: "Happy Clients",
+          st4: "Cities Covered",
+          featBadge: "Featured",
+          ftagT: "Most Viewed",
+          ftagS: "This Week",
+          cardPrice: "SAR 4,200,000",
+          cardPriceS: "/ Sale",
+          cardName: "Royal Villa — Al Nakheel District, Riyadh",
+          cmBeds: "5 Beds",
+          cmBaths: "4 Baths",
+          locTitle: "Al Nakheel District, Riyadh",
+          locSub: "Near King Salman Park · 5 min to highway",
+          catsLabel: "Browse Our Specialized Categories",
+          cc1: "Buy, Sell & Invest in Factories and Commercial Warehouses",
+          cc2: "Real Estate Companies & Institutions",
+          cc3: "FAL Licenses for Individuals",
+          cc4: "Trainers & Real Estate Evaluators",
+          tab1: "For Sale",
+          tab2: "For Rent",
+          tab3: "Investment",
+          sl1: "Property Type",
+          sl2: "City",
+          sl3: "District",
+          sl4: "Price Range",
+          sl5: "Bedrooms",
+          srchBtn: "Search",
+          nbLogin: "Login",
+          nbReg: "Register",
+          nbReq: "Request Property",
+          nl: {
+            home: "Home",
+            prop: "Properties",
+            ware: "Warehouses",
+            land: "Industrial Lands",
+            svc: "Services",
+            about: "About",
+            contact: "Contact",
+          },
+          scrollTxt: "Scroll Down",
+          arrIcon: "fa-arrow-right",
+        },
+      };
+
+      let currentLang = "ar";
+
+      function setLang(lang) {
+        currentLang = lang;
+        const t = T[lang];
+        const html = document.getElementById("HR");
+        const isAr = lang === "ar";
+
+        html.setAttribute("lang", lang);
+        html.setAttribute("dir", isAr ? "rtl" : "ltr");
+        document.title = t.pageTitle;
+
+        /* brand */
+        document.getElementById("brand-txt").innerHTML = t.brand;
+        document.getElementById("ld-txt2").textContent = t.loaderSub;
+
+        /* search placeholders */
+        document.getElementById("desk-search-inp").placeholder = t.searchPh;
+        document.getElementById("mob-search-inp").placeholder = t.searchPh;
+
+        /* nav links */
+        document.getElementById("nl-home").textContent = t.nl.home;
+        document.getElementById("nl-prop").textContent = t.nl.prop;
+        document.getElementById("nl-ware").textContent = t.nl.ware;
+        document.getElementById("nl-land").textContent = t.nl.land;
+        document.getElementById("nl-svc").textContent = t.nl.svc;
+        document.getElementById("nl-about").textContent = t.nl.about;
+        document.getElementById("nl-contact").textContent = t.nl.contact;
+        /* mobile nav */
+        document.getElementById("ml-home-t").textContent = t.nl.home;
+        document.getElementById("ml-prop-t").textContent = t.nl.prop;
+        document.getElementById("ml-ware-t").textContent = t.nl.ware;
+        document.getElementById("ml-land-t").textContent = t.nl.land;
+        document.getElementById("ml-svc-t").textContent = t.nl.svc;
+        document.getElementById("ml-about-t").textContent = t.nl.about;
+        document.getElementById("ml-contact-t").textContent = t.nl.contact;
+
+        /* buttons */
+        document.getElementById("nb-login").textContent = t.nbLogin;
+        document.getElementById("nb-reg").textContent = t.nbReg;
+        document.getElementById("nb-req").textContent = t.nbReq;
+        document.getElementById("mob-login").textContent = t.nbLogin;
+        document.getElementById("mob-reg").textContent = t.nbReg;
+        document.getElementById("mob-req").textContent = t.nbReq;
+        document.getElementById("langTxt").textContent =
+          isAr ? "English" : "العربية";
+
+        /* hero */
+        document.getElementById("hero-badge-txt").textContent = t.heroBadge;
+        document.getElementById("hero-title").innerHTML = t.heroTitle;
+        document.getElementById("hero-sub").textContent = t.heroSub;
+        document.getElementById("cta-main-t").textContent = t.ctaMain;
+        document.getElementById("cta-sec-t").textContent = t.ctaSec;
+        document.getElementById("st1").textContent = t.st1;
+        document.getElementById("st2").textContent = t.st2;
+        document.getElementById("st3").textContent = t.st3;
+        document.getElementById("st4").textContent = t.st4;
+        document.getElementById("feat-badge-t").textContent = t.featBadge;
+        document.getElementById("ftag-t").textContent = t.ftagT;
+        document.getElementById("ftag-s").textContent = t.ftagS;
+        document.getElementById("card-price").childNodes[0].textContent =
+          t.cardPrice + " ";
+        document.getElementById("card-price-s").textContent = t.cardPriceS;
+        document.getElementById("card-name").textContent = t.cardName;
+        document.getElementById("cm-beds").textContent = t.cmBeds;
+        document.getElementById("cm-baths").textContent = t.cmBaths;
+        document.getElementById("loc-title").textContent = t.locTitle;
+        document.getElementById("loc-sub").textContent = t.locSub;
+
+        /* cats */
+        document.getElementById("cats-label").textContent = t.catsLabel;
+        document.getElementById("cc1").textContent = t.cc1;
+        document.getElementById("cc2").textContent = t.cc2;
+        document.getElementById("cc3").textContent = t.cc3;
+        document.getElementById("cc4").textContent = t.cc4;
+        /* arrow direction */
+        ["cc1-arr", "cc2-arr", "cc3-arr", "cc4-arr"].forEach((id) => {
+          const el = document.getElementById(id);
+          el.className = "fa-solid " + t.arrIcon;
+        });
+
+        /* search */
+        document.getElementById("tab1").textContent = t.tab1;
+        document.getElementById("tab2").textContent = t.tab2;
+        document.getElementById("tab3").textContent = t.tab3;
+        document.getElementById("sl1").textContent = t.sl1;
+        document.getElementById("sl2").textContent = t.sl2;
+        document.getElementById("sl3").textContent = t.sl3;
+        document.getElementById("sl4").textContent = t.sl4;
+        document.getElementById("sl5").textContent = t.sl5;
+        document.getElementById("srch-btn-t").textContent = t.srchBtn;
+        document.getElementById("scroll-txt").textContent = t.scrollTxt;
+
+        /* dropdown active state */
+        document.getElementById("opt-ar").classList.toggle("active", isAr);
+        document.getElementById("opt-en").classList.toggle("active", !isAr);
+        document.getElementById("chk-ar").style.display =
+          isAr ? "inline" : "none";
+        document.getElementById("chk-en").style.display =
+          isAr ? "none" : "inline";
+        document.getElementById("mob-ar").classList.toggle("active", isAr);
+        document.getElementById("mob-en").classList.toggle("active", !isAr);
+
+        /* recount stats with correct locale */
+        counted = false;
+        document
+          .querySelectorAll("[data-count]")
+          .forEach((el) => (el.textContent = "0"));
+        animCounters();
+      }
+    </script>
+  </body>
 </html>
