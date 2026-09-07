@@ -1,1821 +1,567 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NakhilEstate — Saudi Arabia's Premier Real Estate Platform</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Tajawal:wght@300;400;500;700;800;900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-      rel="stylesheet"
-    />
-    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
-    <style>
-      /* ═══════════════════════════════════════════════
-   ROOT TOKENS
-═══════════════════════════════════════════════ */
-      :root {
-        --teal: #0d9488;
-        --teal-deep: #065f46;
-        --navy: #064e3b;
-        --emerald: #34d399;
-        --emerald-lt: #6ee7b7;
-        --surface: #f0fdfa;
-        --border-lt: #ccfbf1;
-        --muted: #64748b;
-        --success: #22c55e;
-        --grad: linear-gradient(135deg, #0d9488 0%, #065f46 100%);
-        --grad-em: linear-gradient(135deg, #34d399 0%, #0d9488 100%);
-        --font-en: "Inter", sans-serif;
-        --font-ar: "Tajawal", sans-serif;
-      }
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        font-family: var(--font-en);
-        color: var(--navy);
-        overflow-x: hidden;
-        background: #fff;
-      }
-      html[lang="ar"] body {
-        font-family: var(--font-ar);
-      }
-      ::-webkit-scrollbar {
-        width: 4px;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: var(--teal);
-        border-radius: 4px;
-      }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cronagel International Trade Consulting</title>
+<meta name="description" content="Cronagel is a commercial adviser and transaction coordinator connecting Saudi companies with qualified manufacturers, suppliers and international partners.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,680&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#080F1F;
+    --navy-900:#0D1A33;
+    --navy-800:#142647;
+    --navy-700:#1C335C;
+    --gold-500:#C9A24C;
+    --gold-300:#E3C783;
+    --gold-100:#F3E7C8;
+    --cream:#F6F3EC;
+    --cream-2:#EFEAE0;
+    --ink:#1B1E24;
+    --muted-on-navy:#93A0BE;
+    --muted-on-cream:#63677A;
+    --line-on-navy:rgba(201,162,76,0.28);
+    --line-on-cream:rgba(20,38,71,0.12);
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  @media (max-width:640px){.wrap{padding:0 20px;}}
 
-      /* ═══════════════════════════════════════════════
-   CINEMATIC HERO BACKGROUND — KEN BURNS
-═══════════════════════════════════════════════ */
-      #hero-bg-wrap {
-        position: absolute;
-        inset: 0;
-        overflow: hidden;
-        z-index: 0;
-      }
-      .hero-bg-slide {
-        position: absolute;
-        inset: -8%; /* oversize so pan never reveals edges */
-        background-size: cover;
-        background-position: center;
-        opacity: 0;
-        will-change: transform, opacity;
-        animation: none;
-      }
-      .hero-bg-slide.active {
-        opacity: 1;
-        animation: kenBurns 12s ease-in-out forwards;
-      }
-      .hero-bg-slide.leaving {
-        opacity: 0;
-        transition: opacity 1.6s ease;
-      }
-      @keyframes kenBurns {
-        0% {
-          transform: scale(1) translate(0%, 0%);
-          opacity: 1;
-        }
-        100% {
-          transform: scale(1.12) translate(-2%, -1%);
-          opacity: 1;
-        }
-      }
-      /* Overlay gradient — deep emerald vignette */
-      #hero-overlay {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        background:
-          linear-gradient(
-            180deg,
-            rgba(4, 20, 14, 0.55) 0%,
-            rgba(4, 20, 14, 0.2) 40%,
-            rgba(4, 20, 14, 0.72) 100%
-          ),
-          linear-gradient(90deg, rgba(4, 20, 14, 0.65) 0%, transparent 60%);
-      }
-      html[lang="ar"] #hero-overlay {
-        background:
-          linear-gradient(
-            180deg,
-            rgba(4, 20, 14, 0.55) 0%,
-            rgba(4, 20, 14, 0.2) 40%,
-            rgba(4, 20, 14, 0.72) 100%
-          ),
-          linear-gradient(270deg, rgba(4, 20, 14, 0.65) 0%, transparent 60%);
-      }
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(8,15,31,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-on-navy);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 32px;max-width:1180px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand img{height:40px;width:auto;}
+  .brand-text{display:flex;flex-direction:column;line-height:1.1;}
+  .brand-text .name{color:#fff;font-family:'Fraunces',serif;font-weight:600;font-size:19px;letter-spacing:0.02em;}
+  .brand-text .sub{color:var(--gold-300);font-size:9.5px;letter-spacing:0.16em;font-family:'JetBrains Mono',monospace;margin-top:2px;white-space:nowrap;}
+  @media (max-width:400px){.brand-text .sub{display:none;}}
+  .nav-links{display:flex;gap:34px;align-items:center;}
+  .nav-links a{
+    color:var(--muted-on-navy);font-size:14px;font-weight:500;
+    position:relative;padding:6px 0;transition:color .2s ease;
+  }
+  .nav-links a:hover{color:#fff;}
+  .nav-cta{
+    display:flex;align-items:center;gap:14px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:11px 22px;font-size:13.5px;font-weight:600;letter-spacing:0.02em;
+    border-radius:var(--radius);cursor:pointer;border:1px solid transparent;
+    transition:all .2s ease;white-space:nowrap;
+  }
+  .btn-gold{background:var(--gold-500);color:var(--navy-950);}
+  .btn-gold:hover{background:var(--gold-300);}
+  .btn-ghost-navy{border-color:rgba(255,255,255,0.28);color:#fff;background:transparent;}
+  .btn-ghost-navy:hover{border-color:var(--gold-500);color:var(--gold-300);}
+  .btn-outline-gold{border-color:var(--gold-500);color:var(--navy-950);background:transparent;}
+  .btn-outline-gold:hover{background:var(--gold-100);}
+  .menu-toggle{display:none;background:none;border:none;color:#fff;font-size:22px;cursor:pointer;}
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .nav-cta{display:none;}
+    .menu-toggle{display:block;}
+  }
 
-      /* Particle canvas */
-      #particle-canvas {
-        position: absolute;
-        inset: 0;
-        z-index: 2;
-        pointer-events: none;
-        opacity: 0.45;
-      }
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;background:var(--navy-950);color:#fff;overflow:hidden;
+    padding:96px 0 0 0;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 82% 8%, rgba(201,162,76,0.10), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 10% 90%, rgba(28,51,92,0.55), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;
+    padding-bottom:64px;
+  }
+  @media (max-width:960px){.hero-inner{grid-template-columns:1fr;}}
+  .eyebrow{
+    color:var(--gold-300);font-size:11.5px;margin-bottom:22px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow .dot{width:5px;height:5px;background:var(--gold-500);border-radius:50%;display:inline-block;}
+  .hero h1{
+    font-size:clamp(34px,4.6vw,54px);line-height:1.08;color:#fff;
+    max-width:640px;
+  }
+  .hero h1 em{color:var(--gold-300);font-style:normal;}
+  .hero p.lead{
+    margin-top:24px;font-size:17px;line-height:1.65;color:var(--muted-on-navy);max-width:520px;
+  }
+  .hero-ctas{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;}
+  .trust-strip{
+    margin-top:40px;display:flex;gap:26px;flex-wrap:wrap;color:var(--muted-on-navy);font-size:12.5px;
+  }
+  .trust-strip span{display:flex;align-items:center;gap:8px;}
+  .trust-strip .tick{color:var(--gold-500);font-size:13px;}
 
-      /* ═══════════════════════════════════════════════
-   LOADER
-═══════════════════════════════════════════════ */
-      #loader {
-        position: fixed;
-        inset: 0;
-        background: linear-gradient(135deg, #041c10, #065f46);
-        z-index: 99999;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition:
-          opacity 0.8s,
-          visibility 0.8s;
-      }
-      #loader.hidden {
-        opacity: 0;
-        visibility: hidden;
-      }
-      .loader-inner {
-        text-align: center;
-      }
-      .loader-logo {
-        width: 64px;
-        height: 64px;
-        background: var(--grad);
-        border-radius: 18px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 28px;
-        color: #fff;
-        margin: 0 auto 16px;
-        box-shadow: 0 0 40px rgba(13, 148, 136, 0.5);
-        animation: logoPulse 1.6s ease-in-out infinite;
-      }
-      @keyframes logoPulse {
-        0%,
-        100% {
-          box-shadow: 0 0 20px rgba(13, 148, 136, 0.4);
-        }
-        50% {
-          box-shadow: 0 0 60px rgba(13, 148, 136, 0.8);
-        }
-      }
-      .loader-ring {
-        width: 48px;
-        height: 48px;
-        border: 2.5px solid rgba(52, 211, 153, 0.15);
-        border-top-color: #34d399;
-        border-radius: 50%;
-        animation: spin 0.85s linear infinite;
-        margin: 0 auto 14px;
-      }
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-      .loader-text {
-        color: rgba(255, 255, 255, 0.4);
-        font-size: 0.75rem;
-        letter-spacing: 3px;
-        font-weight: 600;
-      }
+  /* signature bridge graphic */
+  .bridge-card{
+    position:relative;
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+    border:1px solid var(--line-on-navy);
+    border-radius:4px;
+    padding:38px 30px 30px;
+  }
+  .bridge-label{color:var(--muted-on-navy);font-size:10.5px;margin-bottom:22px;}
+  .bridge-svg{width:100%;height:auto;display:block;}
+  .bridge-node-label{
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;fill:#D7DEEC;letter-spacing:0.04em;
+  }
+  .bridge-node-sub{font-family:'Inter',sans-serif;font-size:9px;fill:var(--muted-on-navy);}
+  .bridge-path{
+    stroke:var(--gold-500);stroke-width:1.4;fill:none;
+    stroke-dasharray:520;stroke-dashoffset:520;
+    animation:draw 2.4s ease forwards .4s;
+  }
+  .bridge-path.secondary{stroke:var(--gold-300);opacity:.55;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.4s ease forwards .8s;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .bridge-node circle{fill:var(--navy-950);stroke:var(--gold-500);stroke-width:1.5;}
+  .bridge-node.mid circle{stroke:var(--gold-300);}
+  .bridge-caption{margin-top:20px;font-size:12.5px;color:var(--muted-on-navy);line-height:1.6;border-top:1px solid var(--line-on-navy);padding-top:16px;}
 
-      /* ═══════════════════════════════════════════════
-   NAVBAR
-═══════════════════════════════════════════════ */
-      #navbar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 1000;
-        padding: 14px 0;
-        background: rgba(4, 20, 14, 0.25);
-        backdrop-filter: blur(16px);
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      }
-      #navbar.scrolled {
-        background: rgba(4, 20, 14, 0.92);
-        box-shadow: 0 4px 40px rgba(0, 0, 0, 0.35);
-        padding: 10px 0;
-      }
-      .nav-logo {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        text-decoration: none;
-      }
-      .nav-logo-icon {
-        width: 42px;
-        height: 42px;
-        background: var(--grad);
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 18px;
-        color: #fff;
-        box-shadow: 0 4px 18px rgba(13, 148, 136, 0.45);
-        transition: transform 0.3s;
-      }
-      .nav-logo:hover .nav-logo-icon {
-        transform: rotate(-6deg) scale(1.08);
-      }
-      .nav-logo-text {
-        font-size: 1.25rem;
-        font-weight: 800;
-        color: #fff;
-        letter-spacing: -0.5px;
-      }
-      html[lang="ar"] .nav-logo-text {
-        font-family: var(--font-ar);
-      }
-      .nav-logo-text em {
-        font-style: normal;
-        color: var(--emerald);
-      }
-      .nav-link-item {
-        color: rgba(255, 255, 255, 0.8) !important;
-        font-size: 0.88rem;
-        font-weight: 500;
-        padding: 6px 14px !important;
-        border-radius: 8px;
-        transition: all 0.3s;
-        position: relative;
-        text-decoration: none;
-      }
-      html[lang="ar"] .nav-link-item {
-        font-family: var(--font-ar);
-      }
-      .nav-link-item::after {
-        content: "";
-        position: absolute;
-        bottom: 4px;
-        left: 50%;
-        right: 50%;
-        height: 2px;
-        background: var(--emerald);
-        border-radius: 2px;
-        transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-      }
-      .nav-link-item:hover {
-        color: #fff !important;
-      }
-      .nav-link-item:hover::after {
-        left: 14px;
-        right: 14px;
-      }
+  @media (prefers-reduced-motion: reduce){
+    .bridge-path,.bridge-path.secondary{animation:none;stroke-dashoffset:0;}
+  }
 
-      .btn-nl {
-        border-radius: 10px !important;
-        padding: 8px 18px !important;
-        font-weight: 600;
-        font-size: 0.85rem;
-        transition: all 0.3s;
-        cursor: pointer;
-      }
-      html[lang="ar"] .btn-nl {
-        font-family: var(--font-ar);
-      }
-      .btn-nl-ghost {
-        color: #fff !important;
-        border: 1.5px solid rgba(255, 255, 255, 0.25) !important;
-        background: transparent !important;
-      }
-      .btn-nl-ghost:hover {
-        border-color: var(--emerald) !important;
-        background: rgba(52, 211, 153, 0.1) !important;
-      }
-      .btn-nl-primary {
-        background: var(--grad) !important;
-        color: #fff !important;
-        border: none !important;
-        box-shadow: 0 4px 18px rgba(13, 148, 136, 0.4);
-      }
-      .btn-nl-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 28px rgba(13, 148, 136, 0.6) !important;
-      }
-      .btn-nl-dash {
-        background: rgba(52, 211, 153, 0.1) !important;
-        color: var(--emerald) !important;
-        border: 1.5px solid rgba(52, 211, 153, 0.28) !important;
-      }
-      .btn-nl-dash:hover {
-        background: rgba(52, 211, 153, 0.2) !important;
-        transform: translateY(-2px);
-      }
+  /* ---------- METRICS STRIP ---------- */
+  .metrics{
+    background:var(--navy-900);border-top:1px solid var(--line-on-navy);border-bottom:1px solid var(--line-on-navy);
+  }
+  .metrics-inner{
+    display:grid;grid-template-columns:repeat(4,1fr);
+  }
+  .metric{
+    padding:26px 20px;text-align:center;border-right:1px solid var(--line-on-navy);
+  }
+  .metric:last-child{border-right:none;}
+  .metric .num{font-family:'Fraunces',serif;font-weight:600;font-size:28px;color:var(--gold-300);}
+  .metric .label{margin-top:6px;font-size:11px;color:var(--muted-on-navy);letter-spacing:0.06em;}
+  @media (max-width:760px){
+    .metrics-inner{grid-template-columns:repeat(2,1fr);}
+    .metric:nth-child(2){border-right:none;}
+  }
 
-      /* Language toggle */
-      .lang-btn {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1.5px solid rgba(52, 211, 153, 0.32);
-        border-radius: 100px;
-        padding: 7px 15px;
-        color: #fff;
-        font-size: 0.82rem;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all 0.3s;
-        white-space: nowrap;
-        backdrop-filter: blur(8px);
-      }
-      .lang-btn:hover {
-        background: rgba(52, 211, 153, 0.14);
-        border-color: var(--emerald);
-        box-shadow: 0 4px 20px rgba(52, 211, 153, 0.2);
-      }
-      .lang-btn i {
-        color: var(--emerald);
-        font-size: 13px;
-      }
+  /* ---------- SECTION SHARED ---------- */
+  section.pad{padding:96px 0;}
+  @media (max-width:760px){section.pad{padding:64px 0;}}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head .mono{color:var(--gold-500);font-size:11px;margin-bottom:14px;display:block;}
+  .section-head h2{font-size:clamp(26px,3vw,36px);line-height:1.18;color:var(--navy-950);}
+  .section-head p{margin-top:16px;color:var(--muted-on-cream);font-size:15.5px;line-height:1.7;}
 
-      .nav-toggler {
-        border: 1.5px solid rgba(255, 255, 255, 0.25);
-        border-radius: 10px;
-        padding: 8px 12px;
-        background: rgba(255, 255, 255, 0.07);
-        color: #fff;
-        cursor: pointer;
-      }
-      #mobileMenu {
-        display: none;
-        padding-top: 14px;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-        margin-top: 12px;
-      }
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+  @media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:36px;}}
+  .about-copy p{font-size:15.5px;line-height:1.75;color:#3B3F49;margin:0 0 16px;}
+  .vm-card{
+    background:#fff;border:1px solid var(--line-on-cream);border-radius:3px;padding:26px 26px;margin-bottom:16px;
+  }
+  .vm-card .tag{font-size:10.5px;color:var(--gold-500);margin-bottom:10px;display:block;}
+  .vm-card h3{font-size:18px;color:var(--navy-950);font-weight:600;margin-bottom:8px;}
+  .vm-card p{font-size:14px;color:var(--muted-on-cream);line-height:1.65;margin:0;}
 
-      /* ═══════════════════════════════════════════════
-   HERO SECTION
-═══════════════════════════════════════════════ */
-      #hero {
-        min-height: 100vh;
-        position: relative;
-        display: flex;
-        align-items: center;
-      }
-      .hero-content {
-        position: relative;
-        z-index: 3;
-        padding-top: 100px;
-        padding-bottom: 40px;
-      }
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-on-cream);
+    border:1px solid var(--line-on-cream);
+  }
+  @media (max-width:900px){.services-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.services-grid{grid-template-columns:1fr;}}
+  .service-card{
+    background:var(--cream);padding:32px 28px;transition:background .2s ease;
+  }
+  .service-card:hover{background:#fff;}
+  .service-card .idx{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold-500);margin-bottom:14px;display:block;}
+  .service-card h3{font-size:16.5px;font-weight:600;color:var(--navy-950);margin-bottom:10px;line-height:1.3;}
+  .service-card p{font-size:13.5px;color:var(--muted-on-cream);line-height:1.6;margin:0;}
 
-      /* Badge */
-      .hero-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        background: rgba(13, 148, 136, 0.18);
-        border: 1px solid rgba(52, 211, 153, 0.38);
-        border-radius: 100px;
-        padding: 8px 20px;
-        color: var(--emerald);
-        font-size: 0.82rem;
-        font-weight: 600;
-        margin-bottom: 20px;
-        backdrop-filter: blur(10px);
-        letter-spacing: 0.3px;
-      }
-      .badge-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--success);
-        box-shadow: 0 0 10px var(--success);
-        animation: pulse 2s ease-in-out infinite;
-        flex-shrink: 0;
-      }
-      @keyframes pulse {
-        0%,
-        100% {
-          opacity: 1;
-          transform: scale(1);
-        }
-        50% {
-          opacity: 0.4;
-          transform: scale(0.85);
-        }
-      }
+  /* ---------- SECTORS ---------- */
+  .sectors-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+  @media (max-width:900px){.sectors-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.sectors-grid{grid-template-columns:1fr;}}
+  .sector-card{
+    border:1px solid var(--line-on-cream);padding:24px 20px;border-radius:3px;background:#fff;
+  }
+  .sector-card h3{font-size:14.5px;font-weight:600;color:var(--navy-950);margin-bottom:8px;line-height:1.3;}
+  .sector-card p{font-size:12.5px;color:var(--muted-on-cream);line-height:1.55;margin:0;}
 
-      /* Hero title */
-      .hero-title {
-        font-size: clamp(2.2rem, 5vw, 3.9rem);
-        font-weight: 900;
-        color: #fff;
-        line-height: 1.09;
-        letter-spacing: -2px;
-        margin-bottom: 18px;
-        text-shadow: 0 4px 32px rgba(0, 0, 0, 0.4);
-      }
-      html[lang="ar"] .hero-title {
-        font-family: var(--font-ar);
-        letter-spacing: 0;
-        line-height: 1.28;
-      }
-      .hero-title .hl {
-        background: linear-gradient(135deg, #34d399, #6ee7b7);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-      .hero-sub {
-        font-size: 1.02rem;
-        color: rgba(255, 255, 255, 0.72);
-        line-height: 1.78;
-        max-width: 520px;
-        margin-bottom: 30px;
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
-      }
-      html[lang="ar"] .hero-sub {
-        font-family: var(--font-ar);
-        max-width: 100%;
-      }
+  /* ---------- PROCESS ---------- */
+  .process{background:var(--navy-950);color:#fff;}
+  .process .section-head h2{color:#fff;}
+  .process .section-head p{color:var(--muted-on-navy);}
+  .process .section-head .mono{color:var(--gold-500);}
+  .process-list{display:flex;flex-direction:column;}
+  .process-item{
+    display:grid;grid-template-columns:70px 1fr;gap:24px;
+    padding:26px 0;border-top:1px solid var(--line-on-navy);
+  }
+  .process-item:last-child{border-bottom:1px solid var(--line-on-navy);}
+  .process-item .step-num{font-family:'Fraunces',serif;font-size:24px;color:var(--gold-300);font-weight:600;}
+  .process-item h3{font-size:16.5px;font-weight:600;color:#fff;margin-bottom:6px;}
+  .process-item p{font-size:14px;color:var(--muted-on-navy);line-height:1.6;margin:0;max-width:560px;}
 
-      /* CTA row */
-      .hero-ctas {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
-      }
-      .btn-cta-primary {
-        background: var(--grad);
-        color: #fff;
-        border: none;
-        border-radius: 14px;
-        padding: 15px 30px;
-        font-weight: 700;
-        font-size: 0.97rem;
-        transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-        box-shadow: 0 8px 30px rgba(13, 148, 136, 0.5);
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-      }
-      html[lang="ar"] .btn-cta-primary {
-        font-family: var(--font-ar);
-      }
-      .btn-cta-primary:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 18px 48px rgba(13, 148, 136, 0.65);
-        color: #fff;
-      }
-      .btn-cta-secondary {
-        background: rgba(255, 255, 255, 0.08);
-        color: #fff;
-        border: 1.5px solid rgba(255, 255, 255, 0.28);
-        border-radius: 14px;
-        padding: 15px 30px;
-        font-weight: 600;
-        font-size: 0.97rem;
-        transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        backdrop-filter: blur(10px);
-      }
-      html[lang="ar"] .btn-cta-secondary {
-        font-family: var(--font-ar);
-      }
-      .btn-cta-secondary:hover {
-        background: rgba(255, 255, 255, 0.15);
-        border-color: rgba(52, 211, 153, 0.5);
-        transform: translateY(-4px);
-        color: #fff;
-      }
+  /* ---------- VALUES ---------- */
+  .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  @media (max-width:900px){.values-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.values-grid{grid-template-columns:1fr;}}
+  .value-card{padding-top:20px;border-top:2px solid var(--gold-500);}
+  .value-card h3{font-size:15.5px;font-weight:600;color:var(--navy-950);margin-bottom:8px;}
+  .value-card p{font-size:13.5px;color:var(--muted-on-cream);line-height:1.6;margin:0;}
 
-      /* ── HERO STATS PANEL ── */
-      .hero-stats-panel {
-        margin-top: 36px;
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        background: rgba(5, 28, 18, 0.55);
-        border: 1px solid rgba(52, 211, 153, 0.18);
-        border-radius: 20px;
-        overflow: hidden;
-        backdrop-filter: blur(22px);
-        -webkit-backdrop-filter: blur(22px);
-        box-shadow:
-          0 24px 64px rgba(0, 0, 0, 0.4),
-          0 0 0 0.5px rgba(52, 211, 153, 0.08) inset;
-      }
-      .hs-item {
-        padding: 20px 22px;
-        border-right: 1px solid rgba(52, 211, 153, 0.1);
-        position: relative;
-        transition: background 0.35s;
-        overflow: hidden;
-      }
-      html[lang="ar"] .hs-item {
-        border-right: none;
-        border-left: 1px solid rgba(52, 211, 153, 0.1);
-      }
-      .hs-item:last-child {
-        border-right: none;
-      }
-      html[lang="ar"] .hs-item:last-child {
-        border-left: none;
-      }
-      .hs-item::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 2px;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          var(--emerald),
-          transparent
-        );
-        opacity: 0;
-        transition: opacity 0.35s;
-      }
-      .hs-item:hover {
-        background: rgba(13, 148, 136, 0.12);
-      }
-      .hs-item:hover::before {
-        opacity: 1;
-      }
-      .hs-icon {
-        font-size: 11px;
-        color: var(--emerald);
-        margin-bottom: 7px;
-        opacity: 0.75;
-      }
-      .hs-num {
-        font-size: 1.7rem;
-        font-weight: 900;
-        color: #fff;
-        line-height: 1;
-        letter-spacing: -1px;
-      }
-      html[lang="ar"] .hs-num {
-        font-family: var(--font-ar);
-        letter-spacing: 0;
-      }
-      .hs-label {
-        font-size: 0.7rem;
-        color: rgba(255, 255, 255, 0.48);
-        font-weight: 500;
-        margin-top: 4px;
-        line-height: 1.3;
-      }
-      html[lang="ar"] .hs-label {
-        font-family: var(--font-ar);
-        font-size: 0.78rem;
-      }
+  /* ---------- CTA BANNER ---------- */
+  .cta-banner{
+    background:var(--navy-900);border-top:1px solid var(--line-on-navy);
+    padding:80px 0;color:#fff;text-align:center;
+  }
+  .cta-banner h2{color:#fff;font-size:clamp(24px,3vw,32px);max-width:640px;margin:0 auto;line-height:1.25;}
+  .cta-banner p{color:var(--muted-on-navy);margin-top:16px;font-size:14.5px;}
+  .cta-actions{display:flex;gap:14px;justify-content:center;margin-top:32px;flex-wrap:wrap;}
 
-      /* ── PROPERTY CARD ── */
-      .glass-card {
-        background: rgba(5, 28, 18, 0.6);
-        backdrop-filter: blur(28px);
-        -webkit-backdrop-filter: blur(28px);
-        border: 1px solid rgba(52, 211, 153, 0.16);
-        border-radius: 22px;
-        overflow: hidden;
-        box-shadow:
-          0 40px 80px rgba(0, 0, 0, 0.5),
-          0 0 0 0.5px rgba(52, 211, 153, 0.06) inset;
-      }
-      .prop-img-wrap {
-        position: relative;
-        overflow: hidden;
-        height: 220px;
-      }
-      .prop-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 6s ease;
-      }
-      .glass-card:hover .prop-img {
-        transform: scale(1.06);
-      }
-      .prop-badge-float {
-        position: absolute;
-        top: 14px;
-        background: linear-gradient(135deg, #22c55e, #16a34a);
-        color: #fff;
-        border-radius: 100px;
-        padding: 5px 14px;
-        font-size: 0.76rem;
-        font-weight: 700;
-        box-shadow: 0 4px 18px rgba(34, 197, 94, 0.5);
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
-      html[lang="en"] .prop-badge-float {
-        right: 14px;
-      }
-      html[lang="ar"] .prop-badge-float {
-        left: 14px;
-        font-family: var(--font-ar);
-      }
-      .prop-body {
-        padding: 20px;
-      }
-      .prop-price {
-        font-size: 1.5rem;
-        font-weight: 900;
-        color: #fff;
-        display: flex;
-        align-items: baseline;
-        gap: 8px;
-      }
-      html[lang="ar"] .prop-price {
-        font-family: var(--font-ar);
-      }
-      .prop-price-tag {
-        font-size: 0.82rem;
-        color: var(--emerald);
-        font-weight: 500;
-      }
-      .prop-name {
-        color: rgba(255, 255, 255, 0.65);
-        font-size: 0.86rem;
-        margin-top: 6px;
-      }
-      html[lang="ar"] .prop-name {
-        font-family: var(--font-ar);
-      }
-      .prop-meta {
-        display: flex;
-        gap: 16px;
-        margin-top: 13px;
-        flex-wrap: wrap;
-      }
-      .prop-meta-item {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        color: rgba(255, 255, 255, 0.45);
-        font-size: 0.8rem;
-      }
-      html[lang="ar"] .prop-meta-item {
-        font-family: var(--font-ar);
-      }
-      .prop-meta-item i {
-        color: var(--emerald);
-        font-size: 11px;
-      }
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--navy-950);color:var(--muted-on-navy);padding:56px 0 28px;font-size:13px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;}
+  @media (max-width:800px){.footer-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:520px){.footer-grid{grid-template-columns:1fr;}}
+  .footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+  .footer-brand img{height:34px;}
+  .footer-brand .name{color:#fff;font-family:'Fraunces',serif;font-size:16px;}
+  footer h4{color:#fff;font-size:12px;letter-spacing:0.08em;margin-bottom:16px;font-weight:600;}
+  footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  footer a:hover{color:var(--gold-300);}
+  .footer-bottom{
+    margin-top:48px;padding-top:24px;border-top:1px solid var(--line-on-navy);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;
+  }
+  .placeholder-note{color:var(--gold-300);opacity:.85;}
 
-      /* Map mini */
-      .map-mini {
-        margin-top: 12px;
-        background: rgba(5, 28, 18, 0.58);
-        backdrop-filter: blur(20px);
-        border: 1px solid rgba(52, 211, 153, 0.14);
-        border-radius: 16px;
-        padding: 15px 18px;
-        display: flex;
-        align-items: center;
-        gap: 13px;
-        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
-      }
-      .map-icon {
-        width: 44px;
-        height: 44px;
-        background: var(--grad);
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 17px;
-        color: #fff;
-        flex-shrink: 0;
-        box-shadow: 0 4px 14px rgba(13, 148, 136, 0.4);
-      }
-      .map-text {
-        color: rgba(255, 255, 255, 0.7);
-        font-size: 0.84rem;
-      }
-      html[lang="ar"] .map-text {
-        font-family: var(--font-ar);
-      }
-      .map-text strong {
-        color: #fff;
-        font-weight: 700;
-        display: block;
-        margin-bottom: 2px;
-      }
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
 
-      /* Scroll indicator */
-      .scroll-down {
-        position: absolute;
-        bottom: 26px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 3;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 7px;
-        color: rgba(255, 255, 255, 0.38);
-        font-size: 0.7rem;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        animation: floatDown 2.6s ease-in-out infinite;
-      }
-      .scroll-line {
-        width: 1px;
-        height: 36px;
-        background: linear-gradient(
-          180deg,
-          rgba(52, 211, 153, 0.7),
-          transparent
-        );
-      }
-      @keyframes floatDown {
-        0%,
-        100% {
-          transform: translateX(-50%) translateY(0);
-        }
-        50% {
-          transform: translateX(-50%) translateY(9px);
-        }
-      }
+  /* mobile menu */
+  .mobile-menu{
+    display:none;position:fixed;inset:0;z-index:60;background:var(--navy-950);
+    flex-direction:column;padding:28px 28px;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu .close-btn{align-self:flex-end;background:none;border:none;color:#fff;font-size:26px;cursor:pointer;}
+  .mobile-menu a{color:#fff;font-size:20px;padding:16px 0;border-bottom:1px solid var(--line-on-navy);font-family:'Fraunces',serif;}
+  .mobile-menu .mobile-ctas{display:flex;flex-direction:column;gap:12px;margin-top:28px;}
+  .mobile-menu .mobile-ctas .btn{font-size:15px;padding:14px 20px;}
+</style>
+</head>
+<body>
 
-      /* ═══════════════════════════════════════════════
-   SEARCH BAR
-═══════════════════════════════════════════════ */
-      #search-section {
-        padding: 0;
-        position: relative;
-        z-index: 10;
-        margin-top: -60px;
-      }
-      .search-card {
-        background: #fff;
-        border-radius: 22px;
-        box-shadow:
-          0 32px 80px rgba(6, 78, 59, 0.16),
-          0 4px 20px rgba(0, 0, 0, 0.08);
-        padding: 26px 30px;
-        border: 1px solid rgba(52, 211, 153, 0.12);
-      }
-      .s-label {
-        font-size: 0.74rem;
-        font-weight: 700;
-        color: var(--muted);
-        text-transform: uppercase;
-        letter-spacing: 0.9px;
-        margin-bottom: 8px;
-      }
-      html[lang="ar"] .s-label {
-        font-family: var(--font-ar);
-        text-transform: none;
-        font-size: 0.84rem;
-        letter-spacing: 0;
-      }
-      .s-input {
-        border: 1.5px solid var(--border-lt);
-        border-radius: 11px;
-        padding: 11px 15px;
-        font-size: 0.9rem;
-        width: 100%;
-        transition: all 0.3s;
-        color: var(--navy);
-        background: var(--surface);
-        outline: none;
-      }
-      html[lang="ar"] .s-input {
-        font-family: var(--font-ar);
-      }
-      .s-input:focus {
-        border-color: var(--teal);
-        background: #fff;
-        box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.1);
-      }
-      .s-select {
-        appearance: none;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-        background-repeat: no-repeat;
-        background-position: right 12px center;
-        cursor: pointer;
-      }
-      html[lang="ar"] .s-select {
-        background-position: left 12px center;
-      }
-      .btn-search {
-        background: var(--grad);
-        color: #fff;
-        border: none;
-        border-radius: 11px;
-        padding: 13px 28px;
-        font-weight: 700;
-        font-size: 0.92rem;
-        transition: all 0.3s;
-        width: 100%;
-        box-shadow: 0 6px 22px rgba(13, 148, 136, 0.35);
-        cursor: pointer;
-      }
-      html[lang="ar"] .btn-search {
-        font-family: var(--font-ar);
-      }
-      .btn-search:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 12px 32px rgba(13, 148, 136, 0.5);
-      }
+<header>
+  <nav>
+    <a href="#" class="brand">
+      <img src="assets/emblem.png" alt="Cronagel emblem">
+      <div class="brand-text">
+        <span class="name">Cronagel</span>
+        <span class="sub">INTERNATIONAL TRADE CONSULTING</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#sectors">Sectors</a>
+      <a href="#process">How It Works</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost-navy" style="padding:10px 18px;">Register as Supplier</a>
+      <a href="#contact" class="btn btn-gold">Submit Your Request</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+  </nav>
+</header>
 
-      /* ═══════════════════════════════════════════════
-   SECTION STATS
-═══════════════════════════════════════════════ */
-      #stats {
-        padding: 90px 0;
-        background: rgba(240, 253, 250, 0.97);
-        position: relative;
-        z-index: 1;
-      }
-      .eyebrow {
-        display: inline-block;
-        background: rgba(13, 148, 136, 0.09);
-        color: var(--teal);
-        border: 1px solid rgba(13, 148, 136, 0.2);
-        border-radius: 100px;
-        padding: 6px 18px;
-        font-size: 0.74rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 1.2px;
-        margin-bottom: 14px;
-      }
-      html[lang="ar"] .eyebrow {
-        font-family: var(--font-ar);
-        text-transform: none;
-        font-size: 0.88rem;
-        letter-spacing: 0;
-      }
-      .sec-title {
-        font-size: clamp(1.75rem, 3.5vw, 2.65rem);
-        font-weight: 900;
-        color: var(--navy);
-        line-height: 1.12;
-        letter-spacing: -1.2px;
-        margin-bottom: 14px;
-      }
-      html[lang="ar"] .sec-title {
-        font-family: var(--font-ar);
-        letter-spacing: 0;
-        line-height: 1.3;
-      }
-      .sec-title .hl-blue {
-        color: var(--teal);
-      }
-      .sec-sub {
-        font-size: 1rem;
-        color: var(--muted);
-        line-height: 1.72;
-        max-width: 540px;
-        margin: 0 auto;
-      }
-      html[lang="ar"] .sec-sub {
-        font-family: var(--font-ar);
-      }
-      .sec-divider {
-        width: 52px;
-        height: 3px;
-        background: var(--grad-em);
-        border-radius: 2px;
-        margin: 12px auto 18px;
-      }
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" id="menuClose">×</button>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#sectors">Sectors</a>
+  <a href="#process">How It Works</a>
+  <a href="#contact">Contact</a>
+  <div class="mobile-ctas">
+    <a href="#contact" class="btn btn-ghost-navy">Register as Supplier</a>
+    <a href="#contact" class="btn btn-gold">Submit Your Request</a>
+  </div>
+</div>
 
-      .stat-card {
-        background: #fff;
-        border-radius: 18px;
-        padding: 30px 20px;
-        text-align: center;
-        border: 1px solid rgba(52, 211, 153, 0.13);
-        transition: all 0.38s cubic-bezier(0.4, 0, 0.2, 1);
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 4px 20px rgba(6, 78, 59, 0.06);
-      }
-      .stat-card::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          135deg,
-          rgba(13, 148, 136, 0.03),
-          transparent
-        );
-        opacity: 0;
-        transition: opacity 0.38s;
-      }
-      .stat-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 3px;
-        background: var(--grad-em);
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.42s;
-      }
-      html[lang="ar"] .stat-card::before {
-        transform-origin: right;
-      }
-      .stat-card:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 28px 64px rgba(13, 148, 136, 0.14);
-      }
-      .stat-card:hover::before {
-        transform: scaleX(1);
-      }
-      .stat-card:hover::after {
-        opacity: 1;
-      }
-      .stat-icon-wrap {
-        width: 56px;
-        height: 56px;
-        border-radius: 14px;
-        background: rgba(13, 148, 136, 0.07);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 22px;
-        color: var(--teal);
-        margin: 0 auto 16px;
-        transition: all 0.38s;
-      }
-      .stat-card:hover .stat-icon-wrap {
-        background: var(--grad);
-        color: #fff;
-        transform: scale(1.1) rotate(-6deg);
-        box-shadow: 0 8px 24px rgba(13, 148, 136, 0.35);
-      }
-      .stat-num {
-        font-size: 2.5rem;
-        font-weight: 900;
-        color: var(--navy);
-        line-height: 1;
-      }
-      html[lang="ar"] .stat-num {
-        font-family: var(--font-ar);
-      }
-      .stat-lbl {
-        color: var(--muted);
-        font-size: 0.85rem;
-        margin-top: 6px;
-        font-weight: 500;
-      }
-      html[lang="ar"] .stat-lbl {
-        font-family: var(--font-ar);
-      }
-
-      /* ═══════════════════════════════════════════════
-   BACK TO TOP
-═══════════════════════════════════════════════ */
-      #backToTop {
-        position: fixed;
-        bottom: 26px;
-        right: 26px;
-        width: 46px;
-        height: 46px;
-        border-radius: 13px;
-        background: var(--grad);
-        color: #fff;
-        border: none;
-        font-size: 16px;
-        box-shadow: 0 8px 26px rgba(13, 148, 136, 0.45);
-        opacity: 0;
-        pointer-events: none;
-        transition: all 0.3s;
-        z-index: 999;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-      }
-      #backToTop.show {
-        opacity: 1;
-        pointer-events: all;
-      }
-      #backToTop:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 14px 36px rgba(13, 148, 136, 0.6);
-      }
-
-      /* ═══════════════════════════════════════════════
-   RESPONSIVE
-═══════════════════════════════════════════════ */
-      @media (max-width: 991px) {
-        .d-hide-md {
-          display: none !important;
-        }
-      }
-      @media (max-width: 767px) {
-        #stats {
-          padding: 60px 0;
-        }
-        .search-card {
-          padding: 20px 16px;
-        }
-        .hero-stats-panel {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .hs-item:nth-child(2) {
-          border-right: none;
-        }
-        html[lang="ar"] .hs-item:nth-child(2) {
-          border-left: none;
-        }
-        .hs-item:nth-child(3),
-        .hs-item:nth-child(4) {
-          border-top: 1px solid rgba(52, 211, 153, 0.1);
-        }
-        .hs-num {
-          font-size: 1.45rem;
-        }
-      }
-      @media (max-width: 480px) {
-        .hero-title {
-          letter-spacing: -1px;
-        }
-        .btn-cta-primary,
-        .btn-cta-secondary {
-          padding: 13px 22px;
-          font-size: 0.9rem;
-        }
-        .hs-item {
-          padding: 16px 14px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.01ms !important;
-          transition-duration: 0.01ms !important;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <!-- ═══ LOADER ═══ -->
-    <div id="loader">
-      <div class="loader-inner">
-        <div class="loader-logo">
-          <i class="fa-solid fa-building-columns"></i>
-        </div>
-        <div class="loader-ring"></div>
-        <div class="loader-text">NAKHIL ESTATE</div>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>SAUDI ARABIA &nbsp;·&nbsp; CHINA &nbsp;·&nbsp; INTERNATIONAL MARKETS</div>
+      <h1>Your commercial gateway to <em>qualified</em> manufacturers, suppliers and international partners.</h1>
+      <p class="lead">We assess your request, identify the right source, compare terms and support the transaction from opportunity to execution — with a structured process and no unsupported guarantees.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-gold">Submit Your Request</a>
+        <a href="#contact" class="btn btn-ghost-navy">Register as a Manufacturer or Supplier</a>
+      </div>
+      <div class="trust-strip">
+        <span><span class="tick">—</span> Structured process</span>
+        <span><span class="tick">—</span> Transparent fees</span>
+        <span><span class="tick">—</span> No unsupported guarantees</span>
       </div>
     </div>
 
-    <!-- ═══ NAVBAR ═══ -->
-    <nav id="navbar">
-      <div class="container">
-        <div class="d-flex align-items-center justify-content-between gap-3">
-          <!-- Logo -->
-          <a href="#hero" class="nav-logo flex-shrink-0">
-            <div class="nav-logo-icon">
-              <i class="fa-solid fa-building-columns"></i>
-            </div>
-            <span class="nav-logo-text" id="logo-text"
-              >Nakhil<em>Estate</em></span
-            >
-          </a>
-          <!-- Center links -->
-          <div class="d-none d-xl-flex align-items-center gap-1 d-hide-md">
-            <a class="nav-link-item" href="#hero" data-i18n="nav.home">Home</a>
-            <a
-              class="nav-link-item"
-              href="#properties"
-              data-i18n="nav.properties"
-              >Properties</a
-            >
-            <a class="nav-link-item" href="#contact" data-i18n="nav.contact"
-              >Contact</a
-            >
-          </div>
-          <!-- Right actions -->
-          <div class="d-flex align-items-center gap-2 flex-shrink-0">
-            <button
-              class="btn btn-nl btn-nl-ghost d-none d-md-block"
-              data-i18n="nav.login"
-            >
-              Login
-            </button>
-            <button class="btn btn-nl btn-nl-primary" data-i18n="nav.register">
-              Register
-            </button>
-            <button class="btn btn-nl btn-nl-dash d-none d-lg-block">
-              <i class="fa-solid fa-gauge-high me-1"></i
-              ><span data-i18n="nav.dashboard">Dashboard</span>
-            </button>
-            <button class="lang-btn" id="langToggle">
-              <i class="fa-solid fa-globe"></i>
-              <span id="langLabel">العربية</span>
-            </button>
-            <button class="nav-toggler d-xl-none" id="mobileMenuToggle">
-              <i class="fa-solid fa-bars"></i>
-            </button>
-          </div>
+    <div class="bridge-card">
+      <div class="bridge-label mono">HOW WE BRIDGE MARKETS</div>
+      <svg class="bridge-svg" viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg">
+        <path class="bridge-path" d="M60,170 C125,40 335,40 400,170"></path>
+        <path class="bridge-path secondary" d="M60,170 C125,90 335,90 400,170" opacity="0.5"></path>
+        <g class="bridge-node">
+          <circle cx="60" cy="170" r="5"></circle>
+          <text x="60" y="196" text-anchor="middle" class="bridge-node-label">SAUDI ARABIA</text>
+          <text x="60" y="208" text-anchor="middle" class="bridge-node-sub">Demand &amp; Execution</text>
+        </g>
+        <g class="bridge-node mid">
+          <circle cx="230" cy="30" r="4.5"></circle>
+          <text x="230" y="18" text-anchor="middle" class="bridge-node-label">CHINA</text>
+        </g>
+        <g class="bridge-node">
+          <circle cx="400" cy="170" r="5"></circle>
+          <text x="400" y="196" text-anchor="middle" class="bridge-node-label">GLOBAL MARKETS</text>
+          <text x="400" y="208" text-anchor="middle" class="bridge-node-sub">Manufacturers &amp; Partners</text>
+        </g>
+      </svg>
+      <div class="bridge-caption">Cronagel sits between demand and the market — verifying sources, structuring terms and coordinating execution on both sides.</div>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="wrap metrics-inner">
+      <div class="metric"><div class="num">10</div><div class="label mono">SERVICE LINES</div></div>
+      <div class="metric"><div class="num">06</div><div class="label mono">CORE VALUES</div></div>
+      <div class="metric"><div class="num">05</div><div class="label mono">STEP PROCESS</div></div>
+      <div class="metric"><div class="num">05</div><div class="label mono">PRIORITY SECTORS</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="pad" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="section-head" style="margin-bottom:28px;">
+          <span class="mono">ABOUT CRONAGEL</span>
+          <h2>An independent commercial adviser positioned between demand and the market.</h2>
         </div>
-        <!-- Mobile menu -->
-        <div id="mobileMenu">
-          <div class="d-flex flex-column gap-1 pb-2">
-            <a class="nav-link-item" href="#hero" data-i18n="nav.home">Home</a>
-            <a
-              class="nav-link-item"
-              href="#properties"
-              data-i18n="nav.properties"
-              >Properties</a
-            >
-            <a class="nav-link-item" href="#contact" data-i18n="nav.contact"
-              >Contact</a
-            >
-          </div>
+        <div class="about-copy">
+          <p>Cronagel International Trade Consulting is a commercial partner that shortens the distance between opportunity and execution. We work with companies, investors, contractors and distributors that have genuine demand, converting their requirements into a structured brief suitable for presentation to the right manufacturer, supplier or strategic partner.</p>
+          <p>We also help international manufacturers understand the Saudi market, identify serious local partners and build practical market-entry models based on demand, resources and measurable commitments — rather than general promises.</p>
         </div>
       </div>
-    </nav>
-
-    <!-- ═══ HERO ═══ -->
-    <section id="hero">
-      <!-- Living cinematic background -->
-      <div id="hero-bg-wrap">
-        <div
-          class="hero-bg-slide"
-          id="bg0"
-          style="
-            background-image: url(images/nakhil-estate/bg.png);
-          "
-        ></div>
-        <div
-          class="hero-bg-slide"
-          id="bg1"
-          style="
-            background-image: url(images/nakhil-estate/bg.png);
-          "
-        ></div>
-        <div
-          class="hero-bg-slide"
-          id="bg2"
-          style="
-            background-image: url(images/nakhil-estate/bg.png);
-          "
-        ></div>
-      </div>
-      <div id="hero-overlay"></div>
-      <canvas id="particle-canvas"></canvas>
-
-      <div class="container hero-content">
-        <div class="row align-items-center g-5">
-          <!-- LEFT COLUMN -->
-          <div class="col-lg-6" data-aos="fade-right" data-aos-duration="900">
-            <div class="hero-badge">
-              <span class="badge-dot"></span>
-              <span data-i18n="hero.badge">#1 Real Estate Platform in KSA</span>
-            </div>
-            <h1 class="hero-title">
-              <span data-i18n="hero.t1">Find Your </span
-              ><span class="hl" data-i18n="hero.t2">Perfect Property,</span
-              ><br />
-              <span data-i18n="hero.t3">Warehouse &amp; Investment</span>
-            </h1>
-            <p class="hero-sub" data-i18n="hero.sub">
-              Explore thousands of verified residential, commercial, and
-              industrial opportunities across Saudi Arabia's fastest-growing
-              cities.
-            </p>
-            <div class="hero-ctas">
-              <a href="#properties" class="btn-cta-primary">
-                <i class="fa-solid fa-compass"></i>
-                <span data-i18n="hero.cta1">Explore Properties</span>
-              </a>
-              <a href="#contact" class="btn-cta-secondary">
-                <i class="fa-solid fa-phone"></i>
-                <span data-i18n="hero.cta2">Contact Us</span>
-              </a>
-            </div>
-
-            <!-- STATS PANEL -->
-            <div
-              class="hero-stats-panel"
-              data-aos="fade-up"
-              data-aos-delay="350"
-              data-aos-duration="800"
-            >
-              <div class="hs-item">
-                <div class="hs-icon"><i class="fa-solid fa-building"></i></div>
-                <div class="hs-num" data-count="3200">0</div>
-                <div class="hs-label" data-i18n="stat.props">
-                  Properties Listed
-                </div>
-              </div>
-              <div class="hs-item">
-                <div class="hs-icon"><i class="fa-solid fa-warehouse"></i></div>
-                <div class="hs-num" data-count="840">0</div>
-                <div class="hs-label" data-i18n="stat.wh">Warehouses</div>
-              </div>
-              <div class="hs-item">
-                <div class="hs-icon">
-                  <i class="fa-solid fa-face-smile"></i>
-                </div>
-                <div class="hs-num" data-count="12600">0</div>
-                <div class="hs-label" data-i18n="stat.clients">
-                  Happy Clients
-                </div>
-              </div>
-              <div class="hs-item">
-                <div class="hs-icon"><i class="fa-solid fa-city"></i></div>
-                <div class="hs-num" data-count="28">0</div>
-                <div class="hs-label" data-i18n="stat.cities">
-                  Cities Covered
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- /left -->
-
-          <!-- RIGHT COLUMN — Property card -->
-          <div
-            class="col-lg-6"
-            data-aos="fade-left"
-            data-aos-duration="900"
-            data-aos-delay="200"
-          >
-            <div class="glass-card position-relative">
-              <div class="prop-img-wrap">
-                <img
-                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"
-                  alt="Featured Property"
-                  class="prop-img"
-                />
-                <div class="prop-badge-float">
-                  <i class="fa-solid fa-fire"></i>
-                  <span data-i18n="card.featured">Featured</span>
-                </div>
-              </div>
-              <div class="prop-body">
-                <div class="prop-price">
-                  SAR 4,200,000
-                  <span class="prop-price-tag" data-i18n="card.sale"
-                    >/ Sale</span
-                  >
-                </div>
-                <div class="prop-name" data-i18n="card.name">
-                  Royal Villa — Al Nakheel District, Riyadh
-                </div>
-                <div class="prop-meta">
-                  <div class="prop-meta-item">
-                    <i class="fa-solid fa-bed"></i>
-                    <span data-i18n="card.beds">5 Beds</span>
-                  </div>
-                  <div class="prop-meta-item">
-                    <i class="fa-solid fa-bath"></i>
-                    <span data-i18n="card.baths">4 Baths</span>
-                  </div>
-                  <div class="prop-meta-item">
-                    <i class="fa-solid fa-vector-square"></i>
-                    <span data-i18n="card.area">620 m²</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="map-mini">
-              <div class="map-icon">
-                <i class="fa-solid fa-location-dot"></i>
-              </div>
-              <div class="map-text">
-                <strong data-i18n="card.district"
-                  >Al Nakheel District, Riyadh</strong
-                >
-                <span data-i18n="card.loc"
-                  >Near King Salman Park · 5 min to highway</span
-                >
-              </div>
-            </div>
-          </div>
-          <!-- /right -->
+      <div class="reveal">
+        <div class="vm-card">
+          <span class="tag mono">VISION</span>
+          <h3>A trusted gateway between markets</h3>
+          <p>To become a trusted gateway for partnerships, sourcing and commercial agencies between Saudi Arabia, China and international markets through informed decisions and disciplined execution.</p>
+        </div>
+        <div class="vm-card">
+          <span class="tag mono">MISSION</span>
+          <h3>Improve the terms of every transaction</h3>
+          <p>To help clients reach the right counterpart, assess risks, improve transaction terms and increase the probability of success without making unrealistic guarantees.</p>
+        </div>
+        <div class="vm-card" style="margin-bottom:0;">
+          <span class="tag mono">POSITIONING</span>
+          <h3>Adviser, not broker</h3>
+          <p>An independent commercial adviser and transaction coordinator, combining client insight, source knowledge and practical deal execution.</p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="scroll-down">
-        <span data-i18n="hero.scroll">Scroll</span>
-        <div class="scroll-line"></div>
-      </div>
-    </section>
+<!-- SERVICES -->
+<section class="pad" id="services" style="background:var(--cream-2);padding-top:96px;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="mono">OUR SERVICES</span>
+      <h2>Ten standalone service scopes, combined as one engagement.</h2>
+      <p>Each service can be delivered on its own or bundled into a single, staged engagement — every phase has a written scope, output and fee-trigger event.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0;max-width:1180px;">
+    <div class="services-grid reveal">
+      <div class="service-card"><span class="idx">01</span><h3>Request Assessment &amp; Scope Definition</h3><p>Review objectives, specifications, quantities, budget, schedule and decision process; identify gaps, risks and the recommended work plan.</p></div>
+      <div class="service-card"><span class="idx">02</span><h3>Manufacturer &amp; Supplier Search</h3><p>Build a targeted shortlist based on product, capacity, quality, price and market fit; organize outreach and requests for quotations.</p></div>
+      <div class="service-card"><span class="idx">03</span><h3>Preliminary Commercial Verification</h3><p>Review registration data, documents, experience, capacity, references and certificates before recommendation or negotiation.</p></div>
+      <div class="service-card"><span class="idx">04</span><h3>Agency &amp; Commercial Representation</h3><p>Assess market fit, prepare the applicant file, approach the brand owner and negotiate authority, targets and staged exclusivity.</p></div>
+      <div class="service-card"><span class="idx">05</span><h3>Procurement &amp; Sourcing Management</h3><p>Coordinate specifications, samples, quotations, contracts, payment terms, purchase orders, inspections and shipping.</p></div>
+      <div class="service-card"><span class="idx">06</span><h3>Market &amp; Price Studies</h3><p>Analyze demand, competitors, market prices, channels, requirements and entry models — from a focused scan to an expanded study.</p></div>
+      <div class="service-card"><span class="idx">07</span><h3>Partnerships &amp; Investment Opportunities</h3><p>Package the opportunity, define partner requirements, screen investors or operators and coordinate negotiations.</p></div>
+      <div class="service-card"><span class="idx">08</span><h3>Preliminary Financing Readiness</h3><p>Assess file readiness, list documents, obligations and possible security, then refer suitable cases to licensed providers.</p></div>
+      <div class="service-card"><span class="idx">09</span><h3>Opportunity Protection &amp; Commercial Risk</h3><p>Document introductions, opportunities and negotiation routes; identify conflicts and risks before legal referral where required.</p></div>
+      <div class="service-card"><span class="idx">10</span><h3>Field &amp; Logistics Coordination</h3><p>Coordinate factory visits, inspections, translation, shipping, customs clearance or delivery through specialized providers.</p></div>
+    </div>
+  </div>
+</section>
 
-    <!-- ═══ SEARCH ═══ -->
-    <section id="search-section">
-      <div class="container">
-        <div class="search-card" data-aos="fade-up" data-aos-duration="700">
-          <div class="row g-3 align-items-end">
-            <div class="col-md-2 col-6">
-              <div class="s-label" data-i18n="srch.type">Property Type</div>
-              <select class="s-input s-select" data-i18n-select="type"></select>
-            </div>
-            <div class="col-md-3 col-6">
-              <div class="s-label" data-i18n="srch.loc">Location</div>
-              <select
-                class="s-input s-select"
-                data-i18n-select="location"
-              ></select>
-            </div>
-            <div class="col-md-3 col-6">
-              <div class="s-label" data-i18n="srch.price">Price Range</div>
-              <select
-                class="s-input s-select"
-                data-i18n-select="price"
-              ></select>
-            </div>
-            <div class="col-md-2 col-6">
-              <div class="s-label" data-i18n="srch.status">Status</div>
-              <select
-                class="s-input s-select"
-                data-i18n-select="status"
-              ></select>
-            </div>
-            <div class="col-md-2 col-12">
-              <button class="btn-search">
-                <i class="fa-solid fa-magnifying-glass me-2"></i>
-                <span data-i18n="srch.btn">Search</span>
-              </button>
-            </div>
-          </div>
+<!-- SECTORS -->
+<section class="pad" id="sectors">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="mono">PRIORITY SECTORS</span>
+      <h2>Where genuine demand meets qualified supply.</h2>
+    </div>
+    <div class="sectors-grid reveal">
+      <div class="sector-card"><h3>Equipment &amp; Transport</h3><p>Trucks, heavy equipment, project machinery, spare parts and handling equipment.</p></div>
+      <div class="sector-card"><h3>Infrastructure &amp; Construction</h3><p>Building materials, crushers, aggregates, pipes, cables and industrial components.</p></div>
+      <div class="sector-card"><h3>Environment &amp; Recycling</h3><p>Sorting and recycling lines, waste equipment, plastics, tires, scrap and recoverable materials.</p></div>
+      <div class="sector-card"><h3>Energy &amp; Technology</h3><p>Solar systems, storage, charging, smart systems and supporting equipment.</p></div>
+      <div class="sector-card"><h3>Industry &amp; Trade</h3><p>Factories, specialized products, brands and scalable distribution opportunities.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="pad process" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="mono">HOW IT WORKS</span>
+      <h2>From request to result, in five tracked stages.</h2>
+    </div>
+    <div class="process-list reveal">
+      <div class="process-item"><div class="step-num">01</div><div><h3>Define your request</h3><p>Submit your requirement and upload the minimum required information.</p></div></div>
+      <div class="process-item"><div class="step-num">02</div><div><h3>Get assessed</h3><p>Receive a completeness and seriousness assessment before any paid research begins.</p></div></div>
+      <div class="process-item"><div class="step-num">03</div><div><h3>Approve the scope</h3><p>Approve the defined scope, outputs, fee and estimated duration.</p></div></div>
+      <div class="process-item"><div class="step-num">04</div><div><h3>Track progress</h3><p>Follow research, comparison, negotiation and next actions as they happen.</p></div></div>
+      <div class="process-item"><div class="step-num">05</div><div><h3>Receive the result</h3><p>Get the documented result, recommendation, or a referral to a licensed provider.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="pad" style="background:var(--cream-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="mono">OUR VALUES</span>
+      <h2>Why clients choose Cronagel.</h2>
+    </div>
+    <div class="values-grid reveal">
+      <div class="value-card"><h3>Seriousness before action</h3><p>We do not begin open-ended research until the request, budget, decision authority and minimum documents are clear.</p></div>
+      <div class="value-card"><h3>Verification before recommendation</h3><p>We distinguish an available supplier from a qualified one, and an attractive idea from an executable opportunity.</p></div>
+      <div class="value-card"><h3>Fee transparency</h3><p>Fixed fees, success fees and external costs are disclosed before work begins.</p></div>
+      <div class="value-card"><h3>Relationship protection</h3><p>Introductions, opportunities and communication routes are documented to reduce circumvention and misunderstanding.</p></div>
+      <div class="value-card"><h3>Execution over presentation</h3><p>We measure performance through decision clarity, response speed and progress toward a signed outcome.</p></div>
+      <div class="value-card"><h3>No unsupported promises</h3><p>We do not guarantee an agency, financing approval or fixed price — we build a stronger, more defensible file.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner" id="contact">
+  <div class="wrap">
+    <h2>From genuine demand to qualified supply — start with a written scope, not a guess.</h2>
+    <p>Submit your request and receive a seriousness and completeness assessment before any paid work begins.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn btn-gold">Submit Your Request</a>
+      <a href="#" class="btn btn-ghost-navy">Register as a Manufacturer or Supplier</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/emblem.png" alt="Cronagel">
+          <span class="name">Cronagel</span>
         </div>
+        <p style="max-width:280px;line-height:1.6;">International Trade Consulting Company LLC. An independent commercial adviser and transaction coordinator between Saudi Arabia, China and international markets.</p>
       </div>
-    </section>
-
-    <!-- ═══ STATS SECTION ═══ -->
-    <section id="stats">
-      <div class="container">
-        <div class="text-center mb-5" data-aos="fade-up">
-          <span class="eyebrow" data-i18n="sec.eyebrow">Our Numbers</span>
-          <h2 class="sec-title">
-            <span data-i18n="sec.t1">Trusted by </span
-            ><span class="hl-blue" data-i18n="sec.t2">Thousands</span>
-          </h2>
-          <div class="sec-divider"></div>
-          <p class="sec-sub" data-i18n="sec.sub">
-            Real numbers that reflect our commitment to connecting buyers,
-            sellers, and investors across the Kingdom.
-          </p>
-        </div>
-        <div class="row g-4">
-          <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
-            <div class="stat-card">
-              <div class="stat-icon-wrap">
-                <i class="fa-solid fa-building"></i>
-              </div>
-              <div class="stat-num" data-count="3200">0</div>
-              <div class="stat-lbl" data-i18n="stat.props">
-                Properties Listed
-              </div>
-            </div>
-          </div>
-          <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
-            <div class="stat-card">
-              <div class="stat-icon-wrap">
-                <i class="fa-solid fa-warehouse"></i>
-              </div>
-              <div class="stat-num" data-count="840">0</div>
-              <div class="stat-lbl" data-i18n="stat.wh">
-                Warehouses Available
-              </div>
-            </div>
-          </div>
-          <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
-            <div class="stat-card">
-              <div class="stat-icon-wrap">
-                <i class="fa-solid fa-face-smile"></i>
-              </div>
-              <div class="stat-num" data-count="12600">0</div>
-              <div class="stat-lbl" data-i18n="stat.clients">Happy Clients</div>
-            </div>
-          </div>
-          <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-            <div class="stat-card">
-              <div class="stat-icon-wrap"><i class="fa-solid fa-city"></i></div>
-              <div class="stat-num" data-count="28">0</div>
-              <div class="stat-lbl" data-i18n="stat.cities">Cities Covered</div>
-            </div>
-          </div>
-        </div>
+      <div>
+        <h4>COMPANY</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#sectors">Sectors</a></li>
+          <li><a href="#process">How It Works</a></li>
+        </ul>
       </div>
-    </section>
+      <div>
+        <h4>GET STARTED</h4>
+        <ul>
+          <li><a href="#contact">Submit a Request</a></li>
+          <li><a href="#contact">Register as Supplier</a></li>
+          <li><a href="#contact">Agency Application</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>CONTACT</h4>
+        <ul>
+          <li class="placeholder-note">[Add office address]</li>
+          <li class="placeholder-note">[Add phone / WhatsApp]</li>
+          <li class="placeholder-note">[Add email]</li>
+          <li class="placeholder-note">[Add CR number]</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Cronagel International Trade Consulting Company LLC. All rights reserved.</span>
+      <span class="placeholder-note">Regulated legal, financing, insurance and inspection services are referred to licensed providers.</span>
+    </div>
+  </div>
+</footer>
 
-    <button
-      id="backToTop"
-      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
-    >
-      <i class="fa-solid fa-chevron-up"></i>
-    </button>
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const closeBtn = document.getElementById('menuClose');
+  toggle.addEventListener('click', () => mobileMenu.classList.add('open'));
+  closeBtn.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-    <script>
-      /* ════════════════════════════════════════
-   TRANSLATIONS
-════════════════════════════════════════ */
-      const T = {
-        en: {
-          "nav.home": "Home",
-          "nav.properties": "Properties",
-          "nav.contact": "Contact",
-          "nav.login": "Login",
-          "nav.register": "Register",
-          "nav.dashboard": "Dashboard",
-          "hero.badge": "#1 Real Estate Platform in KSA",
-          "hero.t1": "Find Your ",
-          "hero.t2": "Perfect Property,",
-          "hero.t3": "Warehouse & Investment",
-          "hero.sub":
-            "Explore thousands of verified residential, commercial, and industrial opportunities across Saudi Arabia's fastest-growing cities.",
-          "hero.cta1": "Explore Properties",
-          "hero.cta2": "Contact Us",
-          "hero.scroll": "Scroll",
-          "stat.props": "Properties Listed",
-          "stat.wh": "Warehouses",
-          "stat.clients": "Happy Clients",
-          "stat.cities": "Cities Covered",
-          "card.featured": "Featured",
-          "card.sale": "/ Sale",
-          "card.name": "Royal Villa — Al Nakheel District, Riyadh",
-          "card.beds": "5 Beds",
-          "card.baths": "4 Baths",
-          "card.area": "620 m²",
-          "card.district": "Al Nakheel District, Riyadh",
-          "card.loc": "Near King Salman Park · 5 min to highway",
-          "srch.type": "Property Type",
-          "srch.loc": "Location",
-          "srch.price": "Price Range",
-          "srch.status": "Status",
-          "srch.btn": "Search",
-          "sec.eyebrow": "Our Numbers",
-          "sec.t1": "Trusted by ",
-          "sec.t2": "Thousands",
-          "sec.sub":
-            "Real numbers that reflect our commitment to connecting buyers, sellers, and investors across the Kingdom.",
-        },
-        ar: {
-          "nav.home": "الرئيسية",
-          "nav.properties": "العقارات",
-          "nav.contact": "تواصل معنا",
-          "nav.login": "تسجيل الدخول",
-          "nav.register": "إنشاء حساب",
-          "nav.dashboard": "لوحة التحكم",
-          "hero.badge": "المنصة العقارية الأولى في المملكة",
-          "hero.t1": "اعثر على ",
-          "hero.t2": "عقارك المثالي،",
-          "hero.t3": "مستودعات واستثمارات",
-          "hero.sub":
-            "استكشف آلاف الفرص السكنية والتجارية والصناعية الموثّقة في أسرع مدن المملكة العربية السعودية نمواً.",
-          "hero.cta1": "استكشف العقارات",
-          "hero.cta2": "تواصل معنا",
-          "hero.scroll": "تمرير",
-          "stat.props": "عقار مدرج",
-          "stat.wh": "مستودع",
-          "stat.clients": "عميل راضٍ",
-          "stat.cities": "مدينة مغطّاة",
-          "card.featured": "مميّز",
-          "card.sale": "/ للبيع",
-          "card.name": "فيلا رويال — حي النخيل، الرياض",
-          "card.beds": "5 غرف نوم",
-          "card.baths": "4 حمامات",
-          "card.area": "620 م²",
-          "card.district": "حي النخيل، الرياض",
-          "card.loc": "بالقرب من حديقة الملك سلمان · 5 دقائق من الطريق السريع",
-          "srch.type": "نوع العقار",
-          "srch.loc": "الموقع",
-          "srch.price": "نطاق السعر",
-          "srch.status": "الحالة",
-          "srch.btn": "بحث",
-          "sec.eyebrow": "أرقامنا",
-          "sec.t1": "موثوق من ",
-          "sec.t2": "الآلاف",
-          "sec.sub":
-            "أرقام حقيقية تعكس التزامنا بربط المشترين والبائعين والمستثمرين في أنحاء المملكة.",
-        },
-      };
-      const SEL = {
-        en: {
-          type: [
-            "All Types",
-            "Villa",
-            "Apartment",
-            "Warehouse",
-            "Industrial Land",
-            "Commercial",
-          ],
-          location: [
-            "All Cities",
-            "Riyadh",
-            "Jeddah",
-            "Dammam",
-            "Mecca",
-            "Medina",
-          ],
-          price: [
-            "Any Price",
-            "Under SAR 500K",
-            "SAR 500K – 1M",
-            "SAR 1M – 3M",
-            "SAR 3M – 10M",
-            "Above SAR 10M",
-          ],
-          status: ["Sale or Rent", "For Sale", "For Rent"],
-        },
-        ar: {
-          type: [
-            "جميع الأنواع",
-            "فيلا",
-            "شقة",
-            "مستودع",
-            "أرض صناعية",
-            "تجاري",
-          ],
-          location: [
-            "جميع المدن",
-            "الرياض",
-            "جدة",
-            "الدمام",
-            "مكة المكرمة",
-            "المدينة المنورة",
-          ],
-          price: [
-            "أي سعر",
-            "أقل من 500 ألف",
-            "500 ألف – مليون",
-            "مليون – 3 ملايين",
-            "3 – 10 ملايين",
-            "أكثر من 10 ملايين",
-          ],
-          status: ["بيع أو إيجار", "للبيع", "للإيجار"],
-        },
-      };
-      let lang = "en";
-      function applyLang(l) {
-        lang = l;
-        document.documentElement.setAttribute("lang", l);
-        document.documentElement.setAttribute(
-          "dir",
-          l === "ar" ? "rtl" : "ltr",
-        );
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const k = el.getAttribute("data-i18n");
-          if (T[l][k] !== undefined) el.textContent = T[l][k];
-        });
-        // Logo
-        const logo = document.getElementById("logo-text");
-        logo.innerHTML =
-          l === "ar" ?
-            'نخيل<em style="font-style:normal;color:var(--emerald)">إستيت</em>'
-          : 'Nakhil<em style="font-style:normal;color:var(--emerald)">Estate</em>';
-        // Selects
-        document.querySelectorAll("[data-i18n-select]").forEach((sel) => {
-          const k = sel.getAttribute("data-i18n-select");
-          sel.innerHTML = (SEL[l][k] || [])
-            .map((o) => `<option>${o}</option>`)
-            .join("");
-        });
-        document.getElementById("langLabel").textContent =
-          l === "ar" ? "English" : "العربية";
-      }
-      document
-        .getElementById("langToggle")
-        .addEventListener("click", () =>
-          applyLang(lang === "en" ? "ar" : "en"),
-        );
-      applyLang("en");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
 
-      /* ════════════════════════════════════════
-   KEN BURNS BACKGROUND ROTATOR
-════════════════════════════════════════ */
-      const slides = [
-        document.getElementById("bg0"),
-        document.getElementById("bg1"),
-        document.getElementById("bg2"),
-      ];
-      let curSlide = 0;
-      // Different directions per slide for variety
-      const kbAnims = [
-        "kenBurns0 12s ease-in-out forwards",
-        "kenBurns1 12s ease-in-out forwards",
-        "kenBurns2 12s ease-in-out forwards",
-      ];
-      // Inject variant animations
-      const styleEl = document.createElement("style");
-      styleEl.textContent = `
-  @keyframes kenBurns0{0%{transform:scale(1) translate(0%,0%)}100%{transform:scale(1.12) translate(-2%,-1%)}}
-  @keyframes kenBurns1{0%{transform:scale(1.06) translate(2%,1%)}100%{transform:scale(1) translate(0%,0%)}}
-  @keyframes kenBurns2{0%{transform:scale(1) translate(-1%,1%)}100%{transform:scale(1.1) translate(1%,-1%)}}
-`;
-      document.head.appendChild(styleEl);
-
-      function showSlide(idx) {
-        const prev = slides[curSlide];
-        curSlide = idx;
-        const next = slides[curSlide];
-        // Reset
-        next.style.animation = "none";
-        next.style.opacity = "0";
-        next.style.transform = "scale(1) translate(0,0)";
-        // Force reflow
-        void next.offsetWidth;
-        // Bring in new slide
-        next.style.animation = kbAnims[curSlide];
-        next.style.opacity = "1";
-        // Fade out old
-        setTimeout(() => {
-          prev.style.transition = "opacity 1.8s ease";
-          prev.style.opacity = "0";
-        }, 300);
-        setTimeout(() => {
-          prev.style.transition = "";
-        }, 2200);
-      }
-      // Init first slide
-      slides[0].style.animation = kbAnims[0];
-      slides[0].style.opacity = "1";
-      setInterval(() => {
-        const next = (curSlide + 1) % slides.length;
-        showSlide(next);
-      }, 9000);
-
-      /* ════════════════════════════════════════
-   PARTICLE SYSTEM
-════════════════════════════════════════ */
-      const canvas = document.getElementById("particle-canvas");
-      const ctx = canvas.getContext("2d");
-      function resizeC() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      resizeC();
-      window.addEventListener("resize", resizeC);
-      class P {
-        constructor() {
-          this.reset(true);
-        }
-        reset(init) {
-          this.x = Math.random() * canvas.width;
-          this.y = init ? Math.random() * canvas.height : canvas.height + 10;
-          this.r = Math.random() * 1.6 + 0.3;
-          this.vx = (Math.random() - 0.5) * 0.25;
-          this.vy = -(Math.random() * 0.55 + 0.12);
-          this.a = Math.random() * 0.55 + 0.15;
-          this.life = 1;
-          this.decay = Math.random() * 0.0028 + 0.0007;
-          const c = ["52,211,153", "13,148,136", "110,231,183"];
-          this.c = c[Math.floor(Math.random() * c.length)];
-        }
-        tick() {
-          this.x += this.vx;
-          this.y += this.vy;
-          this.life -= this.decay;
-          if (this.life <= 0 || this.y < -10) this.reset(false);
-        }
-        draw() {
-          ctx.save();
-          const a = this.life * this.a;
-          ctx.globalAlpha = a;
-          ctx.fillStyle = `rgba(${this.c},${a})`;
-          ctx.shadowColor = `rgba(${this.c},.4)`;
-          ctx.shadowBlur = this.r * 5;
-          ctx.beginPath();
-          ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-      }
-      const particles = Array.from({ length: 75 }, () => new P());
-      (function loop() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach((p) => {
-          p.tick();
-          p.draw();
-        });
-        requestAnimationFrame(loop);
-      })();
-
-      /* ════════════════════════════════════════
-   AOS + LOADER
-════════════════════════════════════════ */
-      AOS.init({
-        once: true,
-        offset: 60,
-        duration: 820,
-        easing: "ease-out-quad",
-      });
-      window.addEventListener("load", () =>
-        setTimeout(
-          () => document.getElementById("loader").classList.add("hidden"),
-          900,
-        ),
-      );
-
-      /* ════════════════════════════════════════
-   NAVBAR SCROLL
-════════════════════════════════════════ */
-      const navbar = document.getElementById("navbar");
-      const btt = document.getElementById("backToTop");
-      window.addEventListener("scroll", () => {
-        navbar.classList.toggle("scrolled", scrollY > 60);
-        btt.classList.toggle("show", scrollY > 400);
-      });
-
-      /* ════════════════════════════════════════
-   MOBILE MENU
-════════════════════════════════════════ */
-      document
-        .getElementById("mobileMenuToggle")
-        .addEventListener("click", () => {
-          const m = document.getElementById("mobileMenu");
-          m.style.display = m.style.display === "block" ? "none" : "block";
-        });
-      document.querySelectorAll("#mobileMenu a").forEach((a) =>
-        a.addEventListener("click", () => {
-          document.getElementById("mobileMenu").style.display = "none";
-        }),
-      );
-
-      /* ════════════════════════════════════════
-   COUNTER ANIMATION
-════════════════════════════════════════ */
-      function runCounters(scope) {
-        scope.querySelectorAll("[data-count]").forEach((el) => {
-          const target = +el.dataset.count;
-          let cur = 0;
-          const step = Math.ceil(target / (2000 / 16));
-          const t = setInterval(() => {
-            cur = Math.min(cur + step, target);
-            el.textContent =
-              target >= 10000 ? (cur / 1000).toFixed(1) + "K"
-              : cur >= 1000 ? cur.toLocaleString()
-              : cur;
-            if (cur >= target) {
-              el.textContent =
-                target >= 10000 ?
-                  (target / 1000).toFixed(1) + "K"
-                : target.toLocaleString();
-              clearInterval(t);
-            }
-          }, 16);
-        });
-      }
-      let heroDone = false,
-        secDone = false;
-      new IntersectionObserver(
-        (e) => {
-          if (e[0].isIntersecting && !heroDone) {
-            heroDone = true;
-            runCounters(document.querySelector(".hero-stats-panel"));
-          }
-        },
-        { threshold: 0.35 },
-      ).observe(document.getElementById("hero"));
-      new IntersectionObserver(
-        (e) => {
-          if (e[0].isIntersecting && !secDone) {
-            secDone = true;
-            runCounters(document.getElementById("stats"));
-          }
-        },
-        { threshold: 0.2 },
-      ).observe(document.getElementById("stats"));
-
-      /* Smooth scroll */
-      document.querySelectorAll('a[href^="#"]').forEach((a) =>
-        a.addEventListener("click", (e) => {
-          const t = document.querySelector(a.getAttribute("href"));
-          if (t) {
-            e.preventDefault();
-            t.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        }),
-      );
-    </script>
-  </body>
+</body>
 </html>
