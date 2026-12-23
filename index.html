@@ -1,88 +1,186 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b46">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f9fc">
+<meta name="description" content="Bilingual clinic and branch search demo for Saudi Arabia and the GCC.">
 <title>SATURN Care — Find a Clinic</title>
 <style>
-:root{--navy:#102b46;--blue:#1769aa;--teal:#18a999;--ink:#172b3a;--muted:#718096;--line:#e4ebf1;--bg:#f4f7fa;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink)}
-header{height:76px;background:var(--white);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;color:var(--navy);font-size:20px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#1769aa,#18a999);display:grid;place-items:center;color:white;font-size:21px}
-.header-right{display:flex;align-items:center;gap:18px}.status{font-size:12px;color:#26816f;background:#e8f7f3;padding:8px 11px;border-radius:20px}.lang{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 13px;font-weight:700;color:var(--navy);cursor:pointer}
-main{max-width:1120px;margin:42px auto;padding:0 22px}.eyebrow{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-1.5px;color:var(--navy);margin:12px 0}
-.lead{color:var(--muted);font-size:16px;line-height:1.65;max-width:650px;margin:0 0 28px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 14px 38px #18344b0b}
-.search-label{display:block;font-size:13px;font-weight:750;margin-bottom:10px}.search-wrap{display:flex;align-items:center;gap:12px;border:1.5px solid #d7e2eb;border-radius:13px;padding:0 15px;height:58px;transition:.2s}.search-wrap:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px #1769aa12}.search-icon{font-size:20px;color:var(--blue)}input{border:0;outline:0;flex:1;min-width:0;font-size:16px;color:var(--ink);background:transparent}input::placeholder{color:#9aa8b5}.clear{border:0;background:#eef3f7;color:#607487;border-radius:8px;padding:7px 10px;cursor:pointer}
-.helper{font-size:12px;color:var(--muted);margin:10px 2px 0}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 2px 13px}.toolbar strong{font-size:15px}.sort{font-size:12px;color:#637487;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.branch{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;display:flex;gap:14px;align-items:flex-start;transition:.2s}.branch:hover{border-color:#b8d5e8;transform:translateY(-2px);box-shadow:0 9px 22px #18344b0b}.pin{flex:0 0 42px;height:42px;border-radius:12px;background:#eaf4fb;display:grid;place-items:center;color:var(--blue);font-size:20px}.branch h3{font-size:15px;margin:1px 0 6px;color:var(--navy)}.address{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 11px}.meta{display:flex;gap:8px;flex-wrap:wrap}.tag{font-size:11px;color:#287b70;background:#eaf7f3;padding:5px 8px;border-radius:20px}.distance{font-size:11px;color:#536b7d;background:#f0f4f7;padding:5px 8px;border-radius:20px}
-.empty{background:#fff;border:1px dashed #cbd8e2;border-radius:15px;padding:30px;text-align:center;color:var(--muted);grid-column:1/-1}.empty b{display:block;color:var(--navy);margin-bottom:7px}
-.notice{margin-top:24px;border-radius:12px;background:#fff8e9;border:1px solid #f2e2bd;color:#765a21;padding:13px 15px;font-size:12px;line-height:1.55}
-footer{max-width:1120px;margin:25px auto 35px;padding:0 22px;color:#93a0ac;font-size:11px;display:flex;justify-content:space-between;gap:10px}
-[dir=rtl] body{text-align:right}[dir=rtl] .branch{flex-direction:row-reverse}[dir=rtl] .header-right{flex-direction:row-reverse}
-@media(max-width:700px){header{height:66px;padding:0 18px}.status{display:none}main{margin:30px auto}.panel{padding:17px}.results{grid-template-columns:1fr}.toolbar{align-items:flex-start}.branch{padding:15px}footer{flex-direction:column}}
+:root{--navy:#122b45;--blue:#1769aa;--teal:#17a58f;--ink:#1c3042;--muted:#718196;--line:#e5ebf1;--surface:#fff;--bg:#f5f8fb;--soft:#edf5fb;--green:#167b68;--shadow:0 18px 50px rgba(20,48,72,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 82% 0%,#eaf5f7 0,transparent 36%),var(--bg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input{font:inherit}button{cursor:pointer}header{height:76px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:850;letter-spacing:-.5px;color:var(--navy)}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#1769aa,#18a999);display:grid;place-items:center;color:white;font-size:21px;box-shadow:0 7px 16px #1769aa30}.brand em{font-style:normal;color:var(--teal);font-weight:550}
+.header-right{display:flex;align-items:center;gap:12px}.live{display:flex;align-items:center;gap:7px;padding:8px 11px;border-radius:30px;background:#eaf7f3;color:#187765;font-size:11px;font-weight:750;letter-spacing:.2px}.live i{width:7px;height:7px;border-radius:50%;background:#20a487;box-shadow:0 0 0 3px #20a48720}.lang{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 14px;font-weight:750;color:var(--navy);font-size:13px}
+main{max-width:1000px;margin:54px auto 0;padding:0 22px}.hero{text-align:center;margin:0 auto 30px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font-size:11px;font-weight:850;letter-spacing:1.8px;text-transform:uppercase}.eyebrow:before,.eyebrow:after{content:"";width:19px;height:1px;background:#8dd3c6}h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-2px;color:var(--navy);margin:15px 0 12px;font-weight:820}.lead{color:var(--muted);font-size:15px;line-height:1.7;max-width:610px;margin:0 auto}
+.search-panel{max-width:790px;margin:0 auto;background:var(--surface);border:1px solid #e6edf3;border-radius:22px;padding:23px;box-shadow:var(--shadow)}.search-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.search-label{font-size:13px;font-weight:800;color:var(--navy)}.locate{border:0;background:#edf6fa;color:#176b8c;padding:8px 11px;border-radius:9px;font-size:11px;font-weight:750}.search-wrap{display:flex;align-items:center;gap:11px;height:62px;border:1.5px solid #dce6ee;border-radius:14px;padding:0 14px;transition:.2s;background:#fff}.search-wrap:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px #1769aa12}.search-icon{font-size:23px;color:var(--blue);line-height:1}.search-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px}.search-wrap input::placeholder{color:#a0adba}.clear{border:0;background:#f0f4f7;color:#63778a;border-radius:8px;width:30px;height:30px;font-size:15px}.helper{display:flex;justify-content:space-between;gap:10px;margin:11px 2px 0;color:var(--muted);font-size:11px;line-height:1.5}.helper span:last-child{white-space:nowrap;color:#8291a0}
+.status{max-width:790px;margin:17px auto 0;min-height:22px;text-align:center;font-size:12px;color:var(--muted)}.status.error{color:#b34a42}.status.good{color:#16816c}
+.results-wrap{max-width:790px;margin:29px auto 0}.results-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.results-head h2{font-size:15px;color:var(--navy);margin:0;font-weight:820}.sort{font-size:11px;color:#587084;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px}.results{display:grid;gap:10px}.branch{width:100%;text-align:left;display:flex;align-items:center;gap:13px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:15px;transition:.18s;color:inherit}.branch:hover,.branch:focus-visible{border-color:#9cc9df;box-shadow:0 8px 22px #173a5210;transform:translateY(-1px);outline:none}.pin{flex:0 0 42px;height:42px;border-radius:13px;background:var(--soft);display:grid;place-items:center;color:var(--blue);font-size:19px}.branch-copy{min-width:0;flex:1}.branch-name{font-size:14px;font-weight:800;color:var(--navy);margin:0 0 5px}.branch-address{font-size:12px;line-height:1.5;color:var(--muted);margin:0;overflow-wrap:anywhere}.branch-foot{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}.tag{font-size:10px;font-weight:750;color:#287a70;background:#eaf7f3;padding:5px 8px;border-radius:20px}.distance{font-size:10px;color:#536b7d;background:#f1f5f8;padding:5px 8px;border-radius:20px}.chevron{color:#91a0ad;font-size:19px;padding:0 3px}
+.empty{border:1px dashed #cbd8e2;border-radius:15px;padding:26px 18px;text-align:center;background:#fff;color:var(--muted);font-size:12px;line-height:1.65}.empty b{display:block;color:var(--navy);font-size:14px;margin-bottom:5px}
+.detail{display:none;margin-top:14px;background:#f0f8f6;border:1px solid #cde9e2;border-radius:15px;padding:16px}.detail.show{display:block}.detail-title{font-size:13px;font-weight:850;color:#155e52;margin-bottom:6px}.detail-address{font-size:12px;color:#426b65;line-height:1.6}.detail-meta{font-size:11px;color:#47736c;margin-top:8px}
+.notice{max-width:790px;margin:24px auto 0;border-radius:12px;background:#fff9ec;border:1px solid #f1e2c3;color:#765b2a;padding:13px 15px;font-size:11px;line-height:1.6}.notice b{font-weight:850}
+footer{max-width:1000px;margin:29px auto 0;padding:0 22px 30px;color:#93a0ac;font-size:10px;display:flex;justify-content:space-between;gap:10px}.google{font-weight:750;color:#6d7d8c}
+[dir=rtl] body{text-align:right}[dir=rtl] .branch{text-align:right}[dir=rtl] .chevron{transform:rotate(180deg)}[dir=rtl] .header-right{flex-direction:row-reverse}
+@media(max-width:650px){header{height:65px;padding:0 16px}.brand{font-size:17px}.logo{width:35px;height:35px}.live{display:none}main{margin:37px auto 0;padding:0 15px}.hero{margin-bottom:23px}h1{letter-spacing:-1.4px}.lead{font-size:13px}.search-panel{padding:16px;border-radius:18px}.search-head{align-items:flex-start}.locate{max-width:145px;line-height:1.35}.search-wrap{height:58px;padding:0 11px}.search-wrap input{font-size:15px}.helper{font-size:10px}.results-wrap{margin-top:24px}.branch{padding:14px;gap:11px}.pin{flex-basis:38px;height:38px}.branch-name{font-size:13px}.branch-address{font-size:11px}.notice{font-size:10px}footer{flex-direction:column;padding:0 15px 24px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><div class="logo">✚</div><span>SATURN <span style="font-weight:500;color:#18a999">Care</span></span></div>
-  <div class="header-right"><span class="status" id="secureText">● Secure clinic search</span><button class="lang" id="langBtn" type="button">العربية</button></div>
+  <div class="brand"><div class="logo">✚</div><span>SATURN <em>Care</em></span></div>
+  <div class="header-right"><span class="live"><i></i><span id="liveText">LIVE PLACE SEARCH</span></span><button class="lang" id="langBtn" type="button">العربية</button></div>
 </header>
 <main>
-  <div class="eyebrow" id="eyebrow">CARE, CLOSER TO YOU</div>
-  <h1 id="headline">Find the right clinic<br>near you.</h1>
-  <p class="lead" id="lead">Search by clinic, area, or city. Explore nearby branches and choose the location that works best for you.</p>
-  <section class="panel">
-    <label class="search-label" id="searchLabel" for="searchInput">Search clinics or locations</label>
-    <div class="search-wrap"><span class="search-icon">⌕</span><input id="searchInput" autocomplete="off" placeholder="Try “Riyadh”, “Dermatology” or a clinic name"><button class="clear" id="clearBtn" type="button" aria-label="Clear search">✕</button></div>
-    <div class="helper" id="helper">Type at least 2 characters to see matching branches.</div>
+  <section class="hero">
+    <div class="eyebrow" id="eyebrow">CARE, CLOSER TO YOU</div>
+    <h1 id="headline">Find the right clinic<br>near you.</h1>
+    <p class="lead" id="lead">Search clinics and branches across Saudi Arabia and the GCC. Get bilingual suggestions, clear addresses and nearby results while you type.</p>
   </section>
-  <div class="toolbar"><strong id="resultsTitle">Suggested locations</strong><span class="sort" id="sortLabel">Sorted by nearest (sample)</span></div>
-  <section class="results" id="results" aria-live="polite"></section>
-  <div class="notice" id="notice"><b>Prototype notice:</b> This standalone demo uses fictional sample branch data and illustrative distances. It does not perform live provider searches or verify real clinic locations. Live Arabic/English search, accurate branch addresses, and nearest-first ranking require an approved API and verified branch coordinates/data.</div>
+  <section class="search-panel" aria-label="Clinic search">
+    <div class="search-head"><label class="search-label" id="searchLabel" for="searchInput">Search clinics, branches or locations</label><button class="locate" id="locateBtn" type="button">◎ Use my location</button></div>
+    <div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="searchInput" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Search a clinic, branch, area or city…" aria-label="Search clinics and locations"><button class="clear" id="clearBtn" type="button" aria-label="Clear search" hidden>✕</button></div>
+    <div class="helper"><span id="helper">Type at least 2 characters. Results update as you type.</span><span id="regionHint">Saudi Arabia · GCC</span></div>
+  </section>
+  <div class="status" id="status" role="status" aria-live="polite">Connect your Google Places key to enable live search.</div>
+  <section class="results-wrap">
+    <div class="results-head"><h2 id="resultsTitle">Matching branches</h2><span class="sort" id="sortLabel">Nearest first</span></div>
+    <section class="results" id="results" aria-live="polite"><div class="empty"><b id="emptyTitle">Ready when you are</b><span id="emptyText">Enter at least two characters to search real places across the GCC.</span></div></section>
+    <section class="detail" id="detail" aria-live="polite"><div class="detail-title" id="detailTitle">Selected place</div><div class="detail-address" id="detailAddress"></div><div class="detail-meta" id="detailMeta"></div></section>
+  </section>
+  <div class="notice" id="notice"><b>Live demo:</b> This page uses Google Places API (New) when a valid, restricted API key is configured. Search suggestions are live provider results, not sample clinic records. Nearby ordering uses the device location only after permission is granted. Google API usage may incur separate charges.</div>
 </main>
-<footer><span>© 2026 SATURN Care · Concept demonstration</span><span id="footerText">Designed for desktop and mobile Safari</span></footer>
+<footer><span id="footerText">© 2026 SATURN Care · Search experience demonstration</span><span class="google" id="poweredText">Powered by Google</span></footer>
 <script>
-const branches=[
- {id:1,en:"SATURN Care — Olaya Branch",ar:"ساترن كير — فرع العليا",city:"Riyadh",cityAr:"الرياض",address:"Olaya Street, Al Olaya, Riyadh",addressAr:"شارع العليا، حي العليا، الرياض",type:"Primary care",typeAr:"الرعاية الأولية",km:1.8},
- {id:2,en:"SATURN Care — Al Malaz Branch",ar:"ساترن كير — فرع الملز",city:"Riyadh",cityAr:"الملز، الرياض",address:"Prince Faisal bin Turki Street, Al Malaz",addressAr:"شارع الأمير فيصل بن تركي، حي الملز",type:"Family medicine",typeAr:"طب الأسرة",km:4.2},
- {id:3,en:"SATURN Care — King Fahd Branch",ar:"ساترن كير — فرع الملك فهد",city:"Riyadh",cityAr:"الرياض",address:"King Fahd Road, Riyadh",addressAr:"طريق الملك فهد، الرياض",type:"Specialist clinic",typeAr:"عيادات تخصصية",km:6.7},
- {id:4,en:"SATURN Care — Jeddah Branch",ar:"ساترن كير — فرع جدة",city:"Jeddah",cityAr:"جدة",address:"Prince Sultan Road, Jeddah",addressAr:"طريق الأمير سلطان، جدة",type:"Primary care",typeAr:"الرعاية الأولية",km:845},
- {id:5,en:"SATURN Care — Dammam Branch",ar:"ساترن كير — فرع الدمام",city:"Dammam",cityAr:"الدمام",address:"King Saud Street, Dammam",addressAr:"شارع الملك سعود، الدمام",type:"Family medicine",typeAr:"طب الأسرة",km:390},
- {id:6,en:"SATURN Care — Dubai Branch",ar:"ساترن كير — فرع دبي",city:"Dubai",cityAr:"دبي",address:"Sheikh Zayed Road, Dubai",addressAr:"شارع الشيخ زايد، دبي",type:"Specialist clinic",typeAr:"عيادات تخصصية",km:990}
-];
-let isArabic=false;
-const $=id=>document.getElementById(id);
-function render(){
- const q=$("searchInput").value.trim().toLowerCase();
- const list=q.length<2?[]:branches.filter(b=>[b.en,b.ar,b.city,b.cityAr,b.address,b.addressAr,b.type,b.typeAr].join(" ").toLowerCase().includes(q)).sort((a,b)=>a.km-b.km);
- const results=$("results");results.innerHTML="";
- if(q.length<2){results.innerHTML=`<div class="empty"><b>${isArabic?"ابدأ البحث عن فرع قريب":"Start your search"}</b>${isArabic?"اكتب حرفين على الأقل لعرض الفروع المطابقة.":"Enter at least 2 characters to display matching branches."}</div>`;return}
- if(!list.length){results.innerHTML=`<div class="empty"><b>${isArabic?"لم يتم العثور على فروع":"No matching branches found"}</b>${isArabic?"جرّب اسم مدينة أو منطقة أخرى.":"Try another clinic, city, or area."}</div>`;return}
- list.forEach(b=>{const card=document.createElement("article");card.className="branch";card.innerHTML=`<div class="pin">⌖</div><div><h3>${isArabic?b.ar:b.en}</h3><p class="address">${isArabic?b.addressAr:b.address}</p><div class="meta"><span class="tag">${isArabic?b.typeAr:b.type}</span><span class="distance">${isArabic?"مسافة توضيحية":"Illustrative distance"} · ${b.km.toLocaleString()} ${isArabic?"كم":"km"}</span></div></div>`;results.appendChild(card)});
-}
+/*
+  SETUP:
+  1) Create a Google Maps Platform browser key with Places API (New) enabled.
+  2) Restrict the key by HTTP referrer (your demo domain) and API (Maps JavaScript API).
+  3) Paste it below. Never publish an unrestricted key.
+*/
+const GOOGLE_MAPS_API_KEY = "cb12210a73b24b47bfbdcb69b1786700";
+const GCC_REGIONS = ["SA","AE","BH","KW","OM","QA"];
+const $ = id => document.getElementById(id);
+let isArabic = false, mapsReady = false, mapsError = false, userOrigin = null;
+let placesLib = null, sessionToken = null, debounceTimer = null, requestSequence = 0;
+let selectedPlace = null;
+const copy = {
+ en:{live:"LIVE PLACE SEARCH",eyebrow:"CARE, CLOSER TO YOU",headline:"Find the right clinic<br>near you.",lead:"Search clinics and branches across Saudi Arabia and the GCC. Get bilingual suggestions, clear addresses and nearby results while you type.",label:"Search clinics, branches or locations",locate:"◎ Use my location",placeholder:"Search a clinic, branch, area or city…",helper:"Type at least 2 characters. Results update as you type.",region:"Saudi Arabia · GCC",results:"Matching branches",sort:"Nearest first",ready:"Ready when you are",empty:"Enter at least two characters to search real places across the GCC.",key:"Add your restricted Google Places API key in the HTML file to enable live search.",loading:"Searching live places…",noResults:"No matching places found. Try another name, area or city.",location:"Location enabled. Results will be ranked by distance.",locationDenied:"Location was not available. Search still works; nearest-first ranking needs your location.",detail:"Selected place",notice:"<b>Live demo:</b> This page uses Google Places API (New) when a valid, restricted API key is configured. Search suggestions are live provider results, not sample clinic records. Nearby ordering uses the device location only after permission is granted. Google API usage may incur separate charges.",footer:"© 2026 SATURN Care · Search experience demonstration",powered:"Powered by Google",distance:"away",branch:"Place",address:"Address",error:"Live search could not load. Check the API key, enabled APIs, billing and website restrictions."},
+ ar:{live:"بحث مباشر عن المواقع",eyebrow:"رعاية أقرب إليك",headline:"اعثر على العيادة<br>المناسبة بالقرب منك.",lead:"ابحث عن العيادات والفروع في السعودية ودول الخليج. احصل على اقتراحات باللغتين وعناوين واضحة ونتائج قريبة أثناء الكتابة.",label:"ابحث عن عيادة أو فرع أو موقع",locate:"◎ استخدم موقعي",placeholder:"ابحث باسم العيادة أو الفرع أو الحي أو المدينة…",helper:"اكتب حرفين على الأقل. ستتحدث النتائج أثناء الكتابة.",region:"السعودية · دول الخليج",results:"الفروع المطابقة",sort:"الأقرب أولاً",ready:"ابدأ البحث",empty:"أدخل حرفين على الأقل للبحث عن مواقع فعلية في دول الخليج.",key:"أضف مفتاح Google Places API المقيّد داخل ملف HTML لتفعيل البحث المباشر.",loading:"جارٍ البحث عن مواقع فعلية…",noResults:"لم يتم العثور على نتائج مطابقة. جرّب اسماً أو حياً أو مدينة أخرى.",location:"تم تفعيل الموقع. سيتم ترتيب النتائج حسب المسافة.",locationDenied:"تعذر الوصول إلى موقعك. يمكنك البحث، لكن الترتيب حسب الأقرب يتطلب موقعك.",detail:"الموقع المحدد",notice:"<b>عرض مباشر:</b> تستخدم هذه الصفحة Google Places API (New) عند إعداد مفتاح API صالح ومقيّد. اقتراحات البحث مباشرة من مزود الخدمة وليست بيانات عيادات تجريبية. يعتمد ترتيب الأقرب على موقع الجهاز بعد منح الإذن. قد تترتب رسوم منفصلة على استخدام Google API.",footer:"© 2026 SATURN Care · عرض توضيحي لتجربة البحث",powered:"مدعوم من Google",distance:"يبعد",branch:"الموقع",address:"العنوان",error:"تعذر تشغيل البحث المباشر. تحقق من المفتاح وتفعيل الخدمات والفوترة وقيود الموقع الإلكتروني."}
+};
+function t(key){return copy[isArabic?"ar":"en"][key]}
+function setStatus(message,kind=""){const el=$("status");el.textContent=message;el.className="status "+kind}
+function setEmpty(title,description){$("results").replaceChildren();const box=document.createElement("div");box.className="empty";const b=document.createElement("b");b.textContent=title;const span=document.createElement("span");span.textContent=description;box.append(b,span);$("results").append(box)}
 function setLanguage(ar){
  isArabic=ar;document.documentElement.lang=ar?"ar":"en";document.documentElement.dir=ar?"rtl":"ltr";
  $("langBtn").textContent=ar?"English":"العربية";
- $("secureText").textContent=ar?"● بحث آمن عن العيادات":"● Secure clinic search";
- $("eyebrow").textContent=ar?"رعاية أقرب إليك":"CARE, CLOSER TO YOU";
- $("headline").innerHTML=ar?"اعثر على العيادة<br>المناسبة بالقرب منك.":"Find the right clinic<br>near you.";
- $("lead").textContent=ar?"ابحث باسم العيادة أو المنطقة أو المدينة. استعرض الفروع القريبة واختر الموقع الأنسب لك.":"Search by clinic, area, or city. Explore nearby branches and choose the location that works best for you.";
- $("searchLabel").textContent=ar?"ابحث عن العيادات أو المواقع":"Search clinics or locations";
- $("searchInput").placeholder=ar?"جرّب «الرياض» أو «العليا» أو اسم العيادة":"Try “Riyadh”, “Dermatology” or a clinic name";
- $("helper").textContent=ar?"اكتب حرفين على الأقل لعرض الفروع المطابقة.":"Type at least 2 characters to see matching branches.";
- $("resultsTitle").textContent=ar?"المواقع المقترحة":"Suggested locations";
- $("sortLabel").textContent=ar?"ترتيب حسب الأقرب (توضيحي)":"Sorted by nearest (sample)";
- $("notice").innerHTML=ar?"<b>ملاحظة حول النموذج:</b> يستخدم هذا العرض المستقل بيانات فروع تجريبية ومسافات توضيحية فقط. لا ينفّذ عمليات بحث مباشرة ولا يتحقق من مواقع العيادات الفعلية. يتطلب البحث المباشر باللغتين العربية والإنجليزية والعناوين الدقيقة والترتيب حسب الأقرب واجهة API معتمدة وبيانات فروع موثّقة.":"<b>Prototype notice:</b> This standalone demo uses fictional sample branch data and illustrative distances. It does not perform live provider searches or verify real clinic locations. Live Arabic/English search, accurate branch addresses, and nearest-first ranking require an approved API and verified branch coordinates/data.";
- $("footerText").textContent=ar?"مصمم لأجهزة الكمبيوتر والهواتف ومتصفح Safari":"Designed for desktop and mobile Safari";
- render();
+ $("liveText").textContent=t("live");$("eyebrow").textContent=t("eyebrow");$("lead").textContent=t("lead");$("searchLabel").textContent=t("label");$("locateBtn").textContent=t("locate");$("helper").textContent=t("helper");$("regionHint").textContent=t("region");$("resultsTitle").textContent=t("results");$("sortLabel").textContent=t("sort");$("notice").innerHTML=t("notice");$("footerText").textContent=t("footer");$("poweredText").textContent=t("powered");
+ $("headline").innerHTML=t("headline");$("searchInput").placeholder=t("placeholder");$("detailTitle").textContent=t("detail");$("footerText")&&($("footerText").textContent=t("footer"));
+ if($("status").textContent && !mapsReady && !mapsError)setStatus(t("key"));
+ if(!$("searchInput").value.trim())setEmpty(t("ready"),t("empty"));else runSearch();
+}
+function loadGoogleMaps(){
+ return new Promise((resolve,reject)=>{
+  if(window.google?.maps?.importLibrary){resolve();return}
+  if(!GOOGLE_MAPS_API_KEY || GOOGLE_MAPS_API_KEY.includes("PASTE_")){reject(new Error("API_KEY_MISSING"));return}
+  const callbackName="__saturnGoogleReady";
+  window[callbackName]=()=>{delete window[callbackName];resolve()};
+  const script=document.createElement("script");
+  script.src="https://maps.googleapis.com/maps/api/js?key="+encodeURIComponent(GOOGLE_MAPS_API_KEY)+"&v=weekly&loading=async&callback="+callbackName;
+  script.async=true;script.defer=true;script.onerror=()=>reject(new Error("GOOGLE_LOAD_FAILED"));
+  document.head.appendChild(script);
+ });
+}
+async function initPlaces(){
+ if(mapsReady)return;
+ await loadGoogleMaps();
+ placesLib=await google.maps.importLibrary("places");
+ mapsReady=true;
+ setStatus("Google Places connected. Live search is ready.","good");
+}
+function distanceLabel(meters){
+ if(typeof meters!=="number"||!Number.isFinite(meters))return "";
+ const value=meters<1000?Math.round(meters)+" m":(meters/1000).toFixed(1)+" km";
+ return value+" "+t("distance");
+}
+function renderPredictions(predictions){
+ const root=$("results");root.replaceChildren();
+ if(!predictions.length){setEmpty(t("noResults"),"");return}
+ predictions.forEach(prediction=>{
+  const button=document.createElement("button");button.type="button";button.className="branch";
+  const pin=document.createElement("span");pin.className="pin";pin.textContent="⌖";pin.setAttribute("aria-hidden","true");
+  const content=document.createElement("span");content.className="branch-copy";
+  const name=document.createElement("span");name.className="branch-name";name.textContent=prediction.mainText?.text||prediction.text?.toString()||"Place";
+  const address=document.createElement("span");address.className="branch-address";address.textContent=prediction.secondaryText?.text||"";
+  const foot=document.createElement("span");foot.className="branch-foot";
+  const type=document.createElement("span");type.className="tag";type.textContent=prediction.types?.includes("hospital")?"Hospital":prediction.types?.includes("doctor")?"Healthcare":"Google Places";
+  foot.append(type);
+  if(typeof prediction.distanceMeters==="number"){const distance=document.createElement("span");distance.className="distance";distance.textContent=distanceLabel(prediction.distanceMeters);foot.append(distance)}
+  content.append(name,address,foot);
+  const arrow=document.createElement("span");arrow.className="chevron";arrow.textContent="›";arrow.setAttribute("aria-hidden","true");
+  button.append(pin,content,arrow);
+  button.addEventListener("click",()=>selectPrediction(prediction,button));
+  root.append(button);
+ });
+}
+async function selectPrediction(prediction,button){
+ document.querySelectorAll(".branch").forEach(el=>el.disabled=true);
+ button?.classList.add("selected");
+ setStatus(t("loading"));
+ try{
+  const place=prediction.toPlace();
+  await place.fetchFields({fields:["displayName","formattedAddress","location","primaryType","types","businessStatus"]});
+  selectedPlace=place;
+  sessionToken=null;
+  $("detail").classList.add("show");
+  $("detailTitle").textContent=place.displayName||prediction.mainText?.text||t("detail");
+  $("detailAddress").textContent=place.formattedAddress||prediction.secondaryText?.text||"";
+  const distance=typeof prediction.distanceMeters==="number"?distanceLabel(prediction.distanceMeters):"";
+  $("detailMeta").textContent=[place.primaryType||t("branch"),distance].filter(Boolean).join(" · ");
+  setStatus(isArabic?"تم تحميل العنوان من Google Places.":"Address verified from Google Places.","good");
+ }catch(error){setStatus(t("error"),"error")}
+ finally{document.querySelectorAll(".branch").forEach(el=>el.disabled=false)}
+}
+async function runSearch(){
+ const query=$("searchInput").value.trim(),sequence=++requestSequence;
+ $("clearBtn").hidden=!query;
+ $("detail").classList.remove("show");
+ if([...query].length<2){setEmpty(t("ready"),t("empty"));setStatus(mapsReady?"":t("key"));return}
+ if(!mapsReady){setEmpty(t("key"),"");return}
+ setStatus(t("loading"));
+ try{
+  if(!sessionToken)sessionToken=new placesLib.AutocompleteSessionToken();
+  const request={input:query,language:isArabic?"ar":"en",includedRegionCodes:GCC_REGIONS,sessionToken};
+  if(userOrigin){request.origin=userOrigin;request.locationBias={center:userOrigin,radius:50000}}
+  const {suggestions=[]}=await placesLib.AutocompleteSuggestion.fetchAutocompleteSuggestions(request);
+  if(sequence!==requestSequence)return;
+  const predictions=suggestions.map(item=>item.placePrediction).filter(Boolean);
+  if(userOrigin)predictions.sort((a,b)=>(a.distanceMeters??Infinity)-(b.distanceMeters??Infinity));
+  renderPredictions(predictions);
+  setStatus(predictions.length?(userOrigin?t("location"): "Live Google Places results."):"");
+ }catch(error){if(sequence===requestSequence){setStatus(t("error"),"error");setEmpty(t("error"),"")}}
+}
+function scheduleSearch(){clearTimeout(debounceTimer);debounceTimer=setTimeout(runSearch,260)}
+function locateUser(){
+ if(!navigator.geolocation){setStatus(t("locationDenied"),"error");return}
+ $("locateBtn").disabled=true;
+ navigator.geolocation.getCurrentPosition(position=>{
+  userOrigin={lat:position.coords.latitude,lng:position.coords.longitude};
+  $("locateBtn").disabled=false;setStatus(t("location"),"good");
+  sessionToken=null;if($("searchInput").value.trim().length>=2)runSearch();
+ },()=>{
+  $("locateBtn").disabled=false;setStatus(t("locationDenied"),"error");
+ },{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
 }
 $("langBtn").addEventListener("click",()=>setLanguage(!isArabic));
-$("searchInput").addEventListener("input",render);
-$("clearBtn").addEventListener("click",()=>{$("searchInput").value="";render();$("searchInput").focus()});
-render();
+$("searchInput").addEventListener("input",scheduleSearch);
+$("clearBtn").addEventListener("click",()=>{$("searchInput").value="";$("searchInput").focus();sessionToken=null;runSearch()});
+$("locateBtn").addEventListener("click",locateUser);
+setEmpty(t("ready"),t("empty"));
+initPlaces().catch(error=>{
+ mapsError=true;
+ if(error.message==="API_KEY_MISSING")setStatus(t("key"));
+ else setStatus(t("error"),"error");
+});
 </script>
 </body>
 </html>
